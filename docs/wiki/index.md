@@ -71,6 +71,7 @@ vocabulary), [faq.md](faq.md) (recurring questions).
 - [[our-own-gpu-in-the-fleet]] — A laptop running Qwen3-4B scores 73 on our task — above the 8B and the 20B — and its allowance never runs out, which is the hole it fills.
 - [[localgpu-governor]] — Our own GPU may be off, asleep or throttled by its owner; production treats that as absence, not failure, and a governor sizes the model to what the owner leaves free.
 - [[world-expansion]] — Every country DataForSEO can search, largest population first, in waves of decreasing city size, with the search placed by country and capped at $5 a day.
+- [[ci-gate-and-scoped-agent-rules]] — From 2026-11-18 a push deploys only after ruff, the wiki lint and the full test suite pass in CI, and CLAUDE.md shrank from 44 KB to 12.5 KB by moving topic paragraphs into path-scoped .claude/rules/ files.
 - [[district-search]] — Every city got 36 topics × five pages — London 62 communities, Lagos 31; a pilot searches ten large cities by district, and never-yielding domains stop taking fetch slots.
 - [[site-visual-identity]] — White paper, ink, one town-green accent and Atkinson Hyperlegible Next replace the terracotta-gradient look; About stops listing every city.
 

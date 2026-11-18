@@ -53,3 +53,6 @@ The same shape as [[2026-11-collector-stuck-on-dead-pairs]], a week later: a
 per-pass bound that counts cheap, certain refusals lets the head of a priority
 queue starve everything behind it while every pass looks healthy. Count only
 what the bound exists to limit.
+
+Since 2026-11-18 that test, like every other, runs before the deploy:
+[[ci-gate-and-scoped-agent-rules]].

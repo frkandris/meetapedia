@@ -2,6 +2,9 @@
 
 Date-grouped operation log, newest first. See [SCHEMA.md](SCHEMA.md).
 
+## 2026-11-18
+- **Creation**: [[ci-gate-and-scoped-agent-rules]] — `ci.yml` runs ruff, wiki lint and pytest; deploy job behind `CI_DEPLOYS` (Coolify auto-deploy off by hand); CLAUDE.md 44 KB → 12.5 KB, topic paragraphs verbatim into five path-scoped `.claude/rules/` files, AGENTS.md carries them all.
+
 ## 2026-11-16
 - **Creation**: [[2026-11-guides-stuck-on-small-groups]] — no guide since 11-08: record-only refusals of 7,791 Hungarian groups spent each pass's 20-draft cap; cheap gates now skip before the cap, only fleet calls count.
 

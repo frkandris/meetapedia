@@ -1,0 +1,72 @@
+name: tests, then deploy
+
+# Until 2026-11-18 a push to main deployed straight away (Coolify's own GitHub
+# auto-deploy) and the 807 tests, ruff and the wiki lint ran only when the
+# session that pushed remembered to run them. Every guard in tests/ — the paid
+# provider switches, the search budget, the collector bound — was advice, not a
+# gate. This job makes it a gate: the deploy is asked for only after all three
+# pass.
+#
+# The deploy step runs only when the repository variable CI_DEPLOYS is "true".
+# Switch Coolify's auto-deploy off in the same minute you set it, or every push
+# deploys twice (once unchecked). See docs/wiki/pages/decisions/ci-gate-and-scoped-agent-rules.md.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # A newer push supersedes an older one; never deploy a commit that is no
+  # longer the tip.
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Ruff
+        run: ruff check scraper/ tests/
+
+      - name: Wiki lint
+        run: PYTHONPATH=. python scripts/lint_wiki.py
+
+      - name: Tests
+        run: PYTHONPATH=. pytest -q
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CI_DEPLOYS == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask Coolify to deploy this commit
+        env:
+          COOLIFY_URL: ${{ secrets.COOLIFY_URL }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          COOLIFY_APP_UUID: ${{ secrets.COOLIFY_APP_UUID }}
+        # Standard library only, like the smoke test: this step must not fail
+        # for reasons unrelated to the deploy. `force=false` keeps Coolify's
+        # build cache; the smoke workflow checks the result from outside.
+        run: |
+          python - <<'EOF'
+          import os, urllib.request
+          url = f"{os.environ['COOLIFY_URL'].rstrip('/')}/api/v1/deploy?uuid={os.environ['COOLIFY_APP_UUID']}&force=false"
+          req = urllib.request.Request(url, method="POST", headers={
+              "Authorization": f"Bearer {os.environ['COOLIFY_TOKEN']}",
+              "Accept": "application/json"})
+          with urllib.request.urlopen(req, timeout=60) as resp:
+              print(resp.status, resp.read()[:300].decode("utf-8", "replace"))
+          EOF

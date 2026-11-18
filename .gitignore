@@ -22,13 +22,13 @@ data/cache/
 scraper/web/static/css/app.css
 
 .agents/
-.claude/
-# …except the skills, which are documentation. The free-models skill carries
-# what three days of being wrong taught us — which signals lie, the four tests
-# a new provider has to pass, when the check is even conclusive — and none of
-# it was backed up or shared, because it lived under an ignored directory.
-!.claude/skills/
-!.claude/skills/**
+# Local Claude state stays out; the path-scoped rules are versioned
+# (docs/wiki/pages/decisions/ci-gate-and-scoped-agent-rules.md).
+.claude/*
+!.claude/rules/
+# The skills directory also holds locally installed third-party skills, so it
+# stays ignored; the free-models skill — what three days of being wrong taught
+# us about which signals lie — is tracked by force (`git add -f`).
 .superpowers/
 skills-lock.json
 
