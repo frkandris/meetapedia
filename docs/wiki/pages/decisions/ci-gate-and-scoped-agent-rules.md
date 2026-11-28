@@ -33,6 +33,12 @@ application's automatic deploy on push in Coolify, and set `CI_DEPLOYS=true`
 (GitHub → Settings → Variables). With only the variable, every push deploys
 twice, once unchecked; with only Coolify off, nothing deploys.
 
+**Switched on 2026-11-28 (~20:44 UTC):** Coolify → application → Advanced →
+Deployment → *Auto deploy* moved off "Deploy on push (webhooks)", and
+`CI_DEPLOYS=true`. Since then a red CI run means production did not change;
+the Redeploy button and `POST /api/v1/deploy` still work, since they do not
+use the webhook.
+
 Rejected: a local pre-push hook. It guards one laptop and is skipped with
 `--no-verify`; the gate has to sit between the repository and the server.
 

@@ -5,6 +5,9 @@ Date-grouped operation log, newest first. See [SCHEMA.md](SCHEMA.md).
 ## 2026-11-28
 - **Creation**: [[2026-11-own-pages-held-pairs-open]] — no new community since 11-23: the ≥100k wave fully collected on 11-22, and 1,188 finished pairs held open by our own blocked pages; the done-pair filter now drops blocked URLs before the cap.
 
+## 2026-11-28
+- **Update**: [[ci-gate-and-scoped-agent-rules]] — gate switched on: Coolify auto-deploy off, `CI_DEPLOYS=true`.
+
 ## 2026-11-18
 - **Creation**: [[ci-gate-and-scoped-agent-rules]] — `ci.yml` runs ruff, wiki lint and pytest; deploy job behind `CI_DEPLOYS` (Coolify auto-deploy off by hand); CLAUDE.md 44 KB → 12.5 KB, topic paragraphs verbatim into five path-scoped `.claude/rules/` files, AGENTS.md carries them all.
 
