@@ -685,3 +685,37 @@ def test_corpus_wide_invalidation_commits_in_chunks_and_misses_nothing(tmp_path)
     with sqlite3.connect(db) as conn:
         assert conn.execute("SELECT COUNT(*) FROM cache_pages"
                             " WHERE extract_fingerprint IS NOT NULL").fetchone()[0] == 0
+
+
+def test_a_blocked_url_in_an_old_search_list_does_not_hold_the_pair(tmp_path):
+    # Searched before kozossegek.com joined the blocked list: the stored list
+    # still names our own page, which was scraped but is never extracted.
+    db = _db(tmp_path)
+    own = "https://kozossegek.com/budapest/futas"
+    save_search_cache(db, "Budapest", "running", [own, URL], ["query"])
+    _save_page(db)
+    save_cache_page(db, {
+        "url": own,
+        "url_hash": hashlib.sha256(own.encode()).hexdigest()[:16],
+        "scraped_at": "2026-01-01T00:00:00+00:00",
+    })
+
+    assert _done(db, run_communities=True) == set()
+    assert _done(db, run_communities=True,
+                 blocked_domains=["kozossegek.com"]) == {("Budapest", "running")}
+
+
+def test_a_blocked_url_does_not_take_a_slot_under_the_cap(tmp_path):
+    db = _db(tmp_path)
+    own = "https://kozossegek.com/budapest/futas"
+    save_search_cache(db, "Budapest", "running", [own, URL], ["query"])
+    save_cache_page(db, {
+        "url": own,
+        "url_hash": hashlib.sha256(own.encode()).hexdigest()[:16],
+        "scraped_at": "2026-01-01T00:00:00+00:00",
+    })
+    _save_page(db, extract_fingerprint="community-v1")
+
+    # The cap counts the page the extraction loop would actually read.
+    assert _done(db, run_communities=True, max_pages=1,
+                 blocked_domains=["kozossegek.com"]) == set()

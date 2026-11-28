@@ -1084,6 +1084,7 @@ async def run_pipeline(
                 quarantine_threshold=config.extract_max_page_failures,
                 max_pages_by_city={c.name: _pages_for(c, config) for c in cities
                                    if getattr(c, "search_districts", None)},
+                blocked_domains=config.fetch_blocked_domains,
             )
     if _skip_extracted:
         # Timed because moving it to a thread is only half a fix: the SQLite

@@ -33,7 +33,9 @@ alone is tens of thousands of settlements; country-major order would reach the
 small countries in years. Within a wave the country order is still population.
 
 Wave 1 (2026-10-23): 3,169 new cities in 146 countries, ~19,000 pairs, an
-estimated $40-75 of search.
+estimated $40-75 of search. Its last pair was searched on 2026-11-22; from
+then on the collector had nothing to do again
+([[2026-11-own-pages-held-pairs-open]]).
 
 ## What had to change for it to be safe
 

@@ -1810,8 +1810,15 @@ def get_fully_processed_pairs(
     max_pages: int | None = None,
     quarantine_threshold: int = 0,
     max_pages_by_city: dict[str, int] | None = None,
+    blocked_domains: list[str] | None = None,
 ) -> set[tuple[str, str]]:
     """Return (city, topic) pairs that need no pipeline work this run.
+
+    `blocked_domains` drops a URL before the cap, as the extraction loop does:
+    a search list stored before its domain joined the blocked list still names
+    it, and that page is never extracted, so it held its pair outstanding for
+    good. 1,188 pairs, nearly all citing our own kozossegek.com listings, were
+    re-run every pass from 2026-11-23 while every one of them was finished.
 
     `max_pages_by_city` overrides `max_pages` for cities searched deeper (by
     district): judged on their first five URLs, such a pair read as done while
@@ -1855,6 +1862,7 @@ def get_fully_processed_pairs(
 
     if not db_path.exists():
         return set()
+    from .fetch import _is_blocked
 
     # Ask only for what this run reads. The venue and person columns cost three
     # more JSON traversals of every `data` blob, and `persons_data` is a whole
@@ -1949,6 +1957,8 @@ def get_fully_processed_pairs(
         except (TypeError, json.JSONDecodeError):
             log.warning("invalid_search_cache_urls", city=city, topic=topic)
             continue
+        if blocked_domains:
+            urls = [u for u in urls if not _is_blocked(u, blocked_domains)]
         _cap = (max_pages_by_city or {}).get(city, max_pages)
         if _cap is not None:
             urls = urls[:_cap]

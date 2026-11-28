@@ -384,7 +384,8 @@ async def backlog(authorization: str | None = Header(default=None)):
         # number the run actually acts on — report both, and their disagreement.
         done = get_fully_processed_pairs(
             app_state.db_path, fp, max_pages=cfg.search_max_pages,
-            quarantine_threshold=cfg.extract_max_page_failures)
+            quarantine_threshold=cfg.extract_max_page_failures,
+            blocked_domains=cfg.fetch_blocked_domains)
         total = len(app_state.cities or []) * len(app_state.topics or [])
         counts["pairs_total"] = total
         counts["pairs_done"] = len(done)
