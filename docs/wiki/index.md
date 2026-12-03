@@ -123,6 +123,7 @@ vocabulary), [faq.md](faq.md) (recurring questions).
 - [[sister-site-cross-links]] — The twin-record link between kozossegek.com and meetapedia.com — an icon on the community card only, same path, no redirect hop, suppressed where the twin would 302 home.
 
 ## Post-mortems
+- [[2026-12-district-check-starved-collector]] — After wave 2 of the world expansion the collector logged its done-pair filter and then sat 16 minutes in the district check — 360 separate thread hops on a loop busy rendering city pages — and by the time it finished the extraction park had expired, so every turn was preempted before its first pair.
 - [[2026-11-own-pages-held-pairs-open]] — Search lists stored before kozossegek.com joined the blocked list still named our own pages; the extraction loop skips them, the done-pair filter counted them, so 1,188 finished pairs were re-run every pass from 2026-11-23 while the catalogue had run out of new work.
 - [[2026-11-collector-stuck-on-dead-pairs]] — Searched pairs whose every URL failed to fetch were never marked collected, so from 2026-11-06 they filled every 15-minute collector turn and the 10,637 unsearched pairs behind them were never reached.
 - [[2026-11-guides-stuck-on-small-groups]] — From 2026-11-08 every guide pass spent its draft cap refusing small or dimensionless Hungarian groups before any model call, so the 1,191 eligible German candidates behind them were never reached.

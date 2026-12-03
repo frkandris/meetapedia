@@ -64,3 +64,7 @@ Same query as the baseline above, after the pilot pairs have been searched,
 fetched and extracted (baseline saved 2026-10-23: 557 communities in the ten).
 Expand to every city ≥1M (core topics ~$20, all topics ~$100) only if the
 pilot's gain per dollar beats the world expansion's.
+
+The collector checks whether done pairs of district cities still lack a district
+query before every turn; that check must stay one off-loop call — per pair it
+cost 16 minutes on 2026-12-03 ([[2026-12-district-check-starved-collector]]).

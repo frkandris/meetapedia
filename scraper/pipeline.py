@@ -1292,15 +1292,24 @@ async def _pairs_needing_districts(config, cities, topics, done_pairs) -> set:
     if not district_cities:
         return set()
     by_name = {t.name: t for t in topics}
-    out = set()
+    wanted = []
     for (c_name, t_name) in done_pairs:
         city, topic = district_cities.get(c_name), by_name.get(t_name)
-        if city is None or topic is None:
-            continue
-        have = set(await _off_loop(get_search_cache_queries, config.db_path, c_name, t_name))
-        if any(q not in have for q in district_queries(city, _search_terms(topic, city))):
-            out.add((c_name, t_name))
-    return out
+        if city is not None and topic is not None:
+            wanted.append((c_name, t_name, district_queries(city, _search_terms(topic, city))))
+    if not wanted:
+        return set()
+
+    # One thread hop for all of them, not one per pair. Each `_off_loop` waits
+    # for the shared lock and an executor slot and then for its turn on the
+    # event loop; with page renders saturating the loop, 360 hops took 16
+    # minutes on 2026-12-03 — past the 900 s extraction park, so the collector
+    # was preempted before its first pair, every turn.
+    def _missing() -> set:
+        return {(c, t) for c, t, queries in wanted
+                if not set(queries) <= set(get_search_cache_queries(config.db_path, c, t))}
+
+    return await _off_loop(_missing)
 
 
 def _queries_for(city: CityConfig, config: PipelineConfig) -> int | None:

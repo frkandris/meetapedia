@@ -132,3 +132,35 @@ def test_indexed_attack_probes_are_never_fetched():
     assert _is_blocked("https://x.example/?q=1+AND+SLEEP(5)", [])
     assert not looks_like_probe("https://choir.example/select-your-voice-part")
     assert not looks_like_probe("https://club.example/events?from=2026-10-01")
+
+
+def test_the_district_check_takes_one_thread_hop_for_every_pair(tmp_path, monkeypatch):
+    """One `_off_loop` per done pair cost 16 minutes under a busy event loop
+    (2026-12-03): the collector was preempted before its first pair."""
+    import asyncio
+    from types import SimpleNamespace
+
+    from scraper import pipeline
+
+    db = tmp_path / "t.db"
+    init_db(db)
+    london = CityConfig(name="London", locale="en", search_variants=["London"],
+                        search_districts=["Hackney"])
+    bath = CityConfig(name="Bath", locale="en", search_variants=["Bath"])
+    topics = [SimpleNamespace(name=n, search_terms={"en": [n]}) for n in ("choir", "chess", "yoga")]
+    save_search_cache(db, "London", "choir", [], ["choir London", "choir Hackney London"])
+    save_search_cache(db, "London", "chess", [], ["chess London"])
+
+    hops = []
+    real = pipeline._off_loop
+
+    async def _counting(fn, *a, **kw):
+        hops.append(fn)
+        return await real(fn, *a, **kw)
+
+    monkeypatch.setattr(pipeline, "_off_loop", _counting)
+    done = {("London", "choir"), ("London", "chess"), ("London", "yoga"), ("Bath", "choir")}
+    out = asyncio.run(pipeline._pairs_needing_districts(
+        SimpleNamespace(db_path=db), [london, bath], topics, done))
+    assert out == {("London", "chess"), ("London", "yoga")}
+    assert len(hops) == 1
