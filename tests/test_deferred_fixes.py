@@ -390,7 +390,9 @@ def test_healthz_stays_green_when_the_database_is_slow(tmp_path, monkeypatch):
     init_db(db)
     old = app_state.db_path
     app_state.db_path = db
-    web_app._HEALTH_COUNT_CACHE = (0, 0.0)  # force a fresh lookup
+    # -inf, not 0.0: time.monotonic() is uptime on Linux, and a CI runner
+    # booted under a minute ago read 0.0 as fresh (2026-12-03, a red deploy).
+    web_app._HEALTH_COUNT_CACHE = (0, float("-inf"))  # force a fresh lookup
     try:
         # Just past the endpoint's own 3s ceiling, not ten times it. The stub
         # blocks a real worker thread, and the test does not finish until that
