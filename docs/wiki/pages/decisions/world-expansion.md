@@ -3,7 +3,7 @@ type: Decision
 title: The World Expansion, in Waves by City Size
 description: Every country DataForSEO can search, largest population first, in waves of decreasing city size, with the search placed by country and capped at $5 a day.
 tags: [expansion, cities, search, dataforseo, cost, wikidata]
-timestamp: 2026-10-23
+timestamp: 2026-12-03
 resource: scripts/import_world.py
 ---
 # The World Expansion, in Waves by City Size
@@ -36,6 +36,13 @@ Wave 1 (2026-10-23): 3,169 new cities in 146 countries, ~19,000 pairs, an
 estimated $40-75 of search. Its last pair was searched on 2026-11-22; from
 then on the collector had nothing to do again
 ([[2026-11-own-pages-held-pairs-open]]).
+
+Wave 2 (2026-12-03, ≥15,000): 3,202 new cities in 168 countries, ~19,200
+pairs at six core topics; 136 skipped as within 3 km of a listed city.
+Largest additions: Poland 239, Ukraine 198, Argentina 168, Belgium 84, Czech
+Republic 83 — the United States only 77, the uneven Wikidata typing again. At
+one query per pair under the $1/day ceiling the search takes about a month,
+as wave 1 did.
 
 ## What had to change for it to be safe
 

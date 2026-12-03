@@ -1219,6 +1219,12 @@ countries:
     population: 2188
     dataforseo_location: 2574
     search_language: en
+  - name: "Tokelau"
+    iso2: "TK"
+    wikidata: Q36823
+    population: 1910
+    dataforseo_location: 2772
+    search_language: en
   - name: "Niue"
     iso2: "NU"
     wikidata: Q34020
@@ -1231,16 +1237,10 @@ countries:
     population: 1692
     dataforseo_location: 2162
     search_language: en
-  - name: "Tokelau"
-    iso2: "TK"
-    wikidata: Q36823
-    population: 1499
-    dataforseo_location: 2772
-    search_language: en
   - name: "Vatican City"
     iso2: "VA"
     wikidata: Q237
-    population: 882
+    population: 949
     dataforseo_location: 2336
     search_language: it
   - name: "Cocos (Keeling) Islands"

@@ -2,6 +2,9 @@
 
 Date-grouped operation log, newest first. See [SCHEMA.md](SCHEMA.md).
 
+## 2026-12-03
+- **Update**: [[world-expansion]] — wave 2 (≥15,000) imported: 3,202 cities in 168 countries, ~19,200 core pairs; the collector had been idle since 2026-11-22.
+
 ## 2026-11-28
 - **Creation**: [[2026-11-own-pages-held-pairs-open]] — no new community since 11-23: the ≥100k wave fully collected on 11-22, and 1,188 finished pairs held open by our own blocked pages; the done-pair filter now drops blocked URLs before the cap.
 
