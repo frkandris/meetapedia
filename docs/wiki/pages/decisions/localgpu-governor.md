@@ -3,7 +3,7 @@ type: Decision
 title: The Local GPU Governor and Provider Absence
 description: Our own GPU may be off, asleep or throttled by its owner; production treats that as absence, not failure, and a governor sizes the model to what the owner leaves free.
 tags: [providers, router, local-inference, llama-cpp, launchd, macos]
-timestamp: 2026-10-23
+timestamp: 2026-12-18
 resource: tools/localgpu-governor/governor.py
 ---
 # The Local GPU Governor and Provider Absence
@@ -103,3 +103,9 @@ golden pages ×2; `bench_matrix.sh` runs configurations on port 8090.
   the production model as baseline (`tools/localgpu-governor/score_models.sh`):
   Qwen3.5-4B Q6_K **83** at 182 pages/h; Qwen3.8-4B Q6_K **78** at 152;
   Qwen3.8-9B Q4_K_M **78** at 141. Lower and slower — the 4B stays.
+- **K2 Horizon 3.7B is not the upgrade either (2026-12-18).** `IFM/K2-Horizon-3.7B-GGUF`
+  Q6_K (the official build; the card lists English only) against production's
+  model, same 40-page golden set and flags, one run on AC while the owner was
+  working: Qwen3.5-4B Q6_K **82** at 355 pages/h, 40/40 answered; K2 Horizon
+  **57** at 174, 38/40 (two runaways at the 2,000-token cap). It needs llama.cpp
+  ≥ b11454, so both ran on Homebrew's build 13368, not production's b11189.
