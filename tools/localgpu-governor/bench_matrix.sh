@@ -4,7 +4,7 @@
 # Usage: tools/localgpu-governor/bench_matrix.sh PAGES.json OUT_DIR
 set -eu
 PAGES=$1; OUT=$2; mkdir -p "$OUT"
-LS=${LLAMA_SERVER:-$HOME/opt/llama-b11189/llama-b11189/llama-server}
+LS=${LLAMA_SERVER:-$HOME/opt/llama-b13368/llama-b13368/llama-server}
 M=${MODEL:-$HOME/models/Qwen3.5-4B-Q6_K.gguf}
 D=${DRAFT:-$HOME/models/Qwen3.5-0.8B-Q8_0.gguf}
 KEY=${KEY_FILE:-$HOME/.meetapedia/localgpu.key}

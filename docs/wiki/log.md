@@ -12,6 +12,7 @@ Date-grouped operation log, newest first. See [SCHEMA.md](SCHEMA.md).
 - **Update**: [[i18n-and-site-detection]] — About page: the author line now says "one of {author}'s open-source nonprofit projects" (was "hobby project") and `PROJECT_AUTHOR_URL` points to https://ptothandras.com/ instead of LinkedIn.
 
 ## 2026-12-18
+- **Update**: [[localgpu-governor]], [[local-gpu-machine-setup]] — llama.cpp b11189 → b13368 (official release): +10% prompt, +6% generation in `llama-bench`, same quality; golden-set runs are too noisy to measure speed.
 - **Update**: [[localgpu-governor]] — K2 Horizon 3.7B scores 57 at half the speed against the production Qwen3.5-4B's 82; the 4B stays.
 - **Update**: [[free-model-catalogue-churn]] — Mistral's free `mistral-small-latest` is allowed 0 requests a minute and its refusals blocked the whole provider daily; replaced by Ministral 14B (58) and 8B (50) as separate 2-rpm entries. `open-mistral-nemo` was already serving the 8B. Groq `rpd` 1000 → 100, from its own 429.
 

@@ -2,7 +2,7 @@
 # Install the localgpu governor and the tunnel as launchd agents on this Mac.
 #
 # Prerequisites (docs/wiki/pages/operations/local-gpu-machine-setup.md):
-#   ~/opt/llama-b11189/llama-b11189/llama-server, ~/models/Qwen3.5-4B-Q6_K.gguf,
+#   ~/opt/llama-b13368/llama-b13368/llama-server, ~/models/Qwen3.5-4B-Q6_K.gguf,
 #   ~/.meetapedia/localgpu.key (production's LOCAL_GPU_KEY, mode 600),
 #   ~/.cloudflared/config.yml + the meetapedia-gpu tunnel credentials.
 #

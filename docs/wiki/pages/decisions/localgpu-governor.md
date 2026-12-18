@@ -109,3 +109,14 @@ golden pages ×2; `bench_matrix.sh` runs configurations on port 8090.
   working: Qwen3.5-4B Q6_K **82** at 355 pages/h, 40/40 answered; K2 Horizon
   **57** at 174, 38/40 (two runaways at the 2,000-token cap). It needs llama.cpp
   ≥ b11454, so both ran on Homebrew's build 13368, not production's b11189.
+- **llama.cpp b11189 → b13368 (2026-12-18): a small gain, and a lesson in
+  measuring it.** `llama-bench` with fixed token counts, five interleaved rounds
+  on an idle Mac: prompt 246 → 272 tok/s (+10%, faster in 5 of 5 rounds),
+  generation 13.4 → 14.1 (+6%, 4 of 5). Golden-set quality is the same (81-83
+  against 80-82). The golden-set runs could *not* show the speed: the same
+  binary gave 181 to 311 pages/h depending on whether the owner was typing, and
+  the first idle pair suggested +15%, which two later rounds did not repeat.
+  Use `score_models.sh` for quality and `llama-bench`, interleaved, for speed.
+  The build is the official release, the same commit as Homebrew's 1.2.0 but
+  without its shared-library dependencies. Rollback: `~/opt/llama-b11189` is
+  kept; put its path back in `governor.py` and re-run `install.sh`.

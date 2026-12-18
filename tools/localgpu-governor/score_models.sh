@@ -14,7 +14,7 @@ set -u
 GOLDEN=$1; shift
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)
-LS=${LLAMA_SERVER:-$HOME/opt/llama-b11189/llama-b11189/llama-server}
+LS=${LLAMA_SERVER:-$HOME/opt/llama-b13368/llama-b13368/llama-server}
 KEY=${KEY_FILE:-$HOME/.meetapedia/localgpu.key}
 GOV=${GOVERNOR:-$HOME/.meetapedia/bin/localgpu-governor.py}
 PY=${PY:-$ROOT/.venv/bin/python}

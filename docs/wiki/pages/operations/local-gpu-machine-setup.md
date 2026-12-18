@@ -3,7 +3,7 @@ type: Runbook
 title: Setting Up the Local GPU Machine From Scratch
 description: Exact steps to turn a freshly installed Apple Silicon Mac back into the `localgpu` provider — llama.cpp, the model, two launchd agents, and retaking the existing named tunnel.
 tags: [operations, local-inference, llama-cpp, cloudflare-tunnel, launchd, providers]
-timestamp: 2026-09-25
+timestamp: 2026-12-18
 resource: config/providers.yaml
 ---
 
@@ -45,8 +45,9 @@ costs a redeploy and buys nothing.
 
 ```bash
 brew install cloudflared
-# llama.cpp: the official release binary (brew lagged at b11146); production runs b11189
-mkdir -p ~/opt && cd ~/opt   # unpack llama-bNNNNN-bin-macos-arm64.zip here, verify its sha256
+# llama.cpp: the official release binary, not brew (its build links brew's ggml, so
+# `brew upgrade` would change it); production runs b13368 since 2026-12-18
+mkdir -p ~/opt && cd ~/opt   # unpack llama-bNNNNN-bin-macos-arm64.tar.gz into ~/opt/llama-bNNNNN/, verify its sha256
 hf auth login                 # a read token; anonymous downloads are throttled to ~0.5-1.5 MB/s
 mkdir -p ~/models && hf download unsloth/Qwen3.5-4B-GGUF Qwen3.5-4B-Q6_K.gguf --local-dir ~/models
 mkdir -p ~/.meetapedia && chmod 700 ~/.meetapedia
@@ -60,7 +61,7 @@ argument, so the literal key would be visible to any process on the machine.
 Two launchd agents in `~/Library/LaunchAgents`, both `RunAtLoad` + `KeepAlive`, both
 wrapped in `caffeinate -i`, logging to `~/Library/Logs/meetapedia/`:
 
-- `com.meetapedia.llama` → `caffeinate -i ~/opt/llama-b11189/llama-b11189/llama-server
+- `com.meetapedia.llama` → `caffeinate -i ~/opt/llama-b13368/llama-b13368/llama-server
   -m ~/models/Qwen3.5-4B-Q6_K.gguf --alias qwen3.5-4b-q6k --host 127.0.0.1 --port 8080
   -c 20480 -np 2 -fa on -ctk q8_0 -ctv q8_0 -ngl 99
   --api-key-file ~/.meetapedia/localgpu.key --reasoning off`

@@ -272,7 +272,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("command", choices=["run", "status", "pause", "resume"])
     ap.add_argument("--llama-server",
-                    default=str(HOME / "opt/llama-b11189/llama-b11189/llama-server"))
+                    default=str(HOME / "opt/llama-b13368/llama-b13368/llama-server"))
     ap.add_argument("--model", default=str(HOME / "models/Qwen3.5-4B-Q6_K.gguf"))
     ap.add_argument("--alias", default="qwen3.5-4b-q6k",
                     help="the model name config/providers.yaml uses")
