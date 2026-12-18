@@ -3,7 +3,7 @@ type: Concept
 title: Free Model Catalogue Churn
 description: A free model is a loan, not an asset — three have now been withdrawn with the same 404 sentence, and a retired entry keeps costing one call per run until it is deleted.
 tags: [providers, router, openrouter, free-tier, measurement]
-timestamp: 2026-09-21
+timestamp: 2026-12-18
 resource: config/providers.yaml
 ---
 
@@ -33,6 +33,27 @@ It is distinguishable from the `open-mistral-nemo` case — which disappears fro
 the catalogue listing and comes back — because a real call agrees with the
 listing. Check both before deleting: a model absent from the listing but
 answering calls is a listing bug, and the reverse is a retirement.
+
+## A limit of zero, and a name that changed underneath (2026-12-18)
+
+Two quieter forms, both found on Mistral with one tiny call per model:
+
+- **Listed, live, and allowed zero times.** `mistral-small-latest` answered every
+  call with 429 and `x-ratelimit-limit-req-minute: 0`. It reads like congestion,
+  but no wait will fix it. As the first pick of a two-model entry it also
+  triggered the ledger's "refusing everything" block after 25 refusals, which
+  blocks the *provider*, so the healthy second model was lost too: about one
+  answer a day on most days from 2026-12-08.
+- **An alias that now serves something else.** `open-mistral-nemo` answers with
+  `"model": "ministral-8b-2512"`. Its measured 76 belonged to the old weights;
+  the model behind the name scored 50.
+
+So read the rate-limit headers and the response's own `model` field, not just
+the status code. Models with separate allowances get separate entries in
+`config/providers.yaml`, so that one refusal cannot silence the other.
+
+The same day Groq's refusals showed its allowance cut from 1,000 to 100 requests
+a day per model.
 
 ## Why a retired entry is deleted, not disabled
 

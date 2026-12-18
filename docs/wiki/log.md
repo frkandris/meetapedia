@@ -2,6 +2,9 @@
 
 Date-grouped operation log, newest first. See [SCHEMA.md](SCHEMA.md).
 
+## 2026-12-18
+- **Update**: [[free-model-catalogue-churn]] — Mistral's free `mistral-small-latest` is allowed 0 requests a minute and its refusals blocked the whole provider daily; replaced by Ministral 14B (58) and 8B (50) as separate 2-rpm entries. `open-mistral-nemo` was already serving the 8B. Groq `rpd` 1000 → 100, from its own 429.
+
 ## 2026-12-03
 - **Creation**: [[2026-12-district-check-starved-collector]] — wave 2 searched nothing: 360 per-pair thread hops took 16 min on a busy loop, past the extraction park; one hop now.
 - **Update**: [[world-expansion]] — wave 2 (≥15,000) imported: 3,202 cities in 168 countries, ~19,200 core pairs; the collector had been idle since 2026-11-22.

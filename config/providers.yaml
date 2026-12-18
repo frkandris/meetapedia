@@ -108,14 +108,16 @@ providers:
     api_key_env: GROQ_API_KEY
     base_url: https://api.groq.com/openai/v1
     rpm: 30
-    # 1000, not 14400. 14,400/day is Groq's *organisation* default; the docs'
-    # per-model table gives every model we run (gpt-oss-120b, gpt-oss-20b,
-    # qwen3.6-27b) "RPM 30, RPD 1K, TPM 8K, TPD 200K" — confirmed against
-    # console.groq.com/docs/rate-limits on 2026-09-05. It is not the binding
-    # limit (tpd is), but the ledger budgeted against a figure 14x too high.
-    rpd: 1000
+    # 100 since 2026-12-18 (was 1000, and 14400 before that). Groq's own 429
+    # for gpt-oss-120b says "requests per day (RPD): Limit 100, Used 100"
+    # (2026-12-17 and 12-18), and the `x-ratelimit-limit-requests: 100` header
+    # says the same for qwen3.8-27b. A third-party article dates the cut to
+    # 2026-12-14; a search snippet of the docs page still showed 1K, so trust
+    # the refusal, not the page.
+    rpd: 100
     # Measured from Groq's own 429 on 2026-08-20: "tokens per day (TPD):
-    # Limit 200000". This, not rpd, is what ends Groq's day.
+    # Limit 200000". At ~2,000 tokens a call this and `rpd` now end the day at
+    # about the same point.
     tpd: 200000
     models:
       - model: openai/gpt-oss-120b
@@ -143,7 +145,9 @@ providers:
     api_key_env: GROQ_API_KEY
     base_url: https://api.groq.com/openai/v1
     rpm: 30
-    rpd: 1000
+    # Same cut as `groq` above. This model's own 429s still quote the token
+    # limit; 100 is taken from its two siblings on the same account.
+    rpd: 100
     tpd: 200000
     models:
       - model: openai/gpt-oss-20b
@@ -275,29 +279,47 @@ providers:
   # errors on 2026-09-11, against 1,102 errors the day before the split.
 
   # ── Mistral ───────────────────────────────────────────────────────────────
-  # `rpd: 500` is an estimate and has never been anything else. Mistral moved
-  # its free-tier limits behind a login (admin.mistral.ai/plateforme/limits) and
-  # publishes no number anywhere public — checked 2026-09-19 — so the widely
-  # quoted figures are third-party. The ledger is what makes this safe: it
-  # learned 406 on 2026-09-17 from a 429 and 382 on 2026-09-19, both well under
-  # the 500 planned here, and a learned ceiling expires so a quiet day cannot
-  # pin us low forever.
+  # SPLIT IN TWO and re-modelled on 2026-12-18. Mistral's limits are per model,
+  # and its response headers state them:
   #
-  # Deliberately not hand-corrected to the observed number. A figure typed from
-  # yesterday's observation goes stale exactly the way Groq's `rpd: 14400` did
-  # (wrong by 14x for eighteen days); the learned ceiling re-measures every day
-  # and costs one refused call to do it.
+  #     mistral-small-latest    x-ratelimit-limit-req-minute: 0   (always 429)
+  #     mistral-medium-latest   x-ratelimit-limit-req-minute: 0   (always 429)
+  #     ministral-14b-latest    2 a minute, 40,000 tokens a minute
+  #     ministral-8b-latest     2 a minute, 40,000 tokens a minute
+  #
+  # mistral-small (quality 80) was the first pick of the single old entry, so it
+  # collected 25 refusals every morning and the ledger's "refusing everything"
+  # rule then blocked the whole provider until midnight, taking the working
+  # second model with it: ~1 answer a day on most days from 2026-12-08.
+  #
+  # `open-mistral-nemo` is gone as well: the name still answers, but the
+  # response says `"model": "ministral-8b-2512"`, so its 76 described a model
+  # that no longer runs. The 8B is listed under its own name instead.
+  #
+  # `rpd: 500` is an estimate: no daily number is published or sent in a header.
+  # The ledger learns the real one from a daily 429.
+  #
+  # Quality: hu golden set, 8 pages, sample ed8358bc46a5, 2026-12-18, all 8
+  # answered by both. On the same sample localgpu scored 70 and Flash-Lite 50.
   - name: mistral
     enabled: true
     api_key_env: MISTRAL_API_KEY
     base_url: https://api.mistral.ai/v1
-    rpm: 20
+    rpm: 2
     rpd: 500
     models:
-      - model: mistral-small-latest
-        quality: 80
-      - model: open-mistral-nemo
-        quality: 76
+      - model: ministral-14b-latest
+        quality: 58
+
+  - name: mistral_8b
+    enabled: true
+    api_key_env: MISTRAL_API_KEY
+    base_url: https://api.mistral.ai/v1
+    rpm: 2
+    rpd: 500
+    models:
+      - model: ministral-8b-latest
+        quality: 50
 
   # ── OpenRouter (`:free` models) ───────────────────────────────────────────
   # One key, many models. Was the tightest free budget of the set at 50/day
@@ -410,8 +432,8 @@ providers:
         # own non-determinism (±5), not how much the score moves with different
         # pages. The 2-page 20 and the 20-page 74 are different samples, and
         # they are what say the number is sample-sensitive. Taking 74 rather
-        # than the flattering 86 keeps it *below* mistral-small (80): the fleet
-        # still opens on Mistral, and this is second. On 95 calls a day the
+        # than the flattering 86 keeps it *below* mistral-small (80, removed
+        # 2026-12-18), which the fleet then opened on. On 95 calls a day the
         # blast radius of being wrong is bounded either way, but there is no
         # reason to buy the optimistic reading.
         #
