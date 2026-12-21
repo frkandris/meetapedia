@@ -2,6 +2,9 @@
 
 Date-grouped operation log, newest first. See [SCHEMA.md](SCHEMA.md).
 
+## 2026-12-21
+- **Update**: [[i18n-and-site-detection]] — About page: the author line now says "one of {author}'s open-source nonprofit projects" (was "hobby project") and `PROJECT_AUTHOR_URL` points to https://ptothandras.com/ instead of LinkedIn.
+
 ## 2026-12-18
 - **Update**: [[free-model-catalogue-churn]] — Mistral's free `mistral-small-latest` is allowed 0 requests a minute and its refusals blocked the whole provider daily; replaced by Ministral 14B (58) and 8B (50) as separate 2-rpm entries. `open-mistral-nemo` was already serving the 8B. Groq `rpd` 1000 → 100, from its own 429.
 

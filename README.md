@@ -25,7 +25,7 @@ At the time of writing it tracks 774 cities across 63 countries and 36 interest 
 
 ## Who makes it
 
-A hobby project by **[P. Tóth András](https://www.linkedin.com/in/ptothandras/)**, built
+One of the open-source nonprofit projects of **[P. Tóth András](https://ptothandras.com/)**, built
 and run in the open. Nothing here is a company, a product, or a business — it is one
 person's answer to "why is this so hard to look up?"
 

@@ -41,5 +41,5 @@ Topic labels are a **separate** system (`get_topic_labels(lang)`, same override-
 `lang_context` also injects `sister_url` (same path on the other host), `sister_name`,
 `sister_key` (the *other* site's language: `hu` on meetapedia, `en` on kozossegek) and
 the project identity constants `PROJECT_AUTHOR` / `PROJECT_AUTHOR_URL` /
-`PROJECT_REPO_URL` used by the About page. City-scoped routes override `sister_url`
+`PROJECT_REPO_URL` used by the About page. The author link goes to https://ptothandras.com/; the About line calls the site one of the author's open-source nonprofit projects. City-scoped routes override `sister_url`
 after the spread. See [[sister-site-cross-links]].

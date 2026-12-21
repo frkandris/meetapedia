@@ -96,13 +96,13 @@ def test_about_page_credits_the_author_and_repo(client):
         r = client.get("/rolunk", headers=headers)
         assert r.status_code == 200
         assert "P. Tóth András" in r.text
-        assert "https://www.linkedin.com/in/ptothandras/" in r.text
+        assert "https://ptothandras.com/" in r.text
         assert "https://github.com/frkandris/meetapedia" in r.text
 
 
 def test_about_page_names_the_sister_edition(client):
     koz = client.get("/rolunk", headers=KOZ)
-    assert "meetapedia.com</a> projekt része" in koz.text
+    assert "meetapedia.com</a> része" in koz.text
 
     meet = client.get("/rolunk", headers=MEET)
     assert "Hungarian edition is" in meet.text

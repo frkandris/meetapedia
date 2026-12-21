@@ -1082,8 +1082,8 @@ _T: dict[str, dict[str, str]] = {
     # ready-made <a> tags from the template and the result is rendered |safe —
     # the link text has to sit inside the sentence, not next to it.
     "about_open_source": "open source",
-    "about_project_line_hu": "It is an {open_source} hobby project by {author}; its Hungarian edition is {sister}.",
-    "about_project_line_en": "This site is part of the {sister} project — an {open_source} hobby project by {author}.",
+    "about_project_line_hu": "It is one of {author}'s {open_source} nonprofit projects; its Hungarian edition is {sister}.",
+    "about_project_line_en": "This site is part of {sister}, one of {author}'s {open_source} nonprofit projects.",
     # The About page tells a reader what the site is and how far to trust it.
     # It used to end in every city of the site, A to Z — 1,312 tiles on
     # kozossegek.com — which answered no question anyone brings to an About page.
@@ -1331,8 +1331,8 @@ _T: dict[str, dict[str, str]] = {
     "about_fix_text": "Küldd be azt a közösséget, amelyet még nem találtunk meg. Ha egy közösség oldalán valami nem stimmel, az oldalon lévő javítás linkkel jelezd — amit bejelentesz, azt javítjuk.",
     "about_fix_cta": "Közösség beküldése",
     "about_open_source": "nyílt forráskódú",
-    "about_project_line_hu": "{author} {open_source} hobbiprojektje; magyar kiadása a {sister}.",
-    "about_project_line_en": "Ez az oldal a {sister} projekt része — {author} {open_source} hobbiprojektje.",
+    "about_project_line_hu": "{author} egyik {open_source}, nonprofit projektje; magyar kiadása a {sister}.",
+    "about_project_line_en": "Ez az oldal a {sister} része, {author} egyik {open_source}, nonprofit projektje.",
     "footer_tagline": "Magyarország közösségei egy helyen",
     "sister_notice_hu": "Ez az oldal magyarul is elérhető itt: {sister_name}",
     "sister_notice_en": "Ez az oldal angolul is elérhető itt: {sister_name}",
@@ -2749,7 +2749,7 @@ def make_t(lang: str, **defaults):
 # that credits the project. The repo URL follows the 2026-07 rename to
 # meetapedia; GitHub redirects the old community-scraper path.
 PROJECT_AUTHOR = "P. Tóth András"
-PROJECT_AUTHOR_URL = "https://www.linkedin.com/in/ptothandras/"
+PROJECT_AUTHOR_URL = "https://ptothandras.com/"
 PROJECT_REPO_URL = "https://github.com/frkandris/meetapedia"
 
 
