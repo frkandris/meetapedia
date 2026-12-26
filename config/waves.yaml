@@ -8,7 +8,7 @@
 # `cities`: a file in config/waves/, built by scripts/build_waves.py.
 # `topic`:  one more topic for the core-tier cities outside
 #           `pipeline.country_priority`, where topics.yaml has terms in the
-#           city's language. Ordered by communities per city, measured
+#           city's language (scripts/wave_search_terms.yaml). Ordered by communities per city, measured
 #           2026-12-26 on the 634 cities that run every topic (martial_arts
 #           3.45 … hiking 0.91). Left out: `other` (no subject to search for),
 #           `hagyomanyorzes` (Hungarian market) and the five under 0.8.

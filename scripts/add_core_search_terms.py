@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add search terms for the core topics in every language the world import uses.
+"""Add search terms in every language the world import uses: core topics and topic waves.
 
 `pipeline.core_topics` are the only topics searched in `topic_tier: core`
 cities, which is every city the world expansion adds (2026-10-23). A locale with
@@ -7,6 +7,10 @@ no `search_terms` silently falls back to English (`pipeline.py`), which for an
 Arabic, Thai or Russian-speaking city searches for what local groups do not
 write. `build_queries` uses the first two terms of a locale, so two or three
 well-chosen ones are the whole value.
+
+The topic waves (config/waves.yaml) skip a city whose language has no terms for
+their topic, so those live here too, in `wave_search_terms.yaml` beside this
+script: 23 topics in 31 languages, plus the gaps in the older ones (2026-12-26).
 
 Idempotent and additive: a locale already present for a topic is left alone.
 
@@ -20,7 +24,10 @@ import json
 import re
 from pathlib import Path
 
+import yaml
+
 TOPICS_YAML = Path(__file__).resolve().parent.parent / "config" / "topics.yaml"
+WAVE_TERMS_YAML = Path(__file__).resolve().parent / "wave_search_terms.yaml"
 
 TERMS: dict[str, dict[str, list[str]]] = {
     "senior": {
@@ -255,13 +262,14 @@ TERMS: dict[str, dict[str, list[str]]] = {
 
 def add_terms(text: str) -> tuple[str, int]:
     added = 0
-    for topic, by_locale in TERMS.items():
+    wave_terms = yaml.safe_load(WAVE_TERMS_YAML.read_text(encoding="utf-8"))
+    for topic, by_locale in [*TERMS.items(), *wave_terms.items()]:
         m = re.search(rf"^  - name: {re.escape(topic)}\n    search_terms:\n((?:      .+\n)+)",
                       text, re.M)
         if not m:
             raise SystemExit(f"topic {topic!r} not found in {TOPICS_YAML}")
         block = m.group(1)
-        have = set(re.findall(r"^      ([a-z-]+):", block, re.M))
+        have = set(re.findall(r'^      "?([a-z-]+)"?:', block, re.M))
         lines = [f"      {loc}: [{', '.join(json.dumps(t, ensure_ascii=False) for t in terms)}]\n"
                  for loc, terms in by_locale.items() if loc not in have]
         added += len(lines)

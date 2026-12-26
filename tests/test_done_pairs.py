@@ -281,7 +281,8 @@ def test_the_filter_scans_an_index_not_the_table(tmp_path):
             "SELECT sql FROM sqlite_master WHERE type='index'"
             " AND name='idx_cache_pages_done'").fetchone()
     # An index is used at all…
-    assert "SCAN cache_pages USING INDEX" in plan, plan
+    # (Newer SQLite says "USING COVERING INDEX".)
+    assert "INDEX idx_cache_pages_done" in plan, plan
     # …and it is the one that covers the query. EXPLAIN QUERY PLAN cannot tell
     # a covering partial index from a thin one — both read
     # "SCAN cache_pages USING INDEX <name>" — so the plan alone passes happily
@@ -719,3 +720,57 @@ def test_a_blocked_url_does_not_take_a_slot_under_the_cap(tmp_path):
     # The cap counts the page the extraction loop would actually read.
     assert _done(db, run_communities=True, max_pages=1,
                  blocked_domains=["kozossegek.com"]) == set()
+
+
+def test_a_collected_pair_ignores_a_stale_page_beyond_its_cap(tmp_path):
+    """Its own pages all failed to fetch; the stale one belongs to another pair.
+    46 production pairs, found by comparing both filters on 2026-12-26."""
+    db = tmp_path / "scraper.db"
+    init_db(db)
+    save_search_cache(db, "Budapest", "running", ["https://dead.example/", URL], ["query"])
+    _save_page(db, extract_fingerprint="community-v1")
+    assert _done(db, max_pages=1) == set()  # may still be fetched
+    mark_search_collection_complete(db, "Budapest", "running")
+    assert _done(db, max_pages=1) == {("Budapest", "running")}
+    assert _done(db, max_pages=2) == set()
+
+
+def test_a_finished_pair_never_pays_for_the_blocked_check(tmp_path, monkeypatch):
+    """~17 s of pure Python per pass in production, for a verdict it cannot change."""
+    from scraper import fetch
+    db = _db(tmp_path)
+    _save_page(db)
+    mark_search_collection_complete(db, "Budapest", "running")
+
+    def boom(*_):
+        raise AssertionError("checked a finished pair")
+    monkeypatch.setattr(fetch, "_is_blocked", boom)
+    assert _done(db, run_venues=True, blocked_domains=["x.com"]) == {("Budapest", "running")}
+
+
+def test_a_venue_run_leaves_the_blob_alone(tmp_path):
+    """Every extraction pass runs venues; reading `persons_data` from 271,890
+    blobs for it took the filter to 28-65 s with person extraction off."""
+    from scraper import db as db_module
+    from scraper.db import ensure_venue_index
+    db = _db(tmp_path)
+    _save_page(db)
+    ensure_venue_index(db)
+    ensure_venue_index(db)  # safe on every boot
+    seen: list[str] = []
+    connect = db_module._connect
+
+    def traced(path):
+        conn = connect(path)
+        conn.set_trace_callback(seen.append)
+        return conn
+    db_module._connect = traced
+    try:
+        assert _done(db, run_venues=True) == {("Budapest", "running")}
+    finally:
+        db_module._connect = connect
+    assert not [q for q in seen if "persons_data" in q]
+    venue_query = next(q for q in seen if "venue_fingerprint" in q)
+    with sqlite3.connect(db) as con:
+        plan = " ".join(map(str, con.execute("EXPLAIN QUERY PLAN " + venue_query).fetchall()))
+    assert "idx_cache_pages_venue" in plan, plan

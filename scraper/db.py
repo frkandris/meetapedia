@@ -1,5 +1,6 @@
 import json
 import sqlite3
+import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -147,6 +148,33 @@ def backfill_records_count(db_path: Path) -> int:
         return 0
     with _connect(db_path) as conn:
         return _backfill_records_count(conn)
+
+
+def ensure_venue_index(db_path: Path) -> None:
+    """The index the done-pair filter reads venue fingerprints from.
+
+    Not in `init_db`: building it reads the whole of `cache_pages` (~9 GB file),
+    and that is the startup path. The plain scan first pulls those pages into
+    the OS cache without a lock, so CREATE INDEX holds the single writer slot
+    for seconds even on a cold disk. Until it exists the filter is only slower.
+    """
+    if not db_path.exists():
+        return
+    with _connect(db_path) as conn:
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE type='index'"
+                        " AND name='idx_cache_pages_venue'").fetchone():
+            return
+        started = time.monotonic()
+        conn.execute("SELECT COUNT(venue_fingerprint) FROM cache_pages").fetchone()
+        locked = time.monotonic()
+        conn.execute("""
+            CREATE INDEX IF NOT EXISTS idx_cache_pages_venue
+            ON cache_pages(venue_fingerprint, url_hash)
+            WHERE scraped_at IS NOT NULL
+        """)
+        conn.commit()
+        log.info("venue_index_built", read_seconds=round(locked - started, 1),
+                 lock_seconds=round(time.monotonic() - locked, 1))
 
 
 def _backfill_records_count(conn: sqlite3.Connection) -> int:
@@ -1804,15 +1832,25 @@ def get_collected_pairs(db_path: Path, max_pages: int) -> set[tuple[str, str]]:
     return {(row[0], row[1]) for row in rows}
 
 
-def get_open_waves(db_path: Path) -> set[str]:
-    """Names of the expansion waves opened so far (see waves.py)."""
+def get_open_waves(db_path: Path) -> dict[str, str]:
+    """Expansion waves opened so far, name -> opened_at, oldest first (waves.py)."""
     if not db_path.exists():
-        return set()
+        return {}
     with _connect(db_path) as conn:
         if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' "
                             "AND name='open_waves'").fetchone():
-            return set()
-        return {r[0] for r in conn.execute("SELECT name FROM open_waves")}
+            return {}
+        return dict(conn.execute(
+            "SELECT name, opened_at FROM open_waves ORDER BY opened_at").fetchall())
+
+
+def count_collected_since(db_path: Path, since_iso: str) -> int:
+    """Pairs whose collection finished at or after `since_iso`."""
+    if not db_path.exists():
+        return 0
+    with _connect(db_path) as conn:
+        return conn.execute("SELECT COUNT(*) FROM search_cache WHERE collected_at >= ?",
+                            (since_iso,)).fetchone()[0]
 
 
 def record_open_wave(db_path: Path, name: str) -> None:
@@ -1865,15 +1903,8 @@ def get_fully_processed_pairs(
     """
     import hashlib
 
-    # The same URL ranks for several topics in one city, so this is called more
-    # than once per page across ~54K search-cache rows.
-    _hash_memo: dict[str, str] = {}
-
     def _url_hash(url: str) -> str:
-        h = _hash_memo.get(url)
-        if h is None:
-            h = _hash_memo[url] = hashlib.sha256(url.encode()).hexdigest()[:16]
-        return h
+        return hashlib.sha256(url.encode()).hexdigest()[:16]
 
     def _json_object_keys(raw: str | None) -> set[str]:
         if not raw:
@@ -1888,26 +1919,19 @@ def get_fully_processed_pairs(
         return set()
     from .fetch import _is_blocked
 
-    # Ask only for what this run reads. The venue and person columns cost three
-    # more JSON traversals of every `data` blob, and `persons_data` is a whole
-    # sub-object pulled out as text and re-parsed in Python — over ~207K cached
-    # pages, for a caller that never looks at it. /v1/backlog and every
-    # `search_only` run take the defaults, where run_venues and run_persons are
-    # both false, and the endpoint was timing out past 200 seconds.
-    want_extras = run_venues or run_persons
-    # `records_count` replaces two JSON traversals of `data`. That blob is
-    # ~30 KB per row in production and `json_type(data,'$.records')` makes
-    # SQLite read every one of ~207K of them: measured on a 6.15 GB copy the
-    # filter took 13.2 s against 0.7 s with small blobs, which is why
-    # /v1/backlog answered 524 after 125 seconds. Only the person path still
-    # opens the blob, and only when persons are actually being extracted.
+    # Ask only for what this run reads. `records_count` replaces two JSON
+    # traversals of `data`: that blob is ~30 KB per row in production, and on a
+    # 6.15 GB copy the filter took 13.2 s against 0.7 s with small blobs, which
+    # is why /v1/backlog answered 524 after 125 seconds. Only the person path
+    # still opens the blob, and only when persons are actually being extracted:
+    # until 2026-12-26 a venue run read `persons_data` out of all 271,890 blobs
+    # too, on every extraction pass, with person extraction switched off.
     cols = ["url_hash", "extract_fingerprint", "records_count"]
-    if want_extras:
-        cols += ["venue_fingerprint", "person_fingerprint",
-                 "json_extract(data, '$.persons_data')"]
+    if run_persons:
+        cols += ["person_fingerprint", "json_extract(data, '$.persons_data')"]
 
     with _connect(db_path) as conn:
-        # One snapshot for all three reads. The bulk scan and the NULL fallback
+        # One snapshot for all the reads. The bulk scan and the NULL fallback
         # are separate statements and the backfill runs concurrently in the
         # background: without a transaction a row can flip NULL -> count between
         # them, so the first read calls it unextracted and the second no longer
@@ -1928,16 +1952,20 @@ def get_fully_processed_pairs(
                 "extract_fingerprint": row[1],
                 "records_present": count is not None and count >= 0,
                 "has_communities": count is not None and count > 0,
-                "venue_fingerprint": None,
                 "person_fingerprint": None,
                 "person_keys": frozenset(),
                 "quarantined": False,
             }
-            if want_extras:
-                entry["venue_fingerprint"] = row[3]
-                entry["person_fingerprint"] = row[4]
-                entry["person_keys"] = _json_object_keys(row[5])
+            if run_persons:
+                entry["person_fingerprint"] = row[3]
+                entry["person_keys"] = _json_object_keys(row[4])
             pages_by_hash[row[0]] = entry
+        # A query of its own so that idx_cache_pages_venue answers it.
+        venue_current: set[str] = set()
+        if run_venues and venue_fp:
+            venue_current = {r[0] for r in conn.execute(
+                "SELECT url_hash FROM cache_pages"
+                " WHERE scraped_at IS NOT NULL AND venue_fingerprint = ?", (venue_fp,))}
         # Whatever the backfill has not reached yet, read from the blob. The
         # alternative — treating a NULL as "never extracted" — would send the
         # whole corpus back for re-extraction the moment this shipped, and at
@@ -1974,12 +2002,45 @@ def get_fully_processed_pairs(
             "SELECT city, topic, urls, collected_at IS NOT NULL FROM search_cache").fetchall()
         conn.rollback()  # read-only: end the snapshot without pretending to write
 
+    def _is_current(url_hash: str, page: dict, pair_person_key: str) -> bool:
+        community_current = (
+            page["extract_fingerprint"] == current_fp
+            and page["records_present"]
+        ) or page["quarantined"]
+        if (run_communities or run_persons) and not community_current:
+            return False
+        has_communities = community_current and page["has_communities"]
+        if (run_venues and (has_communities or not run_communities)
+                and url_hash not in venue_current):
+            return False
+        if run_persons and has_communities and (
+            not person_fp
+            or page["person_fingerprint"] != person_fp
+            or pair_person_key not in page["person_keys"]
+        ):
+            return False
+        return True
+
+    def _cached(urls: list[str]) -> list[tuple[str, dict]]:
+        hashes = map(_url_hash, urls)
+        return [(h, pages_by_hash[h]) for h in hashes if h in pages_by_hash]
+
     result: set[tuple[str, str]] = set()
     for city, topic, urls_json, collected in search_rows:
         try:
             urls: list[str] = json.loads(urls_json) if urls_json else []
         except (TypeError, json.JSONDecodeError):
             log.warning("invalid_search_cache_urls", city=city, topic=topic)
+            continue
+        pair_person_key = f"{city}/{topic}"
+        # The blocked list and the cap can only take pages away, so a collected
+        # pair whose every cached page is current is done whatever they say.
+        # That settles nearly all of the corpus without `_is_blocked`, which
+        # cost ~17 s of pure Python for 740,529 URLs on every pass, holding the
+        # GIL the website needs (measured in production, 2026-12-26).
+        if collected and all(_is_current(h, page, pair_person_key)
+                             for h, page in _cached(urls)):
+            result.add((city, topic))
             continue
         if blocked_domains:
             urls = [u for u in urls if not _is_blocked(u, blocked_domains)]
@@ -1989,49 +2050,12 @@ def get_fully_processed_pairs(
         if not urls:
             result.add((city, topic))
             continue
-
-        processable = [
-            pages_by_hash[_url_hash(url)]
-            for url in urls
-            if _url_hash(url) in pages_by_hash
-        ]
-        if not processable:
-            # Collected and still nothing fetched: every URL was tried and
-            # failed (`note_failed_collection`), so there is nothing to extract.
-            # Uncollected, a later collector pass may still fetch something.
-            if collected:
-                result.add((city, topic))
-            continue
-
-        pair_person_key = f"{city}/{topic}"
-        all_current = True
-        for page in processable:
-            community_current = (
-                page["extract_fingerprint"] == current_fp
-                and page["records_present"]
-            ) or page["quarantined"]
-            if (run_communities or run_persons) and not community_current:
-                all_current = False
-                break
-
-            has_communities = community_current and page["has_communities"]
-            venue_expected = run_venues and (has_communities or not run_communities)
-            if venue_expected and (
-                not venue_fp or page["venue_fingerprint"] != venue_fp
-            ):
-                all_current = False
-                break
-
-            person_expected = run_persons and has_communities
-            if person_expected and (
-                not person_fp
-                or page["person_fingerprint"] != person_fp
-                or pair_person_key not in page["person_keys"]
-            ):
-                all_current = False
-                break
-
-        if all_current:
+        processable = _cached(urls)
+        # Collected and still nothing fetched: every URL was tried and failed
+        # (`note_failed_collection`), so there is nothing to extract.
+        # Uncollected, a later collector pass may still fetch something.
+        if (processable or collected) and all(_is_current(h, page, pair_person_key)
+                                              for h, page in processable):
             result.add((city, topic))
     return result
 

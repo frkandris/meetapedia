@@ -28,13 +28,14 @@ table, reloads the catalogue and carries on.
   `scripts/build_waves.py`): 807 cities of
   ≥10,000 people, 1,038 of ≥5,000 and 1,041 of ≥1,000, ~17,300 pairs.
 - **Topic waves**: one more topic for the core-tier cities outside
-  `pipeline.country_priority`. 23 of them, mostly
-  6,918 pairs each, ordered by communities per city measured on the 634 cities
+  `pipeline.country_priority`. 23 of them,
+  9,309 pairs each, ordered by communities per city measured on the 634 cities
   that run all topics.
 
 They run under the unchanged `search.daily_budget_usd` of $1 and one paid query
-per pair, about $0.00063 each: ~163,600 pairs and ~$103 in all, about six
-months at the 915 pairs a day wave 2 averaged.
+per pair, about $0.00063 each: ~231,400 pairs and ~$146 in all, about eight
+months at the 915 pairs a day wave 2 averaged. (~163,600 pairs and $103 before
+the missing languages below were filled in, the same day.)
 
 ## Why it is built this way
 
@@ -52,9 +53,21 @@ months at the 915 pairs a day wave 2 averaged.
   topics are the larger reserve.
 - **A topic wave skips a language `topics.yaml` has no terms for**: the search
   would silently run in English and still be paid for. Adding terms before the
-  wave opens widens it; adding them after reopens those pairs.
+  wave opens widens it; adding them after reopens those pairs. Until 2026-12-26
+  that left 27 languages (Ukrainian, Romanian, Arabic, Russian, …) out of all 23
+  waves; `scripts/wave_search_terms.yaml` now holds 773 entries that close every
+  gap, and `tests/test_waves.py` fails on a new one. The terms were written by
+  Claude and not reviewed by native speakers: if a language's topic waves bring
+  far fewer communities than its neighbours, suspect the terms first.
 - **Hungary, Germany, Indonesia and Sweden keep their core tier**: their small
   settlements were restricted deliberately ([[cost-optimization-2026-07]]).
+
+## Seeing the end coming
+
+The daily report has a **Hullámsor** line (`waves.queue_status`): the open wave,
+the pairs left in it, the waves and pairs behind it, and the days they last at
+the past week's pace. It turns into a warning under 30 days and when nothing is
+left.
 
 ## Adding more
 

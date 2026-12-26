@@ -121,6 +121,44 @@ def fetch_ga4_traffic(day: str) -> dict | None:
         return None
 
 
+#: Below this many days of prepared work the queue line turns into a warning.
+#: The two idle gaps of 2026 lasted eleven and three days before anyone noticed.
+_QUEUE_WARN_DAYS = 30
+
+
+def _thousands(n: float) -> str:
+    return f"{int(n):,}".replace(",", " ")
+
+
+def _wave_queue_html(q: dict | None) -> str:
+    """How much prepared search work is left, so its end is seen coming."""
+    if not q:
+        return ""
+    total = q["left"] + q["waiting"]
+    days = total / q["per_day"] if q["per_day"] else None
+    if q["current"]:
+        now = (f"<b>{html_lib.escape(q['current'])}</b> "
+               f"({html_lib.escape(q['opened_at'][:10])} óta), ")
+    else:
+        now = "még egy hullám sem nyílt ki, "
+    pace = (f"A heti átlaggal (napi {_thousands(q['per_day'])} páros) ez kb. "
+            f"{_thousands(days)} nap." if days is not None
+            else "Az elmúlt 7 napban egy páros sem készült el.")
+    warn = ""
+    if not total:
+        warn = "⚠️ Elfogyott a keresnivaló: új hullám kell a config/waves.yaml-ba."
+    elif days is not None and days < _QUEUE_WARN_DAYS:
+        warn = "⚠️ Hamarosan elfogy: ideje új hullámokat készíteni."
+    return (
+        "<h3 style='margin:18px 0 6px'>Hullámsor</h3>"
+        f"<p style='margin:0;font-size:14px'>Most: {now}hátra "
+        f"<b>{_thousands(q['left'])}</b> város–téma páros. "
+        f"Sorban még <b>{q['waiting_waves']}</b> hullám, "
+        f"{_thousands(q['waiting'])} páros. {pace}</p>"
+        + (f"<p style='margin:6px 0 0;font-size:14px;color:#B4231F'><b>{warn}</b></p>"
+           if warn else ""))
+
+
 def build_report_html(day: str, summary: dict, traffic: dict,
                       ga4: dict | None = None,
                       funnel: dict | None = None,
@@ -435,6 +473,8 @@ def build_report_html(day: str, summary: dict, traffic: dict,
     {metric_rows}
   </table>
 
+  {_wave_queue_html(summary.get("wave_queue"))}
+
   {runs_html}
 
   {guides_html}
@@ -528,6 +568,17 @@ def _send_daily_report(db_path: Path, hu_cities: set, day: str | None) -> dict:
     except Exception as exc:
         log.warning("report_quarantine_count_failed", error=str(exc))
         summary["quarantined_pages"] = 0
+    # Two waves ran dry unnoticed in 2026 because the report could only show the
+    # zeros afterwards; this says how much is left before that.
+    try:
+        from .config import load_config
+        from .waves import queue_status
+        _cities, _topics, _cfg = load_config(db_path)
+        summary["wave_queue"] = queue_status(
+            db_path, _cities, _topics, _cfg,
+            (_settings.get("pipeline") or {}).get("country_priority") or [])
+    except Exception as exc:
+        log.warning("report_wave_queue_failed", error=str(exc))
     traffic = get_traffic_for_day(db_path, day)
     ga4 = fetch_ga4_traffic(day)
     # Best-effort, like the provider block above: a missing funnel must not stop

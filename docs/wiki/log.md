@@ -3,6 +3,8 @@
 Date-grouped operation log, newest first. See [SCHEMA.md](SCHEMA.md).
 
 ## 2026-12-26
+- **Update**: [[expansion-waves-queue]] — search terms for the 27 languages every topic wave skipped (queue 163,600 → 231,400 pairs, ~$146), and a queue line with a 30-day warning in the daily report.
+- **Update**: [[done-pair-url-hash-not-city-topic]] — the filter behind every extraction pass 30.8 s → 8.7 s: no person blobs on venue runs, blocked check only where it can change the verdict.
 - **Creation**: [[expansion-waves-queue]] — wave 2 finished on 12-23 and the collector idled again; the next waves are prepared in `config/waves.yaml` and the worker opens them itself.
 - **Update**: [[world-expansion]] — wave 2's result: 11,516 communities in 2,177 cities for $12.13.
 

@@ -42,7 +42,7 @@ def _collect(db, city, topic):
 def test_the_next_wave_opens_only_when_nothing_is_left_to_search(world):
     d, db, cfg, cities, topics = world
     assert waves.open_next_wave(db, cities, topics, cfg, d) is None
-    assert get_open_waves(db) == set()
+    assert get_open_waves(db) == {}
 
     _collect(db, "Lyon", "choir")
     assert waves.open_next_wave(db, cities, topics, cfg, d).name == "w-small"
@@ -103,4 +103,36 @@ def test_the_prepared_waves_are_sound():
     slugs = Counter(public_slug(n) for n in [c["name"] for c in listed] + [c.name for c in new])
     assert not [s for s, n in slugs.items() if n > 1]
     assert not {c.locale for c in new if any(c.locale not in topics[t] for t in core)}
+    # A topic wave skips a language without terms: 27 of them were left out of
+    # all 23 topic waves until 2026-12-26, some 68,000 pairs.
+    deep = settings["pipeline"]["country_priority"]
+    spoken = {yaml_locale(c["locale"]) for c in listed
+              if c.get("topic_tier") == "core" and c["country"] not in deep}
+    spoken |= {c.locale for c in new}
+    assert not {(w.topic, loc) for w in prepared if w.topic
+                for loc in spoken - topics[w.topic]}
 
+
+def test_the_queue_status_counts_open_and_waiting_work(world):
+    d, db, cfg, cities, topics = world
+    _collect(db, "Lyon", "choir")
+    wave = waves.open_next_wave(db, cities, topics, cfg, d)
+    cities = waves.apply_waves(cities, topics, waves.open_waves(db, d), [], d)
+    q = waves.queue_status(db, cities, topics, cfg, [], d)
+    assert q["current"] == wave.name and q["opened_at"]
+    assert q["left"] == 1          # Smallville/choir
+    assert q["waiting_waves"] == 1
+    assert q["waiting"] == 2       # chess in both cities
+    assert q["per_day"] == pytest.approx(1 / 7)
+
+
+@pytest.mark.parametrize("left,waiting,per_day,warned", [
+    (4_700, 160_000, 800, False), (900, 0, 800, True), (0, 0, 800, True), (10, 0, 0, False)])
+def test_the_report_warns_before_the_queue_runs_dry(left, waiting, per_day, warned):
+    from scraper.report import _wave_queue_html
+    html = _wave_queue_html({"current": "cities-10000", "opened_at": "2026-12-26T08:21:53",
+                             "left": left, "waiting": waiting, "waiting_waves": 25,
+                             "per_day": per_day})
+    assert "cities-10000" in html and "2026-12-26 óta" in html
+    assert ("⚠️" in html) is warned
+    assert _wave_queue_html(None) == ""  # the report goes out without it

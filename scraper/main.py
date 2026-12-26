@@ -12,7 +12,7 @@ from apscheduler.triggers.cron import CronTrigger
 
 from .cache import CacheManager
 from .config import CONFIG_DIR, load_config
-from .db import (backfill_records_count, get_last_run,
+from .db import (backfill_records_count, ensure_venue_index, get_last_run,
                  init_db)
 from .pipeline import (build_guide_writer, next_worker_action, run_pipeline,
                        worker_after_run, worker_outcome, worker_should_stop)
@@ -325,6 +325,7 @@ async def main() -> None:
         for attempt in range(_BACKFILL_ATTEMPTS):
             try:
                 await asyncio.to_thread(backfill_records_count, db_path)
+                await asyncio.to_thread(ensure_venue_index, db_path)
                 return
             except Exception as exc:  # noqa: BLE001 — never stop boot for this
                 log.warning("records_count_backfill_failed",

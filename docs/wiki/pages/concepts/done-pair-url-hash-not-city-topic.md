@@ -3,7 +3,7 @@ type: Concept
 title: Done-Pair Detection Uses url_hash, Not a city/topic JOIN
 description: Done-pair detection resolves capped search URLs to hashes and checks every extraction family enabled for the current run mode.
 tags: [done-pairs, url-hash, correctness, coverage, pipeline]
-timestamp: 2026-07-14
+timestamp: 2026-12-26
 resource: scraper/db.py
 ---
 
@@ -91,6 +91,27 @@ The venue and person columns are only selected when those families are being
 run, which keeps the lean path off the blob entirely. That change alone bought
 almost nothing, and is kept because it is what makes the covering index
 possible.
+
+## Cost again (2026-12-26)
+
+Every extraction pass still took 28–65 s (280–368 s before a restart), because
+the measurements above were of the lean path and the worker runs with venues on.
+Two causes, measured on the production file (271,890 pages, 92,984 pairs):
+
+| Part | Before | After |
+|---|---|---|
+| SQL: a venue run also read `persons_data` out of every blob, with person extraction off | 16.0 s | person columns only when persons run; venue fingerprints from `idx_cache_pages_venue` |
+| Python: `_is_blocked` on 740,529 URLs, GIL held | ~17 s | only for pairs not already settled |
+| Whole filter, side by side, before the index existed | 30.8 s | **8.7 s** |
+
+The blocked list and the page cap only ever *remove* pages, so a collected pair
+whose every cached page is current is done whatever they say. The converse needs
+care: a collected pair with nothing fetched inside its cap is done even when a
+stale page sits beyond it. The first version got that wrong for 46 pairs, which
+only comparing both filters on the live data showed.
+
+`idx_cache_pages_venue` is built by `ensure_venue_index` after boot, not in
+`init_db`: it has to read the whole table.
 
 ## Migrating without stalling the writer
 

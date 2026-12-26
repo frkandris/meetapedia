@@ -23,11 +23,13 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
 
-from .db import get_collected_pairs, get_open_waves, record_open_wave
+from .db import (count_collected_since, get_collected_pairs, get_open_waves,
+                 record_open_wave)
 from .pipeline import CityConfig, PipelineConfig, TopicConfig, _tier_allows
 
 # Not imported from `.config`, which imports this module.
@@ -117,3 +119,31 @@ def open_next_wave(db_path: Path, cities: list[CityConfig], topics: list[TopicCo
     if wave is not None:
         record_open_wave(db_path, wave.name)
     return wave
+
+
+def queue_status(db_path: Path, cities: list[CityConfig], topics: list[TopicConfig],
+                 config: PipelineConfig, deep_countries: list[str],
+                 config_dir: Path = CONFIG_DIR) -> dict:
+    """What the daily report says about the queue.
+
+    `left` counts the pairs still to search in the open catalogue, `waiting`
+    those of the waves not open yet; `per_day` is the last seven days' average.
+
+    Pass a freshly loaded catalogue, never the running one: `apply_waves`
+    writes to the city objects, and the collector's must not learn the topics
+    of a wave that is not open.
+    """
+    opened = get_open_waves(db_path)
+    waves = load_waves(config_dir)
+    left = uncollected_pairs(cities, topics, config)
+    everything = apply_waves(cities, topics, waves, deep_countries, config_dir)
+    week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+    current = next(reversed(opened), "")
+    return {
+        "current": current,
+        "opened_at": opened.get(current, ""),
+        "left": left,
+        "waiting_waves": sum(1 for w in waves if w.name not in opened),
+        "waiting": uncollected_pairs(everything, topics, config) - left,
+        "per_day": count_collected_since(db_path, week_ago) / 7,
+    }
