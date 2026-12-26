@@ -17,7 +17,7 @@ from .db import (backfill_records_count, get_last_run,
 from .pipeline import (build_guide_writer, next_worker_action, run_pipeline,
                        worker_after_run, worker_outcome, worker_should_stop)
 from .router import build_router
-from .web.app import app as web_app, templates
+from .web.app import app as web_app, set_runtime_cities, templates
 from .web.log_stream import broadcaster
 from .web.state import app_state
 
@@ -335,7 +335,7 @@ async def main() -> None:
     cities, topics, pipeline_cfg = load_config(db_path)
     cache = CacheManager(db_path)
 
-    app_state.cities = cities
+    set_runtime_cities(cities)
     app_state.topics = topics
     app_state.pipeline_cfg = pipeline_cfg
     app_state.cache_manager = cache
@@ -508,6 +508,19 @@ async def main() -> None:
         except Exception as exc:  # noqa: BLE001 — never block the worker
             log.warning("indexnow_failed", error=str(exc))
             return False
+
+    async def _open_next_wave() -> bool:
+        """Open the next prepared wave when nothing is left to search."""
+        from .waves import open_next_wave
+        from .web.app import _reload_runtime_config
+        wave = await asyncio.to_thread(
+            open_next_wave, app_state.db_path, app_state.cities or [],
+            app_state.topics or [], app_state.pipeline_cfg)
+        if wave is None:
+            return False
+        await asyncio.to_thread(_reload_runtime_config)
+        log.info("wave_opened", wave=wave.name, cities=len(app_state.cities or []))
+        return True
 
     async def _worker_loop() -> None:
         from .web.app import launch_pipeline_run
@@ -696,6 +709,11 @@ async def main() -> None:
                         _time.monotonic() + after.extract_cooldown
                         if after.extract_cooldown else 0.0)
                 last_mode = mode
+                if (mode == "search_only" and not was_cancelled
+                        and not outcome.get("fetched") and not outcome.get("new")
+                        and await _open_next_wave()):
+                    empty_collections = 0
+                    continue
                 if after.sleep and not alternating:
                     # A turn that found nothing hands straight back to
                     # extraction; sleeping would idle a working GPU.

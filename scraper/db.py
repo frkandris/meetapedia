@@ -667,6 +667,12 @@ def init_db(db_path: Path, force: bool = False) -> None:
         # pages extracted and called the result a per-page cost. Modified
         # records cannot stand in for it — a re-extraction modifies records too.
         conn.execute("""
+            CREATE TABLE IF NOT EXISTS open_waves (
+                name      TEXT PRIMARY KEY,
+                opened_at TEXT NOT NULL
+            )
+        """)
+        conn.execute("""
             CREATE TABLE IF NOT EXISTS daily_counters (
                 day   TEXT NOT NULL,
                 name  TEXT NOT NULL,
@@ -1796,6 +1802,24 @@ def get_collected_pairs(db_path: Path, max_pages: int) -> set[tuple[str, str]]:
             "SELECT city, topic FROM search_cache WHERE collected_at IS NOT NULL"
         ).fetchall()
     return {(row[0], row[1]) for row in rows}
+
+
+def get_open_waves(db_path: Path) -> set[str]:
+    """Names of the expansion waves opened so far (see waves.py)."""
+    if not db_path.exists():
+        return set()
+    with _connect(db_path) as conn:
+        if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' "
+                            "AND name='open_waves'").fetchone():
+            return set()
+        return {r[0] for r in conn.execute("SELECT name FROM open_waves")}
+
+
+def record_open_wave(db_path: Path, name: str) -> None:
+    init_db(db_path)
+    with _connect(db_path) as conn:
+        conn.execute("INSERT OR IGNORE INTO open_waves(name, opened_at) VALUES (?, ?)",
+                     (name, datetime.now(timezone.utc).isoformat()))
 
 
 def get_fully_processed_pairs(

@@ -1,0 +1,807 @@
+{"name": "Kolar", "country": "India", "locale": "en", "search_variants": ["Kolar", "Kolar India"], "coords": [13.1333, 78.1333]}
+{"name": "Cherrapunji", "country": "India", "locale": "en", "search_variants": ["Cherrapunji", "Cherrapunji India"], "coords": [25.2792, 91.7242]}
+{"name": "Canacona", "country": "India", "locale": "en", "search_variants": ["Canacona", "Canacona India"], "coords": [15.0109, 74.0363]}
+{"name": "Namchi", "country": "India", "locale": "en", "search_variants": ["Namchi", "Namchi India"], "coords": [27.17, 88.35]}
+{"name": "Orchha", "country": "India", "locale": "en", "search_variants": ["Orchha", "Orchha India"], "coords": [25.35, 78.64]}
+{"name": "Akhnoor", "country": "India", "locale": "en", "search_variants": ["Akhnoor", "Akhnoor India"], "coords": [32.9, 74.7353]}
+{"name": "Jacksonville", "country": "United States", "locale": "en", "search_variants": ["Jacksonville", "Jacksonville United States"], "coords": [30.3167, -81.65]}
+{"name": "Muscatine", "country": "United States", "locale": "en", "search_variants": ["Muscatine", "Muscatine United States"], "coords": [41.4244, -91.0433]}
+{"name": "Ada", "country": "United States", "locale": "en", "search_variants": ["Ada", "Ada United States"], "coords": [34.7636, -96.6683]}
+{"name": "Falls Church", "country": "United States", "locale": "en", "search_variants": ["Falls Church", "Falls Church United States"], "coords": [38.8822, -77.1711]}
+{"name": "Bellair-Meadowbrook Terrace", "country": "United States", "locale": "en", "search_variants": ["Bellair-Meadowbrook Terrace", "Bellair-Meadowbrook Terrace United States"], "coords": [30.1772, -81.7417]}
+{"name": "Azalea Park", "country": "United States", "locale": "en", "search_variants": ["Azalea Park", "Azalea Park United States"], "coords": [28.5417, -81.2964]}
+{"name": "Pierre", "country": "United States", "locale": "en", "search_variants": ["Pierre", "Pierre United States"], "coords": [44.3684, -100.3511]}
+{"name": "Hidalgo", "country": "United States", "locale": "en", "search_variants": ["Hidalgo", "Hidalgo United States"], "coords": [26.1044, -98.2464]}
+{"name": "Melissa", "country": "United States", "locale": "en", "search_variants": ["Melissa", "Melissa United States"], "coords": [33.2833, -96.5717]}
+{"name": "Martinsville", "country": "United States", "locale": "en", "search_variants": ["Martinsville", "Martinsville United States"], "coords": [36.6861, -79.8692]}
+{"name": "Kilgore", "country": "United States", "locale": "en", "search_variants": ["Kilgore", "Kilgore United States"], "coords": [32.3856, -94.8686]}
+{"name": "Sault Ste. Marie (United States)", "country": "United States", "locale": "en", "search_variants": ["Sault Ste. Marie", "Sault Ste. Marie United States"], "coords": [46.4969, -84.3456]}
+{"name": "Poquoson", "country": "United States", "locale": "en", "search_variants": ["Poquoson", "Poquoson United States"], "coords": [37.1332, -76.3739]}
+{"name": "Lewisburg", "country": "United States", "locale": "en", "search_variants": ["Lewisburg", "Lewisburg United States"], "coords": [35.4492, -86.7931]}
+{"name": "Cedarburg", "country": "United States", "locale": "en", "search_variants": ["Cedarburg", "Cedarburg United States"], "coords": [43.2883, -87.9875]}
+{"name": "Asbury Lake", "country": "United States", "locale": "en", "search_variants": ["Asbury Lake", "Asbury Lake United States"], "coords": [30.0528, -81.8164]}
+{"name": "Astoria", "country": "United States", "locale": "en", "search_variants": ["Astoria", "Astoria United States"], "coords": [46.1833, -123.8347]}
+{"name": "San Elizario", "country": "United States", "locale": "en", "search_variants": ["San Elizario", "San Elizario United States"], "coords": [31.5828, -106.2658]}
+{"name": "Kabal", "country": "Pakistan", "locale": "en", "search_variants": ["Kabal", "Kabal Pakistan"], "coords": [34.7833, 72.2833]}
+{"name": "Kahuta", "country": "Pakistan", "locale": "en", "search_variants": ["Kahuta", "Kahuta Pakistan"], "coords": [33.5917, 73.3871]}
+{"name": "Uiramutã", "country": "Brazil", "locale": "pt", "search_variants": ["Uiramutã", "Uiramuta", "Uiramutã Brazil"], "coords": [4.5958, -60.1678]}
+{"name": "Amajari", "country": "Brazil", "locale": "pt", "search_variants": ["Amajari", "Amajari Brazil"], "coords": [3.6542, -61.4169]}
+{"name": "Rodrigues Alves", "country": "Brazil", "locale": "pt", "search_variants": ["Rodrigues Alves", "Rodrigues Alves Brazil"], "coords": [-7.7419, -72.6469]}
+{"name": "Planalto", "country": "Brazil", "locale": "pt", "search_variants": ["Planalto", "Planalto Brazil"], "coords": [-25.7158, -53.7658]}
+{"name": "São José do Cedro", "country": "Brazil", "locale": "pt", "search_variants": ["São José do Cedro", "Sao Jose do Cedro", "São José do Cedro Brazil"], "coords": [-26.455, -53.4939]}
+{"name": "Santa Isabel do Rio Negro", "country": "Brazil", "locale": "pt", "search_variants": ["Santa Isabel do Rio Negro", "Santa Isabel do Rio Negro Brazil"], "coords": [-0.4139, -65.0189]}
+{"name": "Acrelândia", "country": "Brazil", "locale": "pt", "search_variants": ["Acrelândia", "Acrelandia", "Acrelândia Brazil"], "coords": [-9.8278, -66.8828]}
+{"name": "Paranhos", "country": "Brazil", "locale": "pt", "search_variants": ["Paranhos", "Paranhos Brazil"], "coords": [-23.8928, -55.4308]}
+{"name": "Crissiumal", "country": "Brazil", "locale": "pt", "search_variants": ["Crissiumal", "Crissiumal Brazil"], "coords": [-27.5, -54.1008]}
+{"name": "Porto Murtinho", "country": "Brazil", "locale": "pt", "search_variants": ["Porto Murtinho", "Porto Murtinho Brazil"], "coords": [-21.6989, -57.8828]}
+{"name": "Costa Marques", "country": "Brazil", "locale": "pt", "search_variants": ["Costa Marques", "Costa Marques Brazil"], "coords": [-12.445, -64.2272]}
+{"name": "Caroebe", "country": "Brazil", "locale": "pt", "search_variants": ["Caroebe", "Caroebe Brazil"], "coords": [0.8839, -59.6958]}
+{"name": "Manoel Urbano", "country": "Brazil", "locale": "pt", "search_variants": ["Manoel Urbano", "Manoel Urbano Brazil"], "coords": [-8.8389, -69.26]}
+{"name": "Itaipulândia", "country": "Brazil", "locale": "pt", "search_variants": ["Itaipulândia", "Itaipulandia", "Itaipulândia Brazil"], "coords": [-25.1369, -54.3019]}
+{"name": "Alto Alegre dos Parecis", "country": "Brazil", "locale": "pt", "search_variants": ["Alto Alegre dos Parecis", "Alto Alegre dos Parecis Brazil"], "coords": [-12.1278, -61.8508]}
+{"name": "Iracema", "country": "Brazil", "locale": "pt", "search_variants": ["Iracema", "Iracema Brazil"], "coords": [2.1819, -61.0408]}
+{"name": "Sete Quedas", "country": "Brazil", "locale": "pt", "search_variants": ["Sete Quedas", "Sete Quedas Brazil"], "coords": [-23.97, -55.0358]}
+{"name": "Guaraciaba", "country": "Brazil", "locale": "pt", "search_variants": ["Guaraciaba", "Guaraciaba Brazil"], "coords": [-26.5989, -53.5178]}
+{"name": "Aral Moreira", "country": "Brazil", "locale": "pt", "search_variants": ["Aral Moreira", "Aral Moreira Brazil"], "coords": [-22.9339, -55.635]}
+{"name": "Porto Walter", "country": "Brazil", "locale": "pt", "search_variants": ["Porto Walter", "Porto Walter Brazil"], "coords": [-8.2689, -72.7439]}
+{"name": "Capixaba", "country": "Brazil", "locale": "pt", "search_variants": ["Capixaba", "Capixaba Brazil"], "coords": [-10.5728, -67.6758]}
+{"name": "Porto Esperidião", "country": "Brazil", "locale": "pt", "search_variants": ["Porto Esperidião", "Porto Esperidiao", "Porto Esperidião Brazil"], "coords": [-15.8528, -58.46]}
+{"name": "Basail", "country": "Bangladesh", "locale": "bn", "search_variants": ["Basail", "Basail Bangladesh"], "coords": [24.2167, 90.05]}
+{"name": "Sonoyta", "country": "Mexico", "locale": "es", "search_variants": ["Sonoyta", "Sonoyta Mexico"], "coords": [31.8664, -112.8572]}
+{"name": "Shambu city", "country": "Ethiopia", "locale": "am", "search_variants": ["Shambu city", "Shambu city Ethiopia"], "coords": [9.5667, 37.1]}
+{"name": "Togo Wuchale", "country": "Ethiopia", "locale": "am", "search_variants": ["Togo Wuchale", "Togo Wuchale Ethiopia"], "coords": [9.5944, 43.3333]}
+{"name": "Shinshicho", "country": "Ethiopia", "locale": "am", "search_variants": ["Shinshicho", "Shinshicho Ethiopia"], "coords": [7.2056, 37.7778]}
+{"name": "Sendafa", "country": "Ethiopia", "locale": "am", "search_variants": ["Sendafa", "Sendafa Ethiopia"], "coords": [9.15, 39.0333]}
+{"name": "Kebri Beyah", "country": "Ethiopia", "locale": "am", "search_variants": ["Kebri Beyah", "Kebri Beyah Ethiopia"], "coords": [9.1, 43.1667]}
+{"name": "Enticho", "country": "Ethiopia", "locale": "am", "search_variants": ["Enticho", "Enticho Ethiopia"], "coords": [14.2667, 39.15]}
+{"name": "Chencha", "country": "Ethiopia", "locale": "am", "search_variants": ["Chencha", "Chencha Ethiopia"], "coords": [6.25, 37.5667]}
+{"name": "Inda Aba Guna", "country": "Ethiopia", "locale": "am", "search_variants": ["Inda Aba Guna", "Inda Aba Guna Ethiopia"], "coords": [13.95, 38.1833]}
+{"name": "Siwa Town", "country": "Egypt", "locale": "en", "search_variants": ["Siwa Town", "Siwa Town Egypt"], "coords": [29.203, 25.5195]}
+{"name": "El-Tor", "country": "Egypt", "locale": "en", "search_variants": ["El-Tor", "El-Tor Egypt"], "coords": [28.2333, 33.6167]}
+{"name": "El Alamein", "country": "Egypt", "locale": "en", "search_variants": ["El Alamein", "El Alamein Egypt"], "coords": [30.8333, 28.95]}
+{"name": "Nekhel", "country": "Egypt", "locale": "en", "search_variants": ["Nekhel", "Nekhel Egypt"], "coords": [29.9, 33.75]}
+{"name": "Đồng Đăng", "country": "Vietnam", "locale": "en", "search_variants": ["Đồng Đăng", "Đong Đang", "Đồng Đăng Vietnam"], "coords": [21.9458, 106.697]}
+{"name": "Avanos", "country": "Turkey", "locale": "tr", "search_variants": ["Avanos", "Avanos Turkey"], "coords": [38.715, 34.8467]}
+{"name": "Çiçekdağı", "country": "Turkey", "locale": "tr", "search_variants": ["Çiçekdağı", "Cicekdagı", "Çiçekdağı Turkey"], "coords": [39.6036, 34.4158]}
+{"name": "Çobanlar", "country": "Turkey", "locale": "tr", "search_variants": ["Çobanlar", "Cobanlar", "Çobanlar Turkey"], "coords": [38.7014, 30.7828]}
+{"name": "Çüngüş", "country": "Turkey", "locale": "tr", "search_variants": ["Çüngüş", "Cungus", "Çüngüş Turkey"], "coords": [38.2122, 39.2883]}
+{"name": "Finike", "country": "Turkey", "locale": "tr", "search_variants": ["Finike", "Finike Turkey"], "coords": [36.3, 30.15]}
+{"name": "Enez", "country": "Turkey", "locale": "tr", "search_variants": ["Enez", "Enez Turkey"], "coords": [40.7247, 26.0825]}
+{"name": "Güzelyurt", "country": "Turkey", "locale": "tr", "search_variants": ["Güzelyurt", "Guzelyurt", "Güzelyurt Turkey"], "coords": [38.2772, 34.3719]}
+{"name": "Karkamış district", "country": "Turkey", "locale": "tr", "search_variants": ["Karkamış district", "Karkamıs district", "Karkamış district Turkey"], "coords": [36.8345, 37.9983]}
+{"name": "Bailleul", "country": "France", "locale": "fr", "search_variants": ["Bailleul", "Bailleul France"], "coords": [50.7375, 2.7339]}
+{"name": "Ferney-Voltaire", "country": "France", "locale": "fr", "search_variants": ["Ferney-Voltaire", "Ferney-Voltaire France"], "coords": [46.2558, 6.1081]}
+{"name": "Granville", "country": "France", "locale": "fr", "search_variants": ["Granville", "Granville France"], "coords": [48.8381, -1.5869]}
+{"name": "Apatou", "country": "France", "locale": "fr", "search_variants": ["Apatou", "Apatou France"], "coords": [5.1567, -54.3431]}
+{"name": "Vieux-Condé", "country": "France", "locale": "fr", "search_variants": ["Vieux-Condé", "Vieux-Conde", "Vieux-Condé France"], "coords": [50.4594, 3.5683]}
+{"name": "Mana", "country": "France", "locale": "fr", "search_variants": ["Mana", "Mana France"], "coords": [5.6672, -53.7769]}
+{"name": "Strabane", "country": "United Kingdom", "locale": "en", "search_variants": ["Strabane", "Strabane United Kingdom"], "coords": [54.83, -7.47]}
+{"name": "Aberystwyth", "country": "United Kingdom", "locale": "en", "search_variants": ["Aberystwyth", "Aberystwyth United Kingdom"], "coords": [52.4144, -4.0817]}
+{"name": "Berwick-upon-Tweed", "country": "United Kingdom", "locale": "en", "search_variants": ["Berwick-upon-Tweed", "Berwick-upon-Tweed United Kingdom"], "coords": [55.7692, -2.0025]}
+{"name": "Wells", "country": "United Kingdom", "locale": "en", "search_variants": ["Wells", "Wells United Kingdom"], "coords": [51.2094, -2.645]}
+{"name": "Mai Khao", "country": "Thailand", "locale": "en", "search_variants": ["Mai Khao", "Mai Khao Thailand"], "coords": [8.1812, 98.2992]}
+{"name": "Lang Suan", "country": "Thailand", "locale": "en", "search_variants": ["Lang Suan", "Lang Suan Thailand"], "coords": [9.9519, 99.0813]}
+{"name": "Polokwane Ext 44", "country": "South Africa", "locale": "en", "search_variants": ["Polokwane Ext 44", "Polokwane Ext 44 South Africa"], "coords": [-23.8914, 29.4165]}
+{"name": "Urbino", "country": "Italy", "locale": "it", "search_variants": ["Urbino", "Urbino Italy"], "coords": [43.7252, 12.6372]}
+{"name": "Muggia", "country": "Italy", "locale": "it", "search_variants": ["Muggia", "Muggia Italy"], "coords": [45.6, 13.7667]}
+{"name": "Monteriggioni", "country": "Italy", "locale": "it", "search_variants": ["Monteriggioni", "Monteriggioni Italy"], "coords": [43.367, 11.218]}
+{"name": "Holili", "country": "Tanzania", "locale": "sw", "search_variants": ["Holili", "Holili Tanzania"], "coords": [-3.3803, 37.6411]}
+{"name": "Loikaw", "country": "Myanmar", "locale": "my", "search_variants": ["Loikaw", "Loikaw Myanmar"], "coords": [19.6742, 97.2092]}
+{"name": "Unguía", "country": "Colombia", "locale": "es", "search_variants": ["Unguía", "Unguia", "Unguía Colombia"], "coords": [8.045, -77.09]}
+{"name": "A Coruña", "country": "Spain", "locale": "es", "search_variants": ["A Coruña", "A Coruna", "A Coruña Spain"], "coords": [43.3711, -8.3961]}
+{"name": "Jaca", "country": "Spain", "locale": "es", "search_variants": ["Jaca", "Jaca Spain"], "coords": [42.5707, -0.5496]}
+{"name": "Ciudad Rodrigo", "country": "Spain", "locale": "es", "search_variants": ["Ciudad Rodrigo", "Ciudad Rodrigo Spain"], "coords": [40.6001, -6.5225]}
+{"name": "Puigcerdà", "country": "Spain", "locale": "es", "search_variants": ["Puigcerdà", "Puigcerda", "Puigcerdà Spain"], "coords": [42.4317, 1.9283]}
+{"name": "Olivenza", "country": "Spain", "locale": "es", "search_variants": ["Olivenza", "Olivenza Spain"], "coords": [38.6857, -7.0996]}
+{"name": "Kericho", "country": "Kenya", "locale": "en", "search_variants": ["Kericho", "Kericho Kenya"], "coords": [-0.3692, 35.2839]}
+{"name": "Naivasha", "country": "Kenya", "locale": "en", "search_variants": ["Naivasha", "Naivasha Kenya"], "coords": [-0.7167, 36.4359]}
+{"name": "Liboi", "country": "Kenya", "locale": "en", "search_variants": ["Liboi", "Liboi Kenya"], "coords": [0.352, 40.872]}
+{"name": "Las Parejas", "country": "Argentina", "locale": "es", "search_variants": ["Las Parejas", "Las Parejas Argentina"], "coords": [-32.6833, -61.5333]}
+{"name": "Choele Choel", "country": "Argentina", "locale": "es", "search_variants": ["Choele Choel", "Choele Choel Argentina"], "coords": [-39.2858, -65.6542]}
+{"name": "Capilla del Monte", "country": "Argentina", "locale": "es", "search_variants": ["Capilla del Monte", "Capilla del Monte Argentina"], "coords": [-30.85, -64.5167]}
+{"name": "Puerto Tirol", "country": "Argentina", "locale": "es", "search_variants": ["Puerto Tirol", "Puerto Tirol Argentina"], "coords": [-27.3604, -59.0627]}
+{"name": "Río Turbio", "country": "Argentina", "locale": "es", "search_variants": ["Río Turbio", "Rio Turbio", "Río Turbio Argentina"], "coords": [-51.5361, -72.3361]}
+{"name": "Villa General Belgrano", "country": "Argentina", "locale": "es", "search_variants": ["Villa General Belgrano", "Villa General Belgrano Argentina"], "coords": [-31.9667, -64.5667]}
+{"name": "Brinkmann", "country": "Argentina", "locale": "es", "search_variants": ["Brinkmann", "Brinkmann Argentina"], "coords": [-30.8669, -62.0336]}
+{"name": "Helvecia (Argentina)", "country": "Argentina", "locale": "es", "search_variants": ["Helvecia", "Helvecia Argentina"], "coords": [-31.1, -60.0833]}
+{"name": "Djanet", "country": "Algeria", "locale": "ar", "search_variants": ["Djanet", "Djanet Algeria"], "coords": [24.555, 9.4853]}
+{"name": "Bamyan", "country": "Afghanistan", "locale": "fa", "search_variants": ["Bamyan", "Bamyan Afghanistan"], "coords": [34.8167, 67.8167]}
+{"name": "Sang-e Chārak", "country": "Afghanistan", "locale": "fa", "search_variants": ["Sang-e Chārak", "Sang-e Charak", "Sang-e Chārak Afghanistan"], "coords": [35.8497, 66.4369]}
+{"name": "Terny", "country": "Ukraine", "locale": "uk", "search_variants": ["Terny", "Terny Ukraine"], "coords": [48.1431, 33.555]}
+{"name": "Pyriatyn", "country": "Ukraine", "locale": "uk", "search_variants": ["Pyriatyn", "Pyriatyn Ukraine"], "coords": [50.2406, 32.5093]}
+{"name": "Putyvl", "country": "Ukraine", "locale": "uk", "search_variants": ["Putyvl", "Putyvl Ukraine"], "coords": [51.3347, 33.8686]}
+{"name": "Bohodukhiv", "country": "Ukraine", "locale": "uk", "search_variants": ["Bohodukhiv", "Bohodukhiv Ukraine"], "coords": [50.1608, 35.5164]}
+{"name": "Vuhledar", "country": "Ukraine", "locale": "uk", "search_variants": ["Vuhledar", "Vuhledar Ukraine"], "coords": [47.7794, 37.2475]}
+{"name": "Krasnohorivka", "country": "Ukraine", "locale": "uk", "search_variants": ["Krasnohorivka", "Krasnohorivka Ukraine"], "coords": [48.0116, 37.5041]}
+{"name": "Bilozerske", "country": "Ukraine", "locale": "uk", "search_variants": ["Bilozerske", "Bilozerske Ukraine"], "coords": [48.5367, 37.0586]}
+{"name": "Tulchyn", "country": "Ukraine", "locale": "uk", "search_variants": ["Tulchyn", "Tulchyn Ukraine"], "coords": [48.6744, 28.8497]}
+{"name": "Zolote", "country": "Ukraine", "locale": "uk", "search_variants": ["Zolote", "Zolote Ukraine"], "coords": [48.6833, 38.5167]}
+{"name": "Artsyz", "country": "Ukraine", "locale": "uk", "search_variants": ["Artsyz", "Artsyz Ukraine"], "coords": [45.9944, 29.4322]}
+{"name": "Vilniansk", "country": "Ukraine", "locale": "uk", "search_variants": ["Vilniansk", "Vilniansk Ukraine"], "coords": [47.9445, 35.4331]}
+{"name": "Novohrodivka", "country": "Ukraine", "locale": "uk", "search_variants": ["Novohrodivka", "Novohrodivka Ukraine"], "coords": [48.2, 37.3394]}
+{"name": "Storozhynets", "country": "Ukraine", "locale": "uk", "search_variants": ["Storozhynets", "Storozhynets Ukraine"], "coords": [48.1597, 25.715]}
+{"name": "Zmiiv", "country": "Ukraine", "locale": "uk", "search_variants": ["Zmiiv", "Zmiiv Ukraine"], "coords": [49.6878, 36.3558]}
+{"name": "Haivoron", "country": "Ukraine", "locale": "uk", "search_variants": ["Haivoron", "Haivoron Ukraine"], "coords": [48.3333, 29.85]}
+{"name": "Inkerman", "country": "Ukraine", "locale": "uk", "search_variants": ["Inkerman", "Inkerman Ukraine"], "coords": [44.6186, 33.6058]}
+{"name": "Zhashkiv", "country": "Ukraine", "locale": "uk", "search_variants": ["Zhashkiv", "Zhashkiv Ukraine"], "coords": [49.25, 30.1]}
+{"name": "Zhovkva", "country": "Ukraine", "locale": "uk", "search_variants": ["Zhovkva", "Zhovkva Ukraine"], "coords": [50.0667, 23.9667]}
+{"name": "Horodyshche", "country": "Ukraine", "locale": "uk", "search_variants": ["Horodyshche", "Horodyshche Ukraine"], "coords": [49.2925, 31.4581]}
+{"name": "Kivertsi", "country": "Ukraine", "locale": "uk", "search_variants": ["Kivertsi", "Kivertsi Ukraine"], "coords": [50.8331, 25.4614]}
+{"name": "Radomyshl", "country": "Ukraine", "locale": "uk", "search_variants": ["Radomyshl", "Radomyshl Ukraine"], "coords": [50.4947, 29.2333]}
+{"name": "Ochakiv", "country": "Ukraine", "locale": "uk", "search_variants": ["Ochakiv", "Ochakiv Ukraine"], "coords": [46.6186, 31.5392]}
+{"name": "Talne", "country": "Ukraine", "locale": "uk", "search_variants": ["Talne", "Talne Ukraine"], "coords": [48.8863, 30.7027]}
+{"name": "Hola Prystan", "country": "Ukraine", "locale": "uk", "search_variants": ["Hola Prystan", "Hola Prystan Ukraine"], "coords": [46.5167, 32.5167]}
+{"name": "Bunhe", "country": "Ukraine", "locale": "uk", "search_variants": ["Bunhe", "Bunhe Ukraine"], "coords": [48.2206, 38.2739]}
+{"name": "Nosivka", "country": "Ukraine", "locale": "uk", "search_variants": ["Nosivka", "Nosivka Ukraine"], "coords": [50.93, 31.58]}
+{"name": "Berezne", "country": "Ukraine", "locale": "uk", "search_variants": ["Berezne", "Berezne Ukraine"], "coords": [51.0, 26.75]}
+{"name": "Terebovlia", "country": "Ukraine", "locale": "uk", "search_variants": ["Terebovlia", "Terebovlia Ukraine"], "coords": [49.3, 25.7]}
+{"name": "Yavoriv", "country": "Ukraine", "locale": "uk", "search_variants": ["Yavoriv", "Yavoriv Ukraine"], "coords": [49.9469, 23.3931]}
+{"name": "Sosnivka", "country": "Ukraine", "locale": "uk", "search_variants": ["Sosnivka", "Sosnivka Ukraine"], "coords": [50.2946, 24.2525]}
+{"name": "Kaharlyk", "country": "Ukraine", "locale": "uk", "search_variants": ["Kaharlyk", "Kaharlyk Ukraine"], "coords": [49.8522, 30.8092]}
+{"name": "Apostolove", "country": "Ukraine", "locale": "uk", "search_variants": ["Apostolove", "Apostolove Ukraine"], "coords": [47.6595, 33.717]}
+{"name": "Tetiiv", "country": "Ukraine", "locale": "uk", "search_variants": ["Tetiiv", "Tetiiv Ukraine"], "coords": [49.3708, 29.69]}
+{"name": "Khorol", "country": "Ukraine", "locale": "uk", "search_variants": ["Khorol", "Khorol Ukraine"], "coords": [49.784, 33.2589]}
+{"name": "Zelenodolsk", "country": "Ukraine", "locale": "uk", "search_variants": ["Zelenodolsk", "Zelenodolsk Ukraine"], "coords": [47.5631, 33.6524]}
+{"name": "Novhorod-Siverskyi", "country": "Ukraine", "locale": "uk", "search_variants": ["Novhorod-Siverskyi", "Novhorod-Siverskyi Ukraine"], "coords": [51.9972, 33.2667]}
+{"name": "Petrovo-Krasnosillia", "country": "Ukraine", "locale": "uk", "search_variants": ["Petrovo-Krasnosillia", "Petrovo-Krasnosillia Ukraine"], "coords": [48.3, 38.8781]}
+{"name": "Vasylivka", "country": "Ukraine", "locale": "uk", "search_variants": ["Vasylivka", "Vasylivka Ukraine"], "coords": [47.4435, 35.2802]}
+{"name": "Buchach", "country": "Ukraine", "locale": "uk", "search_variants": ["Buchach", "Buchach Ukraine"], "coords": [49.0647, 25.3872]}
+{"name": "Rozhyshche", "country": "Ukraine", "locale": "uk", "search_variants": ["Rozhyshche", "Rozhyshche Ukraine"], "coords": [50.9131, 25.27]}
+{"name": "Kamin-Kashyrskyi", "country": "Ukraine", "locale": "uk", "search_variants": ["Kamin-Kashyrskyi", "Kamin-Kashyrskyi Ukraine"], "coords": [51.6242, 24.9606]}
+{"name": "Biliaivka", "country": "Ukraine", "locale": "uk", "search_variants": ["Biliaivka", "Biliaivka Ukraine"], "coords": [46.4828, 30.2014]}
+{"name": "Bershad", "country": "Ukraine", "locale": "uk", "search_variants": ["Bershad", "Bershad Ukraine"], "coords": [48.3728, 29.5325]}
+{"name": "Koriukivka", "country": "Ukraine", "locale": "uk", "search_variants": ["Koriukivka", "Koriukivka Ukraine"], "coords": [51.7753, 32.2497]}
+{"name": "Bokovo-Khrustalne", "country": "Ukraine", "locale": "uk", "search_variants": ["Bokovo-Khrustalne", "Bokovo-Khrustalne Ukraine"], "coords": [48.1606, 38.8389]}
+{"name": "Hnivan", "country": "Ukraine", "locale": "uk", "search_variants": ["Hnivan", "Hnivan Ukraine"], "coords": [49.0833, 28.35]}
+{"name": "Bashtanka", "country": "Ukraine", "locale": "uk", "search_variants": ["Bashtanka", "Bashtanka Ukraine"], "coords": [47.4, 32.45]}
+{"name": "Uzyn", "country": "Ukraine", "locale": "uk", "search_variants": ["Uzyn", "Uzyn Ukraine"], "coords": [49.8242, 30.4425]}
+{"name": "Beryslav", "country": "Ukraine", "locale": "uk", "search_variants": ["Beryslav", "Beryslav Ukraine"], "coords": [46.8333, 33.4167]}
+{"name": "Kamianka-Dniprovska", "country": "Ukraine", "locale": "uk", "search_variants": ["Kamianka-Dniprovska", "Kamianka-Dniprovska Ukraine"], "coords": [47.4922, 34.4106]}
+{"name": "Snihurivka", "country": "Ukraine", "locale": "uk", "search_variants": ["Snihurivka", "Snihurivka Ukraine"], "coords": [47.0708, 32.7997]}
+{"name": "Zhdanivka", "country": "Ukraine", "locale": "uk", "search_variants": ["Zhdanivka", "Zhdanivka Ukraine"], "coords": [48.15, 38.25]}
+{"name": "Horodnia", "country": "Ukraine", "locale": "uk", "search_variants": ["Horodnia", "Horodnia Ukraine"], "coords": [51.8924, 31.5954]}
+{"name": "Ukrainsk", "country": "Ukraine", "locale": "uk", "search_variants": ["Ukrainsk", "Ukrainsk Ukraine"], "coords": [48.1, 37.3667]}
+{"name": "Baranivka", "country": "Ukraine", "locale": "uk", "search_variants": ["Baranivka", "Baranivka Ukraine"], "coords": [50.3, 27.6667]}
+{"name": "Kamianka", "country": "Ukraine", "locale": "uk", "search_variants": ["Kamianka", "Kamianka Ukraine"], "coords": [49.0333, 32.1]}
+{"name": "Nova Odesa", "country": "Ukraine", "locale": "uk", "search_variants": ["Nova Odesa", "Nova Odesa Ukraine"], "coords": [47.3167, 31.7833]}
+{"name": "Kalmiuske", "country": "Ukraine", "locale": "uk", "search_variants": ["Kalmiuske", "Kalmiuske Ukraine"], "coords": [47.6667, 38.0667]}
+{"name": "Lokhvytsia", "country": "Ukraine", "locale": "uk", "search_variants": ["Lokhvytsia", "Lokhvytsia Ukraine"], "coords": [50.361, 33.2652]}
+{"name": "Myronivka", "country": "Ukraine", "locale": "uk", "search_variants": ["Myronivka", "Myronivka Ukraine"], "coords": [49.65, 30.9833]}
+{"name": "Nemyriv", "country": "Ukraine", "locale": "uk", "search_variants": ["Nemyriv", "Nemyriv Ukraine"], "coords": [48.9794, 28.8439]}
+{"name": "Shchastia", "country": "Ukraine", "locale": "uk", "search_variants": ["Shchastia", "Shchastia Ukraine"], "coords": [48.7381, 39.2311]}
+{"name": "Hirnyk", "country": "Ukraine", "locale": "uk", "search_variants": ["Hirnyk", "Hirnyk Ukraine"], "coords": [48.05, 37.3667]}
+{"name": "Svitlodarsk", "country": "Ukraine", "locale": "uk", "search_variants": ["Svitlodarsk", "Svitlodarsk Ukraine"], "coords": [48.4358, 38.2164]}
+{"name": "Illintsi", "country": "Ukraine", "locale": "uk", "search_variants": ["Illintsi", "Illintsi Ukraine"], "coords": [49.1, 29.2]}
+{"name": "Novoazovsk", "country": "Ukraine", "locale": "uk", "search_variants": ["Novoazovsk", "Novoazovsk Ukraine"], "coords": [47.1167, 38.0833]}
+{"name": "Zhydachiv", "country": "Ukraine", "locale": "uk", "search_variants": ["Zhydachiv", "Zhydachiv Ukraine"], "coords": [49.3833, 24.1333]}
+{"name": "Mena", "country": "Ukraine", "locale": "uk", "search_variants": ["Mena", "Mena Ukraine"], "coords": [51.5167, 32.2167]}
+{"name": "Bobrynets", "country": "Ukraine", "locale": "uk", "search_variants": ["Bobrynets", "Bobrynets Ukraine"], "coords": [48.0578, 32.1581]}
+{"name": "Bobrovytsia", "country": "Ukraine", "locale": "uk", "search_variants": ["Bobrovytsia", "Bobrovytsia Ukraine"], "coords": [50.7424, 31.386]}
+{"name": "Siversk", "country": "Ukraine", "locale": "uk", "search_variants": ["Siversk", "Siversk Ukraine"], "coords": [48.8667, 38.0833]}
+{"name": "Snovsk", "country": "Ukraine", "locale": "uk", "search_variants": ["Snovsk", "Snovsk Ukraine"], "coords": [51.8196, 31.9446]}
+{"name": "Novomyrhorod", "country": "Ukraine", "locale": "uk", "search_variants": ["Novomyrhorod", "Novomyrhorod Ukraine"], "coords": [48.7833, 31.65]}
+{"name": "Ichnia", "country": "Ukraine", "locale": "uk", "search_variants": ["Ichnia", "Ichnia Ukraine"], "coords": [50.85, 32.4]}
+{"name": "Yampil", "country": "Ukraine", "locale": "uk", "search_variants": ["Yampil", "Yampil Ukraine"], "coords": [48.245, 28.2778]}
+{"name": "Hrebinka", "country": "Ukraine", "locale": "uk", "search_variants": ["Hrebinka", "Hrebinka Ukraine"], "coords": [50.118, 32.4396]}
+{"name": "Borshchiv", "country": "Ukraine", "locale": "uk", "search_variants": ["Borshchiv", "Borshchiv Ukraine"], "coords": [48.8024, 26.04]}
+{"name": "Novodnistrovsk", "country": "Ukraine", "locale": "uk", "search_variants": ["Novodnistrovsk", "Novodnistrovsk Ukraine"], "coords": [48.5822, 27.4369]}
+{"name": "Mospyne", "country": "Ukraine", "locale": "uk", "search_variants": ["Mospyne", "Mospyne Ukraine"], "coords": [47.8783, 38.0644]}
+{"name": "Staryi Krym", "country": "Ukraine", "locale": "uk", "search_variants": ["Staryi Krym", "Staryi Krym Ukraine"], "coords": [45.0292, 35.0886]}
+{"name": "Kamianka-Buzka", "country": "Ukraine", "locale": "uk", "search_variants": ["Kamianka-Buzka", "Kamianka-Buzka Ukraine"], "coords": [50.1081, 24.3456]}
+{"name": "Tavriysk", "country": "Ukraine", "locale": "uk", "search_variants": ["Tavriysk", "Tavriysk Ukraine"], "coords": [46.7559, 33.4247]}
+{"name": "Bolekhiv", "country": "Ukraine", "locale": "uk", "search_variants": ["Bolekhiv", "Bolekhiv Ukraine"], "coords": [49.0669, 23.8514]}
+{"name": "Teplodar", "country": "Ukraine", "locale": "uk", "search_variants": ["Teplodar", "Teplodar Ukraine"], "coords": [46.5036, 30.3244]}
+{"name": "Liuboml", "country": "Ukraine", "locale": "uk", "search_variants": ["Liuboml", "Liuboml Ukraine"], "coords": [51.2158, 24.0408]}
+{"name": "Borzna", "country": "Ukraine", "locale": "uk", "search_variants": ["Borzna", "Borzna Ukraine"], "coords": [51.2539, 32.4261]}
+{"name": "Tarashcha", "country": "Ukraine", "locale": "uk", "search_variants": ["Tarashcha", "Tarashcha Ukraine"], "coords": [49.55, 30.5]}
+{"name": "Radyvyliv", "country": "Ukraine", "locale": "uk", "search_variants": ["Radyvyliv", "Radyvyliv Ukraine"], "coords": [50.1333, 25.25]}
+{"name": "Shcholkine", "country": "Ukraine", "locale": "uk", "search_variants": ["Shcholkine", "Shcholkine Ukraine"], "coords": [45.4236, 35.8186]}
+{"name": "Olevsk", "country": "Ukraine", "locale": "uk", "search_variants": ["Olevsk", "Olevsk Ukraine"], "coords": [51.2278, 27.6481]}
+{"name": "Khanaqin", "country": "Iraq", "locale": "ar", "search_variants": ["Khanaqin", "Khanaqin Iraq"], "coords": [34.3483, 45.3906]}
+{"name": "Świdwin", "country": "Poland", "locale": "pl", "search_variants": ["Świdwin", "Swidwin", "Świdwin Poland"], "coords": [53.7744, 15.7767]}
+{"name": "Przeworsk", "country": "Poland", "locale": "pl", "search_variants": ["Przeworsk", "Przeworsk Poland"], "coords": [50.0591, 22.4941]}
+{"name": "Lidzbark Warmiński", "country": "Poland", "locale": "pl", "search_variants": ["Lidzbark Warmiński", "Lidzbark Warminski", "Lidzbark Warmiński Poland"], "coords": [54.1259, 20.5795]}
+{"name": "Nisko", "country": "Poland", "locale": "pl", "search_variants": ["Nisko", "Nisko Poland"], "coords": [50.5333, 22.1333]}
+{"name": "Radzyń Podlaski", "country": "Poland", "locale": "pl", "search_variants": ["Radzyń Podlaski", "Radzyn Podlaski", "Radzyń Podlaski Poland"], "coords": [51.7833, 22.6167]}
+{"name": "Dęblin", "country": "Poland", "locale": "pl", "search_variants": ["Dęblin", "Deblin", "Dęblin Poland"], "coords": [51.5667, 21.8614]}
+{"name": "Łapy", "country": "Poland", "locale": "pl", "search_variants": ["Łapy", "Łapy Poland"], "coords": [52.9917, 22.8833]}
+{"name": "Złotoryja", "country": "Poland", "locale": "pl", "search_variants": ["Złotoryja", "Złotoryja Poland"], "coords": [51.1264, 15.9198]}
+{"name": "Boguszów-Gorce", "country": "Poland", "locale": "pl", "search_variants": ["Boguszów-Gorce", "Boguszow-Gorce", "Boguszów-Gorce Poland"], "coords": [50.7667, 16.2]}
+{"name": "Limanowa", "country": "Poland", "locale": "pl", "search_variants": ["Limanowa", "Limanowa Poland"], "coords": [49.7, 20.4333]}
+{"name": "Jędrzejów", "country": "Poland", "locale": "pl", "search_variants": ["Jędrzejów", "Jedrzejow", "Jędrzejów Poland"], "coords": [50.6333, 20.3]}
+{"name": "Ząbkowice Śląskie", "country": "Poland", "locale": "pl", "search_variants": ["Ząbkowice Śląskie", "Zabkowice Slaskie", "Ząbkowice Śląskie Poland"], "coords": [50.5897, 16.8124]}
+{"name": "Mosina", "country": "Poland", "locale": "pl", "search_variants": ["Mosina", "Mosina Poland"], "coords": [52.2439, 16.8506]}
+{"name": "Brwinów", "country": "Poland", "locale": "pl", "search_variants": ["Brwinów", "Brwinow", "Brwinów Poland"], "coords": [52.1417, 20.7167]}
+{"name": "Choszczno", "country": "Poland", "locale": "pl", "search_variants": ["Choszczno", "Choszczno Poland"], "coords": [53.17, 15.4167]}
+{"name": "Ożarów Mazowiecki", "country": "Poland", "locale": "pl", "search_variants": ["Ożarów Mazowiecki", "Ozarow Mazowiecki", "Ożarów Mazowiecki Poland"], "coords": [52.2167, 20.8]}
+{"name": "Ustka", "country": "Poland", "locale": "pl", "search_variants": ["Ustka", "Ustka Poland"], "coords": [54.5803, 16.8619]}
+{"name": "Radzymin", "country": "Poland", "locale": "pl", "search_variants": ["Radzymin", "Radzymin Poland"], "coords": [52.4159, 21.1841]}
+{"name": "Staszów", "country": "Poland", "locale": "pl", "search_variants": ["Staszów", "Staszow", "Staszów Poland"], "coords": [50.5606, 21.1667]}
+{"name": "Nowy Tomyśl", "country": "Poland", "locale": "pl", "search_variants": ["Nowy Tomyśl", "Nowy Tomysl", "Nowy Tomyśl Poland"], "coords": [52.3194, 16.1283]}
+{"name": "Chełmża", "country": "Poland", "locale": "pl", "search_variants": ["Chełmża", "Chełmza", "Chełmża Poland"], "coords": [53.2, 18.6]}
+{"name": "Ostrzeszów", "country": "Poland", "locale": "pl", "search_variants": ["Ostrzeszów", "Ostrzeszow", "Ostrzeszów Poland"], "coords": [51.4, 18.0]}
+{"name": "Kępno", "country": "Poland", "locale": "pl", "search_variants": ["Kępno", "Kepno", "Kępno Poland"], "coords": [51.2784, 17.9891]}
+{"name": "Skoczów", "country": "Poland", "locale": "pl", "search_variants": ["Skoczów", "Skoczow", "Skoczów Poland"], "coords": [49.8167, 18.8]}
+{"name": "Siemiatycze", "country": "Poland", "locale": "pl", "search_variants": ["Siemiatycze", "Siemiatycze Poland"], "coords": [52.4272, 22.8625]}
+{"name": "Lipno", "country": "Poland", "locale": "pl", "search_variants": ["Lipno", "Lipno Poland"], "coords": [52.85, 19.1667]}
+{"name": "Trzebnica", "country": "Poland", "locale": "pl", "search_variants": ["Trzebnica", "Trzebnica Poland"], "coords": [51.3106, 17.0631]}
+{"name": "Łęczyca", "country": "Poland", "locale": "pl", "search_variants": ["Łęczyca", "Łeczyca", "Łęczyca Poland"], "coords": [52.0583, 19.2]}
+{"name": "Głowno", "country": "Poland", "locale": "pl", "search_variants": ["Głowno", "Głowno Poland"], "coords": [51.9642, 19.7117]}
+{"name": "Tuchola", "country": "Poland", "locale": "pl", "search_variants": ["Tuchola", "Tuchola Poland"], "coords": [53.5881, 17.859]}
+{"name": "Gołdap", "country": "Poland", "locale": "pl", "search_variants": ["Gołdap", "Gołdap Poland"], "coords": [54.3063, 22.3036]}
+{"name": "Słupca", "country": "Poland", "locale": "pl", "search_variants": ["Słupca", "Słupca Poland"], "coords": [52.3, 17.8667]}
+{"name": "Człuchów", "country": "Poland", "locale": "pl", "search_variants": ["Człuchów", "Człuchow", "Człuchów Poland"], "coords": [53.6672, 17.3586]}
+{"name": "Morąg", "country": "Poland", "locale": "pl", "search_variants": ["Morąg", "Morag", "Morąg Poland"], "coords": [53.9153, 19.9272]}
+{"name": "Dębno", "country": "Poland", "locale": "pl", "search_variants": ["Dębno", "Debno", "Dębno Poland"], "coords": [52.7389, 14.6978]}
+{"name": "Żnin", "country": "Poland", "locale": "pl", "search_variants": ["Żnin", "Znin", "Żnin Poland"], "coords": [52.8496, 17.7199]}
+{"name": "Lubsko", "country": "Poland", "locale": "pl", "search_variants": ["Lubsko", "Lubsko Poland"], "coords": [51.7877, 14.9724]}
+{"name": "Leżajsk", "country": "Poland", "locale": "pl", "search_variants": ["Leżajsk", "Lezajsk", "Leżajsk Poland"], "coords": [50.2655, 22.4186]}
+{"name": "Głuchołazy", "country": "Poland", "locale": "pl", "search_variants": ["Głuchołazy", "Głuchołazy Poland"], "coords": [50.3131, 17.3742]}
+{"name": "Barlinek", "country": "Poland", "locale": "pl", "search_variants": ["Barlinek", "Barlinek Poland"], "coords": [53.0, 15.2]}
+{"name": "Darłowo", "country": "Poland", "locale": "pl", "search_variants": ["Darłowo", "Darłowo Poland"], "coords": [54.4208, 16.4106]}
+{"name": "Nidzica", "country": "Poland", "locale": "pl", "search_variants": ["Nidzica", "Nidzica Poland"], "coords": [53.3583, 20.425]}
+{"name": "Chojnów", "country": "Poland", "locale": "pl", "search_variants": ["Chojnów", "Chojnow", "Chojnów Poland"], "coords": [51.2667, 15.9333]}
+{"name": "Brzeg Dolny", "country": "Poland", "locale": "pl", "search_variants": ["Brzeg Dolny", "Brzeg Dolny Poland"], "coords": [51.273, 16.7081]}
+{"name": "Kłobuck", "country": "Poland", "locale": "pl", "search_variants": ["Kłobuck", "Kłobuck Poland"], "coords": [50.9008, 18.9367]}
+{"name": "Wolsztyn", "country": "Poland", "locale": "pl", "search_variants": ["Wolsztyn", "Wolsztyn Poland"], "coords": [52.1167, 16.1167]}
+{"name": "Włodawa", "country": "Poland", "locale": "pl", "search_variants": ["Włodawa", "Włodawa Poland"], "coords": [51.55, 23.55]}
+{"name": "Rabka-Zdrój", "country": "Poland", "locale": "pl", "search_variants": ["Rabka-Zdrój", "Rabka-Zdroj", "Rabka-Zdrój Poland"], "coords": [49.6167, 19.9667]}
+{"name": "Koluszki", "country": "Poland", "locale": "pl", "search_variants": ["Koluszki", "Koluszki Poland"], "coords": [51.75, 19.8167]}
+{"name": "Złocieniec", "country": "Poland", "locale": "pl", "search_variants": ["Złocieniec", "Złocieniec Poland"], "coords": [53.5269, 16.0122]}
+{"name": "Sędziszów Małopolski", "country": "Poland", "locale": "pl", "search_variants": ["Sędziszów Małopolski", "Sedziszow Małopolski", "Sędziszów Małopolski Poland"], "coords": [50.0694, 21.7014]}
+{"name": "Wołów", "country": "Poland", "locale": "pl", "search_variants": ["Wołów", "Wołow", "Wołów Poland"], "coords": [51.3364, 16.6442]}
+{"name": "Błonie", "country": "Poland", "locale": "pl", "search_variants": ["Błonie", "Błonie Poland"], "coords": [52.2, 20.6167]}
+{"name": "Wasilków", "country": "Poland", "locale": "pl", "search_variants": ["Wasilków", "Wasilkow", "Wasilków Poland"], "coords": [53.205, 23.2044]}
+{"name": "Strzelin", "country": "Poland", "locale": "pl", "search_variants": ["Strzelin", "Strzelin Poland"], "coords": [50.7833, 17.0667]}
+{"name": "Brzeziny", "country": "Poland", "locale": "pl", "search_variants": ["Brzeziny", "Brzeziny Poland"], "coords": [51.8, 19.75]}
+{"name": "Głubczyce", "country": "Poland", "locale": "pl", "search_variants": ["Głubczyce", "Głubczyce Poland"], "coords": [50.2, 17.8333]}
+{"name": "Pasłęk", "country": "Poland", "locale": "pl", "search_variants": ["Pasłęk", "Pasłek", "Pasłęk Poland"], "coords": [54.0619, 19.6638]}
+{"name": "Pyrzyce", "country": "Poland", "locale": "pl", "search_variants": ["Pyrzyce", "Pyrzyce Poland"], "coords": [53.1461, 14.8925]}
+{"name": "Sławno", "country": "Poland", "locale": "pl", "search_variants": ["Sławno", "Sławno Poland"], "coords": [54.3625, 16.6786]}
+{"name": "Warka", "country": "Poland", "locale": "pl", "search_variants": ["Warka", "Warka Poland"], "coords": [51.7851, 21.1834]}
+{"name": "Węgrów", "country": "Poland", "locale": "pl", "search_variants": ["Węgrów", "Wegrow", "Węgrów Poland"], "coords": [52.3995, 22.0163]}
+{"name": "Aleksandrów Kujawski", "country": "Poland", "locale": "pl", "search_variants": ["Aleksandrów Kujawski", "Aleksandrow Kujawski", "Aleksandrów Kujawski Poland"], "coords": [52.8764, 18.6933]}
+{"name": "Góra Kalwaria", "country": "Poland", "locale": "pl", "search_variants": ["Góra Kalwaria", "Gora Kalwaria", "Góra Kalwaria Poland"], "coords": [51.9844, 21.214]}
+{"name": "Golub-Dobrzyń", "country": "Poland", "locale": "pl", "search_variants": ["Golub-Dobrzyń", "Golub-Dobrzyn", "Golub-Dobrzyń Poland"], "coords": [53.1, 19.05]}
+{"name": "Lubaczów", "country": "Poland", "locale": "pl", "search_variants": ["Lubaczów", "Lubaczow", "Lubaczów Poland"], "coords": [50.1556, 23.123]}
+{"name": "Dąbrowa Tarnowska", "country": "Poland", "locale": "pl", "search_variants": ["Dąbrowa Tarnowska", "Dabrowa Tarnowska", "Dąbrowa Tarnowska Poland"], "coords": [50.175, 20.9833]}
+{"name": "Drawsko Pomorskie", "country": "Poland", "locale": "pl", "search_variants": ["Drawsko Pomorskie", "Drawsko Pomorskie Poland"], "coords": [53.5333, 15.8]}
+{"name": "Mogilno", "country": "Poland", "locale": "pl", "search_variants": ["Mogilno", "Mogilno Poland"], "coords": [52.6583, 17.95]}
+{"name": "Janów Lubelski", "country": "Poland", "locale": "pl", "search_variants": ["Janów Lubelski", "Janow Lubelski", "Janów Lubelski Poland"], "coords": [50.7, 22.4]}
+{"name": "Miechów", "country": "Poland", "locale": "pl", "search_variants": ["Miechów", "Miechow", "Miechów Poland"], "coords": [50.3578, 20.0325]}
+{"name": "Szprotawa", "country": "Poland", "locale": "pl", "search_variants": ["Szprotawa", "Szprotawa Poland"], "coords": [51.5643, 15.5359]}
+{"name": "Brzeszcze", "country": "Poland", "locale": "pl", "search_variants": ["Brzeszcze", "Brzeszcze Poland"], "coords": [49.9819, 19.1473]}
+{"name": "Milicz", "country": "Poland", "locale": "pl", "search_variants": ["Milicz", "Milicz Poland"], "coords": [51.532, 17.2752]}
+{"name": "Koronowo", "country": "Poland", "locale": "pl", "search_variants": ["Koronowo", "Koronowo Poland"], "coords": [53.3137, 17.937]}
+{"name": "Szydłowiec", "country": "Poland", "locale": "pl", "search_variants": ["Szydłowiec", "Szydłowiec Poland"], "coords": [51.2282, 20.8611]}
+{"name": "Rogoźno", "country": "Poland", "locale": "pl", "search_variants": ["Rogoźno", "Rogozno", "Rogoźno Poland"], "coords": [52.7492, 16.9997]}
+{"name": "Wronki", "country": "Poland", "locale": "pl", "search_variants": ["Wronki", "Wronki Poland"], "coords": [52.7, 16.3833]}
+{"name": "Krosno Odrzańskie", "country": "Poland", "locale": "pl", "search_variants": ["Krosno Odrzańskie", "Krosno Odrzanskie", "Krosno Odrzańskie Poland"], "coords": [52.0542, 15.1]}
+{"name": "Wisła", "country": "Poland", "locale": "pl", "search_variants": ["Wisła", "Wisła Poland"], "coords": [49.6561, 18.8589]}
+{"name": "Węgorzewo", "country": "Poland", "locale": "pl", "search_variants": ["Węgorzewo", "Wegorzewo", "Węgorzewo Poland"], "coords": [54.2167, 21.75]}
+{"name": "Puck", "country": "Poland", "locale": "pl", "search_variants": ["Puck", "Puck Poland"], "coords": [54.7204, 18.4113]}
+{"name": "Myślibórz", "country": "Poland", "locale": "pl", "search_variants": ["Myślibórz", "Mysliborz", "Myślibórz Poland"], "coords": [52.925, 14.8667]}
+{"name": "Nowa Dęba", "country": "Poland", "locale": "pl", "search_variants": ["Nowa Dęba", "Nowa Deba", "Nowa Dęba Poland"], "coords": [50.4333, 21.7667]}
+{"name": "Lubawa", "country": "Poland", "locale": "pl", "search_variants": ["Lubawa", "Lubawa Poland"], "coords": [53.505, 19.7517]}
+{"name": "Parczew", "country": "Poland", "locale": "pl", "search_variants": ["Parczew", "Parczew Poland"], "coords": [51.6333, 22.8667]}
+{"name": "Nowe Miasto Lubawskie", "country": "Poland", "locale": "pl", "search_variants": ["Nowe Miasto Lubawskie", "Nowe Miasto Lubawskie Poland"], "coords": [53.4239, 19.5928]}
+{"name": "Ciechocinek", "country": "Poland", "locale": "pl", "search_variants": ["Ciechocinek", "Ciechocinek Poland"], "coords": [52.8833, 18.7833]}
+{"name": "Zdzieszowice", "country": "Poland", "locale": "pl", "search_variants": ["Zdzieszowice", "Zdzieszowice Poland"], "coords": [50.4192, 18.1236]}
+{"name": "Międzychód", "country": "Poland", "locale": "pl", "search_variants": ["Międzychód", "Miedzychod", "Międzychód Poland"], "coords": [52.601, 15.8899]}
+{"name": "Murowana Goślina", "country": "Poland", "locale": "pl", "search_variants": ["Murowana Goślina", "Murowana Goslina", "Murowana Goślina Poland"], "coords": [52.5744, 17.0092]}
+{"name": "Głogów Małopolski", "country": "Poland", "locale": "pl", "search_variants": ["Głogów Małopolski", "Głogow Małopolski", "Głogów Małopolski Poland"], "coords": [50.1667, 21.9667]}
+{"name": "Kowary", "country": "Poland", "locale": "pl", "search_variants": ["Kowary", "Kowary Poland"], "coords": [50.7917, 15.8333]}
+{"name": "Biskupiec", "country": "Poland", "locale": "pl", "search_variants": ["Biskupiec", "Biskupiec Poland"], "coords": [53.8647, 20.9569]}
+{"name": "Syców", "country": "Poland", "locale": "pl", "search_variants": ["Syców", "Sycow", "Syców Poland"], "coords": [51.31, 17.7236]}
+{"name": "Czarnków", "country": "Poland", "locale": "pl", "search_variants": ["Czarnków", "Czarnkow", "Czarnków Poland"], "coords": [52.9, 16.5667]}
+{"name": "Pińczów", "country": "Poland", "locale": "pl", "search_variants": ["Pińczów", "Pinczow", "Pińczów Poland"], "coords": [50.5333, 20.5333]}
+{"name": "Fredericton", "country": "Canada", "locale": "en", "search_variants": ["Fredericton", "Fredericton Canada"], "coords": [45.95, -66.6667]}
+{"name": "Brooks", "country": "Canada", "locale": "en", "search_variants": ["Brooks", "Brooks Canada"], "coords": [50.5642, -111.8989]}
+{"name": "North Battleford", "country": "Canada", "locale": "en", "search_variants": ["North Battleford", "North Battleford Canada"], "coords": [52.7793, -108.3017]}
+{"name": "Pembroke", "country": "Canada", "locale": "en", "search_variants": ["Pembroke", "Pembroke Canada"], "coords": [45.8167, -77.1167]}
+{"name": "Winkler", "country": "Canada", "locale": "en", "search_variants": ["Winkler", "Winkler Canada"], "coords": [49.1817, -97.9397]}
+{"name": "Parksville", "country": "Canada", "locale": "en", "search_variants": ["Parksville", "Parksville Canada"], "coords": [49.315, -124.312]}
+{"name": "Lacombe", "country": "Canada", "locale": "en", "search_variants": ["Lacombe", "Lacombe Canada"], "coords": [52.4683, -113.737]}
+{"name": "Portage la Prairie", "country": "Canada", "locale": "en", "search_variants": ["Portage la Prairie", "Portage la Prairie Canada"], "coords": [49.9728, -98.2919]}
+{"name": "Powell River", "country": "Canada", "locale": "en", "search_variants": ["Powell River", "Powell River Canada"], "coords": [49.8353, -124.5247]}
+{"name": "Thompson", "country": "Canada", "locale": "en", "search_variants": ["Thompson", "Thompson Canada"], "coords": [55.7433, -97.8553]}
+{"name": "Wetaskiwin", "country": "Canada", "locale": "en", "search_variants": ["Wetaskiwin", "Wetaskiwin Canada"], "coords": [52.9694, -113.3769]}
+{"name": "Prince Rupert", "country": "Canada", "locale": "en", "search_variants": ["Prince Rupert", "Prince Rupert Canada"], "coords": [54.3122, -130.3271]}
+{"name": "Dawson Creek", "country": "Canada", "locale": "en", "search_variants": ["Dawson Creek", "Dawson Creek Canada"], "coords": [55.7606, -120.2356]}
+{"name": "Terrace", "country": "Canada", "locale": "en", "search_variants": ["Terrace", "Terrace Canada"], "coords": [54.5182, -128.5994]}
+{"name": "Estevan", "country": "Canada", "locale": "en", "search_variants": ["Estevan", "Estevan Canada"], "coords": [49.1392, -102.986]}
+{"name": "Weyburn", "country": "Canada", "locale": "en", "search_variants": ["Weyburn", "Weyburn Canada"], "coords": [49.6611, -103.8525]}
+{"name": "Williams Lake", "country": "Canada", "locale": "en", "search_variants": ["Williams Lake", "Williams Lake Canada"], "coords": [52.1417, -122.1417]}
+{"name": "Selkirk", "country": "Canada", "locale": "en", "search_variants": ["Selkirk", "Selkirk Canada"], "coords": [50.1483, -96.88]}
+{"name": "Ifrane", "country": "Morocco", "locale": "fr", "search_variants": ["Ifrane", "Ifrane Morocco"], "coords": [33.5333, -5.1167]}
+{"name": "Goulmima", "country": "Morocco", "locale": "fr", "search_variants": ["Goulmima", "Goulmima Morocco"], "coords": [31.6944, -4.9592]}
+{"name": "Boumalne Dades", "country": "Morocco", "locale": "fr", "search_variants": ["Boumalne Dades", "Boumalne Dades Morocco"], "coords": [31.3738, -5.9956]}
+{"name": "Rommani", "country": "Morocco", "locale": "fr", "search_variants": ["Rommani", "Rommani Morocco"], "coords": [33.5333, -6.6]}
+{"name": "Jorf", "country": "Morocco", "locale": "fr", "search_variants": ["Jorf", "Jorf Morocco"], "coords": [31.4903, -4.4014]}
+{"name": "Oued Laou", "country": "Morocco", "locale": "fr", "search_variants": ["Oued Laou", "Oued Laou Morocco"], "coords": [35.4505, -5.093]}
+{"name": "Bni Drar", "country": "Morocco", "locale": "fr", "search_variants": ["Bni Drar", "Bni Drar Morocco"], "coords": [34.8281, -1.9936]}
+{"name": "Fraita", "country": "Morocco", "locale": "fr", "search_variants": ["Fraita", "Fraita Morocco"], "coords": [31.932, -7.26]}
+{"name": "Saïdia", "country": "Morocco", "locale": "fr", "search_variants": ["Saïdia", "Saidia", "Saïdia Morocco"], "coords": [35.085, -2.2392]}
+{"name": "Figuig", "country": "Morocco", "locale": "fr", "search_variants": ["Figuig", "Figuig Morocco"], "coords": [32.1167, -1.2269]}
+{"name": "Cuangar", "country": "Angola", "locale": "pt", "search_variants": ["Cuangar", "Cuangar Angola"], "coords": [-17.6, 18.6167]}
+{"name": "Xojeli", "country": "Uzbekistan", "locale": "ru", "search_variants": ["Xojeli", "Xojeli Uzbekistan"], "coords": [42.4139, 59.4528]}
+{"name": "Vabkent", "country": "Uzbekistan", "locale": "ru", "search_variants": ["Vabkent", "Vabkent Uzbekistan"], "coords": [40.0233, 64.5139]}
+{"name": "Shargʻun", "country": "Uzbekistan", "locale": "ru", "search_variants": ["Shargʻun", "Shargʻun Uzbekistan"], "coords": [38.4639, 67.9672]}
+{"name": "Tinchlik", "country": "Uzbekistan", "locale": "ru", "search_variants": ["Tinchlik", "Tinchlik Uzbekistan"], "coords": [40.4275, 71.5053]}
+{"name": "Seberang Perai", "country": "Malaysia", "locale": "en", "search_variants": ["Seberang Perai", "Seberang Perai Malaysia"], "coords": [5.4083, 100.3696]}
+{"name": "Cyberjaya", "country": "Malaysia", "locale": "en", "search_variants": ["Cyberjaya", "Cyberjaya Malaysia"], "coords": [2.9225, 101.655]}
+{"name": "Chilca", "country": "Peru", "locale": "es", "search_variants": ["Chilca", "Chilca Peru"], "coords": [-12.5186, -76.7391]}
+{"name": "San José de Sisa", "country": "Peru", "locale": "es", "search_variants": ["San José de Sisa", "San Jose de Sisa", "San José de Sisa Peru"], "coords": [-6.6142, -76.6936]}
+{"name": "Máncora", "country": "Peru", "locale": "es", "search_variants": ["Máncora", "Mancora", "Máncora Peru"], "coords": [-4.1072, -81.0472]}
+{"name": "Soritor", "country": "Peru", "locale": "es", "search_variants": ["Soritor", "Soritor Peru"], "coords": [-6.1392, -77.1039]}
+{"name": "Supe", "country": "Peru", "locale": "es", "search_variants": ["Supe", "Supe Peru"], "coords": [-10.7975, -77.7131]}
+{"name": "Camaná", "country": "Peru", "locale": "es", "search_variants": ["Camaná", "Camana", "Camaná Peru"], "coords": [-16.6239, -72.7106]}
+{"name": "Supe Puerto", "country": "Peru", "locale": "es", "search_variants": ["Supe Puerto", "Supe Puerto Peru"], "coords": [-10.8046, -77.7429]}
+{"name": "Querecotillo", "country": "Peru", "locale": "es", "search_variants": ["Querecotillo", "Querecotillo Peru"], "coords": [-4.84, -80.65]}
+{"name": "Saposoa", "country": "Peru", "locale": "es", "search_variants": ["Saposoa", "Saposoa Peru"], "coords": [-6.9364, -76.7718]}
+{"name": "Atalaya", "country": "Peru", "locale": "es", "search_variants": ["Atalaya", "Atalaya Peru"], "coords": [-10.7333, -73.75]}
+{"name": "Yunguyo", "country": "Peru", "locale": "es", "search_variants": ["Yunguyo", "Yunguyo Peru"], "coords": [-16.2442, -69.0928]}
+{"name": "Negritos", "country": "Peru", "locale": "es", "search_variants": ["Negritos", "Negritos Peru"], "coords": [-4.6544, -81.3123]}
+{"name": "Castillo Grande", "country": "Peru", "locale": "es", "search_variants": ["Castillo Grande", "Castillo Grande Peru"], "coords": [-9.278, -76.0087]}
+{"name": "Cayaltí", "country": "Peru", "locale": "es", "search_variants": ["Cayaltí", "Cayalti", "Cayaltí Peru"], "coords": [-6.8922, -79.5622]}
+{"name": "Bellavista", "country": "Peru", "locale": "es", "search_variants": ["Bellavista", "Bellavista Peru"], "coords": [-7.0668, -76.5847]}
+{"name": "Salaverry", "country": "Peru", "locale": "es", "search_variants": ["Salaverry", "Salaverry Peru"], "coords": [-8.2214, -78.9764]}
+{"name": "Macusani", "country": "Peru", "locale": "es", "search_variants": ["Macusani", "Macusani Peru"], "coords": [-14.0692, -70.4311]}
+{"name": "San Jerónimo de Tunán", "country": "Peru", "locale": "es", "search_variants": ["San Jerónimo de Tunán", "San Jeronimo de Tunan", "San Jerónimo de Tunán Peru"], "coords": [-11.9491, -75.2827]}
+{"name": "Pativilca", "country": "Peru", "locale": "es", "search_variants": ["Pativilca", "Pativilca Peru"], "coords": [-10.6958, -77.7742]}
+{"name": "Yanahuanca", "country": "Peru", "locale": "es", "search_variants": ["Yanahuanca", "Yanahuanca Peru"], "coords": [-10.4914, -76.5136]}
+{"name": "Lamas", "country": "Peru", "locale": "es", "search_variants": ["Lamas", "Lamas Peru"], "coords": [-6.4218, -76.5162]}
+{"name": "Tiabaya", "country": "Peru", "locale": "es", "search_variants": ["Tiabaya", "Tiabaya Peru"], "coords": [-16.4497, -71.5914]}
+{"name": "Urcos", "country": "Peru", "locale": "es", "search_variants": ["Urcos", "Urcos Peru"], "coords": [-13.6861, -71.6228]}
+{"name": "Ascope", "country": "Peru", "locale": "es", "search_variants": ["Ascope", "Ascope Peru"], "coords": [-7.7138, -79.1077]}
+{"name": "Las Lomas", "country": "Peru", "locale": "es", "search_variants": ["Las Lomas", "Las Lomas Peru"], "coords": [-4.6578, -80.2433]}
+{"name": "Namballe District", "country": "Peru", "locale": "es", "search_variants": ["Namballe District", "Namballe District Peru"], "coords": [-5.0034, -79.0885]}
+{"name": "Quilmaná", "country": "Peru", "locale": "es", "search_variants": ["Quilmaná", "Quilmana", "Quilmaná Peru"], "coords": [-12.9495, -76.3843]}
+{"name": "Satipo", "country": "Peru", "locale": "es", "search_variants": ["Satipo", "Satipo Peru"], "coords": [-11.2542, -74.6367]}
+{"name": "Al Jubayl", "country": "Saudi Arabia", "locale": "ar", "search_variants": ["Al Jubayl", "Al Jubayl Saudi Arabia"], "coords": [25.4, 49.65]}
+{"name": "Dhurma", "country": "Saudi Arabia", "locale": "ar", "search_variants": ["Dhurma", "Dhurma Saudi Arabia"], "coords": [24.6173, 46.2256]}
+{"name": "Damongo", "country": "Ghana", "locale": "en", "search_variants": ["Damongo", "Damongo Ghana"], "coords": [9.0833, -1.8167]}
+{"name": "Tsiroanomandidy", "country": "Madagascar", "locale": "fr", "search_variants": ["Tsiroanomandidy", "Tsiroanomandidy Madagascar"], "coords": [-18.7698, 46.05]}
+{"name": "Naguanagua", "country": "Venezuela", "locale": "es", "search_variants": ["Naguanagua", "Naguanagua Venezuela"], "coords": [10.254, -68.0109]}
+{"name": "San José de Guanipa", "country": "Venezuela", "locale": "es", "search_variants": ["San José de Guanipa", "San Jose de Guanipa", "San José de Guanipa Venezuela"], "coords": [8.8833, -64.15]}
+{"name": "Villa del Rosario (Venezuela)", "country": "Venezuela", "locale": "es", "search_variants": ["Villa del Rosario", "Villa del Rosario Venezuela"], "coords": [10.3167, -72.3167]}
+{"name": "Morón (Venezuela)", "country": "Venezuela", "locale": "es", "search_variants": ["Morón", "Moron", "Morón Venezuela"], "coords": [10.4842, -68.2042]}
+{"name": "Chivacoa", "country": "Venezuela", "locale": "es", "search_variants": ["Chivacoa", "Chivacoa Venezuela"], "coords": [10.16, -68.9097]}
+{"name": "San Mateo", "country": "Venezuela", "locale": "es", "search_variants": ["San Mateo", "San Mateo Venezuela"], "coords": [10.2133, -67.4225]}
+{"name": "Pariaguán", "country": "Venezuela", "locale": "es", "search_variants": ["Pariaguán", "Pariaguan", "Pariaguán Venezuela"], "coords": [8.8467, -64.7098]}
+{"name": "Ureña", "country": "Venezuela", "locale": "es", "search_variants": ["Ureña", "Urena", "Ureña Venezuela"], "coords": [7.9183, -72.4467]}
+{"name": "Temblador", "country": "Venezuela", "locale": "es", "search_variants": ["Temblador", "Temblador Venezuela"], "coords": [9.0071, -62.6438]}
+{"name": "San Sebastián", "country": "Venezuela", "locale": "es", "search_variants": ["San Sebastián", "San Sebastian", "San Sebastián Venezuela"], "coords": [9.9406, -67.1692]}
+{"name": "Ospino", "country": "Venezuela", "locale": "es", "search_variants": ["Ospino", "Ospino Venezuela"], "coords": [9.3005, -69.4609]}
+{"name": "Guasipati", "country": "Venezuela", "locale": "es", "search_variants": ["Guasipati", "Guasipati Venezuela"], "coords": [7.4766, -61.8968]}
+{"name": "El Consejo", "country": "Venezuela", "locale": "es", "search_variants": ["El Consejo", "El Consejo Venezuela"], "coords": [10.2386, -67.2728]}
+{"name": "Dabajuro", "country": "Venezuela", "locale": "es", "search_variants": ["Dabajuro", "Dabajuro Venezuela"], "coords": [11.0181, -70.6772]}
+{"name": "La Vela de Coro", "country": "Venezuela", "locale": "es", "search_variants": ["La Vela de Coro", "La Vela de Coro Venezuela"], "coords": [11.4592, -69.5678]}
+{"name": "Cordero", "country": "Venezuela", "locale": "es", "search_variants": ["Cordero", "Cordero Venezuela"], "coords": [7.8563, -72.1824]}
+{"name": "El Callao", "country": "Venezuela", "locale": "es", "search_variants": ["El Callao", "El Callao Venezuela"], "coords": [7.3474, -61.8332]}
+{"name": "San José de Barlovento", "country": "Venezuela", "locale": "es", "search_variants": ["San José de Barlovento", "San Jose de Barlovento", "San José de Barlovento Venezuela"], "coords": [10.3, -66.0]}
+{"name": "Barrancas del Orinoco", "country": "Venezuela", "locale": "es", "search_variants": ["Barrancas del Orinoco", "Barrancas del Orinoco Venezuela"], "coords": [8.7014, -62.1992]}
+{"name": "Encontrados", "country": "Venezuela", "locale": "es", "search_variants": ["Encontrados", "Encontrados Venezuela"], "coords": [9.0633, -72.2339]}
+{"name": "Clarines", "country": "Venezuela", "locale": "es", "search_variants": ["Clarines", "Clarines Venezuela"], "coords": [9.9433, -65.1661]}
+{"name": "Michelena", "country": "Venezuela", "locale": "es", "search_variants": ["Michelena", "Michelena Venezuela"], "coords": [7.9667, -72.2333]}
+{"name": "Santa Elena de Uairén", "country": "Venezuela", "locale": "es", "search_variants": ["Santa Elena de Uairén", "Santa Elena de Uairen", "Santa Elena de Uairén Venezuela"], "coords": [4.5959, -61.111]}
+{"name": "Tucacas", "country": "Venezuela", "locale": "es", "search_variants": ["Tucacas", "Tucacas Venezuela"], "coords": [10.7978, -68.3175]}
+{"name": "Capacho Viejo", "country": "Venezuela", "locale": "es", "search_variants": ["Capacho Viejo", "Capacho Viejo Venezuela"], "coords": [7.8281, -72.3203]}
+{"name": "Santa Elena de Arenales", "country": "Venezuela", "locale": "es", "search_variants": ["Santa Elena de Arenales", "Santa Elena de Arenales Venezuela"], "coords": [8.8193, -71.4661]}
+{"name": "Río Chico", "country": "Venezuela", "locale": "es", "search_variants": ["Río Chico", "Rio Chico", "Río Chico Venezuela"], "coords": [10.3392, -65.9695]}
+{"name": "Onoto", "country": "Venezuela", "locale": "es", "search_variants": ["Onoto", "Onoto Venezuela"], "coords": [9.5958, -65.1897]}
+{"name": "Pedernales (Venezuela)", "country": "Venezuela", "locale": "es", "search_variants": ["Pedernales", "Pedernales Venezuela"], "coords": [9.9664, -62.2525]}
+{"name": "Papara", "country": "Cote d'Ivoire", "locale": "fr", "search_variants": ["Papara", "Papara Cote d'Ivoire"], "coords": [10.6167, -6.25]}
+{"name": "Island of Mozambique", "country": "Mozambique", "locale": "pt", "search_variants": ["Island of Mozambique", "Island of Mozambique Mozambique"], "coords": [-15.0367, 40.7328]}
+{"name": "Zavala", "country": "Mozambique", "locale": "pt", "search_variants": ["Zavala", "Zavala Mozambique"], "coords": [-24.6833, 34.6667]}
+{"name": "Mocha", "country": "Yemen", "locale": "ar", "search_variants": ["Mocha", "Mocha Yemen"], "coords": [13.3167, 43.25]}
+{"name": "Raydah", "country": "Yemen", "locale": "ar", "search_variants": ["Raydah", "Raydah Yemen"], "coords": [15.8233, 44.0386]}
+{"name": "Dahyan", "country": "Yemen", "locale": "ar", "search_variants": ["Dahyan", "Dahyan Yemen"], "coords": [17.0611, 43.6039]}
+{"name": "Shibam", "country": "Yemen", "locale": "ar", "search_variants": ["Shibam", "Shibam Yemen"], "coords": [15.9269, 48.6267]}
+{"name": "Nisab", "country": "Yemen", "locale": "ar", "search_variants": ["Nisab", "Nisab Yemen"], "coords": [14.52, 46.5]}
+{"name": "Sale (Australia)", "country": "Australia", "locale": "en", "search_variants": ["Sale", "Sale Australia"], "coords": [-38.1, 147.067]}
+{"name": "Merewether", "country": "Australia", "locale": "en", "search_variants": ["Merewether", "Merewether Australia"], "coords": [-32.9483, 151.7511]}
+{"name": "Bowen", "country": "Australia", "locale": "en", "search_variants": ["Bowen", "Bowen Australia"], "coords": [-20.0167, 148.2333]}
+{"name": "Lithgow", "country": "Australia", "locale": "en", "search_variants": ["Lithgow", "Lithgow Australia"], "coords": [-33.4817, 150.1511]}
+{"name": "Swan Hill", "country": "Australia", "locale": "en", "search_variants": ["Swan Hill", "Swan Hill Australia"], "coords": [-35.3333, 143.55]}
+{"name": "Portland (Australia)", "country": "Australia", "locale": "en", "search_variants": ["Portland", "Portland Australia"], "coords": [-38.3462, 141.6026]}
+{"name": "Hambantota", "country": "Sri Lanka", "locale": "en", "search_variants": ["Hambantota", "Hambantota Sri Lanka"], "coords": [6.1244, 81.1253]}
+{"name": "Priozersk", "country": "Kazakhstan", "locale": "ru", "search_variants": ["Priozersk", "Priozersk Kazakhstan"], "coords": [46.031, 73.7019]}
+{"name": "Tajynsha", "country": "Kazakhstan", "locale": "ru", "search_variants": ["Tajynsha", "Tajynsha Kazakhstan"], "coords": [53.8478, 69.7639]}
+{"name": "Esil", "country": "Kazakhstan", "locale": "ru", "search_variants": ["Esil", "Esil Kazakhstan"], "coords": [51.9556, 66.4042]}
+{"name": "Serebryansk", "country": "Kazakhstan", "locale": "ru", "search_variants": ["Serebryansk", "Serebryansk Kazakhstan"], "coords": [49.6925, 83.2892]}
+{"name": "Maamba", "country": "Zambia", "locale": "en", "search_variants": ["Maamba", "Maamba Zambia"], "coords": [-17.3583, 27.2167]}
+{"name": "Chirundu", "country": "Zambia", "locale": "en", "search_variants": ["Chirundu", "Chirundu Zambia"], "coords": [-16.0333, 28.85]}
+{"name": "Sesheke", "country": "Zambia", "locale": "en", "search_variants": ["Sesheke", "Sesheke Zambia"], "coords": [-17.4806, 24.3064]}
+{"name": "Manyinga", "country": "Zambia", "locale": "en", "search_variants": ["Manyinga", "Manyinga Zambia"], "coords": [-13.4194, 24.3306]}
+{"name": "Lubwe", "country": "Zambia", "locale": "en", "search_variants": ["Lubwe", "Lubwe Zambia"], "coords": [-11.1142, 29.6472]}
+{"name": "Tiltil", "country": "Chile", "locale": "es", "search_variants": ["Tiltil", "Tiltil Chile"], "coords": [-33.0833, -70.9333]}
+{"name": "Peumo", "country": "Chile", "locale": "es", "search_variants": ["Peumo", "Peumo Chile"], "coords": [-34.4, -71.1667]}
+{"name": "Mejillones", "country": "Chile", "locale": "es", "search_variants": ["Mejillones", "Mejillones Chile"], "coords": [-23.1, -70.45]}
+{"name": "Tierra Amarilla", "country": "Chile", "locale": "es", "search_variants": ["Tierra Amarilla", "Tierra Amarilla Chile"], "coords": [-27.4667, -70.2667]}
+{"name": "Diego de Almagro", "country": "Chile", "locale": "es", "search_variants": ["Diego de Almagro", "Diego de Almagro Chile"], "coords": [-26.3667, -70.05]}
+{"name": "Santa Bárbara (Chile)", "country": "Chile", "locale": "es", "search_variants": ["Santa Bárbara", "Santa Barbara", "Santa Bárbara Chile"], "coords": [-37.6667, -72.0167]}
+{"name": "San José de Maipo", "country": "Chile", "locale": "es", "search_variants": ["San José de Maipo", "San Jose de Maipo", "San José de Maipo Chile"], "coords": [-33.6333, -70.3667]}
+{"name": "Calle Larga", "country": "Chile", "locale": "es", "search_variants": ["Calle Larga", "Calle Larga Chile"], "coords": [-32.85, -70.6333]}
+{"name": "Combarbalá", "country": "Chile", "locale": "es", "search_variants": ["Combarbalá", "Combarbala", "Combarbalá Chile"], "coords": [-31.1667, -71.05]}
+{"name": "Santa Juana", "country": "Chile", "locale": "es", "search_variants": ["Santa Juana", "Santa Juana Chile"], "coords": [-37.1667, -72.9333]}
+{"name": "Frutillar", "country": "Chile", "locale": "es", "search_variants": ["Frutillar", "Frutillar Chile"], "coords": [-41.1258, -73.0605]}
+{"name": "Purén", "country": "Chile", "locale": "es", "search_variants": ["Purén", "Puren", "Purén Chile"], "coords": [-38.0121, -73.0504]}
+{"name": "Pichilemu", "country": "Chile", "locale": "es", "search_variants": ["Pichilemu", "Pichilemu Chile"], "coords": [-34.385, -72.005]}
+{"name": "San Francisco de Mostazal", "country": "Chile", "locale": "es", "search_variants": ["San Francisco de Mostazal", "San Francisco de Mostazal Chile"], "coords": [-33.9799, -70.7122]}
+{"name": "Codegua", "country": "Chile", "locale": "es", "search_variants": ["Codegua", "Codegua Chile"], "coords": [-34.0333, -70.6667]}
+{"name": "Taltal", "country": "Chile", "locale": "es", "search_variants": ["Taltal", "Taltal Chile"], "coords": [-25.4333, -70.4667]}
+{"name": "Palmilla", "country": "Chile", "locale": "es", "search_variants": ["Palmilla", "Palmilla Chile"], "coords": [-34.6, -71.3667]}
+{"name": "El Quisco", "country": "Chile", "locale": "es", "search_variants": ["El Quisco", "El Quisco Chile"], "coords": [-33.4, -71.7]}
+{"name": "Yumbel", "country": "Chile", "locale": "es", "search_variants": ["Yumbel", "Yumbel Chile"], "coords": [-37.0884, -72.6159]}
+{"name": "Panguipulli", "country": "Chile", "locale": "es", "search_variants": ["Panguipulli", "Panguipulli Chile"], "coords": [-39.6419, -72.3334]}
+{"name": "Andacollo", "country": "Chile", "locale": "es", "search_variants": ["Andacollo", "Andacollo Chile"], "coords": [-30.2167, -71.0833]}
+{"name": "Chicureo", "country": "Chile", "locale": "es", "search_variants": ["Chicureo", "Chicureo Chile"], "coords": [-33.2808, -70.6366]}
+{"name": "Yungay", "country": "Chile", "locale": "es", "search_variants": ["Yungay", "Yungay Chile"], "coords": [-37.1194, -72.0189]}
+{"name": "Rinconada", "country": "Chile", "locale": "es", "search_variants": ["Rinconada", "Rinconada Chile"], "coords": [-32.8333, -70.7]}
+{"name": "Bol", "country": "Chad", "locale": "fr", "search_variants": ["Bol", "Bol Chad"], "coords": [13.4586, 14.7147]}
+{"name": "Breaza", "country": "Romania", "locale": "ro", "search_variants": ["Breaza", "Breaza Romania"], "coords": [45.1872, 25.6622]}
+{"name": "Chitila", "country": "Romania", "locale": "ro", "search_variants": ["Chitila", "Chitila Romania"], "coords": [44.5172, 25.9753]}
+{"name": "Luduș", "country": "Romania", "locale": "ro", "search_variants": ["Luduș", "Ludus", "Luduș Romania"], "coords": [46.4778, 24.0961]}
+{"name": "Negrești-Oaș", "country": "Romania", "locale": "ro", "search_variants": ["Negrești-Oaș", "Negresti-Oas", "Negrești-Oaș Romania"], "coords": [47.8694, 23.4242]}
+{"name": "Măgurele", "country": "Romania", "locale": "ro", "search_variants": ["Măgurele", "Magurele", "Măgurele Romania"], "coords": [44.3461, 25.9999]}
+{"name": "Baia Sprie", "country": "Romania", "locale": "ro", "search_variants": ["Baia Sprie", "Baia Sprie Romania"], "coords": [47.6608, 23.6886]}
+{"name": "Buhuși", "country": "Romania", "locale": "ro", "search_variants": ["Buhuși", "Buhusi", "Buhuși Romania"], "coords": [46.715, 26.7042]}
+{"name": "Ovidiu", "country": "Romania", "locale": "ro", "search_variants": ["Ovidiu", "Ovidiu Romania"], "coords": [44.27, 28.56]}
+{"name": "Șimleu Silvaniei", "country": "Romania", "locale": "ro", "search_variants": ["Șimleu Silvaniei", "Simleu Silvaniei", "Șimleu Silvaniei Romania"], "coords": [47.23, 22.8]}
+{"name": "Calafat", "country": "Romania", "locale": "ro", "search_variants": ["Calafat", "Calafat Romania"], "coords": [43.9858, 22.9575]}
+{"name": "Corabia", "country": "Romania", "locale": "ro", "search_variants": ["Corabia", "Corabia Romania"], "coords": [43.7736, 24.5033]}
+{"name": "Gura Humorului", "country": "Romania", "locale": "ro", "search_variants": ["Gura Humorului", "Gura Humorului Romania"], "coords": [47.5542, 25.8875]}
+{"name": "Dărmănești", "country": "Romania", "locale": "ro", "search_variants": ["Dărmănești", "Darmanesti", "Dărmănești Romania"], "coords": [46.37, 26.4797]}
+{"name": "Mizil", "country": "Romania", "locale": "ro", "search_variants": ["Mizil", "Mizil Romania"], "coords": [45.0, 26.4406]}
+{"name": "Pucioasa", "country": "Romania", "locale": "ro", "search_variants": ["Pucioasa", "Pucioasa Romania"], "coords": [45.0742, 25.4342]}
+{"name": "Bocșa (Romania)", "country": "Romania", "locale": "ro", "search_variants": ["Bocșa", "Bocsa", "Bocșa Romania"], "coords": [45.3747, 21.7106]}
+{"name": "Bolintin-Vale", "country": "Romania", "locale": "ro", "search_variants": ["Bolintin-Vale", "Bolintin-Vale Romania"], "coords": [44.4472, 25.7572]}
+{"name": "Vladimirescu", "country": "Romania", "locale": "ro", "search_variants": ["Vladimirescu", "Vladimirescu Romania"], "coords": [46.1674, 21.4616]}
+{"name": "Țăndărei", "country": "Romania", "locale": "ro", "search_variants": ["Țăndărei", "Tandarei", "Țăndărei Romania"], "coords": [44.6403, 27.6586]}
+{"name": "Toplița", "country": "Romania", "locale": "ro", "search_variants": ["Toplița", "Toplita", "Toplița Romania"], "coords": [46.9918, 25.3709]}
+{"name": "Zimnicea", "country": "Romania", "locale": "ro", "search_variants": ["Zimnicea", "Zimnicea Romania"], "coords": [43.6539, 25.365]}
+{"name": "Găești", "country": "Romania", "locale": "ro", "search_variants": ["Găești", "Gaesti", "Găești Romania"], "coords": [44.7208, 25.3147]}
+{"name": "Avrig", "country": "Romania", "locale": "ro", "search_variants": ["Avrig", "Avrig Romania"], "coords": [45.7081, 24.4]}
+{"name": "Ocna Mureș", "country": "Romania", "locale": "ro", "search_variants": ["Ocna Mureș", "Ocna Mures", "Ocna Mureș Romania"], "coords": [46.39, 23.86]}
+{"name": "Sântana (Romania)", "country": "Romania", "locale": "ro", "search_variants": ["Sântana", "Santana", "Sântana Romania"], "coords": [46.35, 21.5]}
+{"name": "Vălenii de Munte", "country": "Romania", "locale": "ro", "search_variants": ["Vălenii de Munte", "Valenii de Munte", "Vălenii de Munte Romania"], "coords": [45.1856, 26.0397]}
+{"name": "Pecica", "country": "Romania", "locale": "ro", "search_variants": ["Pecica", "Pecica Romania"], "coords": [46.17, 21.07]}
+{"name": "Darabani", "country": "Romania", "locale": "ro", "search_variants": ["Darabani", "Darabani Romania"], "coords": [48.1864, 26.5892]}
+{"name": "Mărășești", "country": "Romania", "locale": "ro", "search_variants": ["Mărășești", "Marasesti", "Mărășești Romania"], "coords": [45.88, 27.23]}
+{"name": "Simeria", "country": "Romania", "locale": "ro", "search_variants": ["Simeria", "Simeria Romania"], "coords": [45.85, 23.01]}
+{"name": "Beclean", "country": "Romania", "locale": "ro", "search_variants": ["Beclean", "Beclean Romania"], "coords": [47.1797, 24.1797]}
+{"name": "Târgu Lăpuș", "country": "Romania", "locale": "ro", "search_variants": ["Târgu Lăpuș", "Targu Lapus", "Târgu Lăpuș Romania"], "coords": [47.4525, 23.8631]}
+{"name": "Comarnic", "country": "Romania", "locale": "ro", "search_variants": ["Comarnic", "Comarnic Romania"], "coords": [45.2511, 25.6353]}
+{"name": "Dolhasca", "country": "Romania", "locale": "ro", "search_variants": ["Dolhasca", "Dolhasca Romania"], "coords": [47.4303, 26.6094]}
+{"name": "Sângeorz-Băi", "country": "Romania", "locale": "ro", "search_variants": ["Sângeorz-Băi", "Sangeorz-Bai", "Sângeorz-Băi Romania"], "coords": [47.37, 24.68]}
+{"name": "Scornicești", "country": "Romania", "locale": "ro", "search_variants": ["Scornicești", "Scornicesti", "Scornicești Romania"], "coords": [44.595, 24.5469]}
+{"name": "Săcueni", "country": "Romania", "locale": "ro", "search_variants": ["Săcueni", "Sacueni", "Săcueni Romania"], "coords": [47.3525, 22.0914]}
+{"name": "Sânnicolau Mare", "country": "Romania", "locale": "ro", "search_variants": ["Sânnicolau Mare", "Sannicolau Mare", "Sânnicolau Mare Romania"], "coords": [46.0722, 20.6294]}
+{"name": "Flămânzi", "country": "Romania", "locale": "ro", "search_variants": ["Flămânzi", "Flamanzi", "Flămânzi Romania"], "coords": [47.5644, 26.8728]}
+{"name": "Târgu Ocna", "country": "Romania", "locale": "ro", "search_variants": ["Târgu Ocna", "Targu Ocna", "Târgu Ocna Romania"], "coords": [46.2803, 26.6094]}
+{"name": "Hârlău", "country": "Romania", "locale": "ro", "search_variants": ["Hârlău", "Harlau", "Hârlău Romania"], "coords": [47.4278, 26.9114]}
+{"name": "Dăbuleni", "country": "Romania", "locale": "ro", "search_variants": ["Dăbuleni", "Dabuleni", "Dăbuleni Romania"], "coords": [43.8011, 24.0919]}
+{"name": "Boldești-Scăeni", "country": "Romania", "locale": "ro", "search_variants": ["Boldești-Scăeni", "Boldesti-Scaeni", "Boldești-Scăeni Romania"], "coords": [45.03, 26.03]}
+{"name": "Rovinari", "country": "Romania", "locale": "ro", "search_variants": ["Rovinari", "Rovinari Romania"], "coords": [44.9125, 23.1622]}
+{"name": "Năsăud", "country": "Romania", "locale": "ro", "search_variants": ["Năsăud", "Nasaud", "Năsăud Romania"], "coords": [47.2833, 24.4067]}
+{"name": "Jimbolia", "country": "Romania", "locale": "ro", "search_variants": ["Jimbolia", "Jimbolia Romania"], "coords": [45.7917, 20.7222]}
+{"name": "Urlați", "country": "Romania", "locale": "ro", "search_variants": ["Urlați", "Urlati", "Urlați Romania"], "coords": [44.9911, 26.2306]}
+{"name": "Videle", "country": "Romania", "locale": "ro", "search_variants": ["Videle", "Videle Romania"], "coords": [44.2833, 25.5333]}
+{"name": "Călan", "country": "Romania", "locale": "ro", "search_variants": ["Călan", "Calan", "Călan Romania"], "coords": [45.7361, 23.0086]}
+{"name": "Lipova", "country": "Romania", "locale": "ro", "search_variants": ["Lipova", "Lipova Romania"], "coords": [46.0894, 21.6914]}
+{"name": "San Gabriel", "country": "Ecuador", "locale": "es", "search_variants": ["San Gabriel", "San Gabriel Ecuador"], "coords": [0.5928, -77.8289]}
+{"name": "Baños", "country": "Ecuador", "locale": "es", "search_variants": ["Baños", "Banos", "Baños Ecuador"], "coords": [-1.3964, -78.4247]}
+{"name": "Gualaceo", "country": "Ecuador", "locale": "es", "search_variants": ["Gualaceo", "Gualaceo Ecuador"], "coords": [-2.8864, -78.776]}
+{"name": "Salitre", "country": "Ecuador", "locale": "es", "search_variants": ["Salitre", "Salitre Ecuador"], "coords": [-1.8306, -79.8158]}
+{"name": "Yantzaza", "country": "Ecuador", "locale": "es", "search_variants": ["Yantzaza", "Yantzaza Ecuador"], "coords": [-3.8278, -78.7606]}
+{"name": "Cariamanga", "country": "Ecuador", "locale": "es", "search_variants": ["Cariamanga", "Cariamanga Ecuador"], "coords": [-4.32, -79.56]}
+{"name": "Tabacundo", "country": "Ecuador", "locale": "es", "search_variants": ["Tabacundo", "Tabacundo Ecuador"], "coords": [0.0477, -78.2217]}
+{"name": "Puerto Ayora", "country": "Ecuador", "locale": "es", "search_variants": ["Puerto Ayora", "Puerto Ayora Ecuador"], "coords": [-0.7444, -90.3139]}
+{"name": "Puerto López", "country": "Ecuador", "locale": "es", "search_variants": ["Puerto López", "Puerto Lopez", "Puerto López Ecuador"], "coords": [-1.5589, -80.8106]}
+{"name": "Macará", "country": "Ecuador", "locale": "es", "search_variants": ["Macará", "Macara", "Macará Ecuador"], "coords": [-4.3833, -79.95]}
+{"name": "Pelileo", "country": "Ecuador", "locale": "es", "search_variants": ["Pelileo", "Pelileo Ecuador"], "coords": [-1.3306, -78.5428]}
+{"name": "Tosagua", "country": "Ecuador", "locale": "es", "search_variants": ["Tosagua", "Tosagua Ecuador"], "coords": [-0.7864, -80.2342]}
+{"name": "Sucúa", "country": "Ecuador", "locale": "es", "search_variants": ["Sucúa", "Sucua", "Sucúa Ecuador"], "coords": [-2.46, -78.17]}
+{"name": "Chunchi", "country": "Ecuador", "locale": "es", "search_variants": ["Chunchi", "Chunchi Ecuador"], "coords": [-2.2893, -78.9198]}
+{"name": "Cotacachi", "country": "Ecuador", "locale": "es", "search_variants": ["Cotacachi", "Cotacachi Ecuador"], "coords": [0.3, -78.2667]}
+{"name": "Palestine", "country": "Ecuador", "locale": "es", "search_variants": ["Palestine", "Palestine Ecuador"], "coords": [-1.6263, -79.977]}
+{"name": "Narcisa de Jesús", "country": "Ecuador", "locale": "es", "search_variants": ["Narcisa de Jesús", "Narcisa de Jesus", "Narcisa de Jesús Ecuador"], "coords": [-1.9167, -80.0115]}
+{"name": "Zaruma", "country": "Ecuador", "locale": "es", "search_variants": ["Zaruma", "Zaruma Ecuador"], "coords": [-3.6833, -79.6]}
+{"name": "Ndioum", "country": "Senegal", "locale": "fr", "search_variants": ["Ndioum", "Ndioum Senegal"], "coords": [16.5131, -14.6469]}
+{"name": "Kanel", "country": "Senegal", "locale": "fr", "search_variants": ["Kanel", "Kanel Senegal"], "coords": [15.4884, -13.1755]}
+{"name": "Diofior", "country": "Senegal", "locale": "fr", "search_variants": ["Diofior", "Diofior Senegal"], "coords": [14.1853, -16.6611]}
+{"name": "Podor", "country": "Senegal", "locale": "fr", "search_variants": ["Podor", "Podor Senegal"], "coords": [16.6489, -14.9606]}
+{"name": "Gwanda", "country": "Zimbabwe", "locale": "en", "search_variants": ["Gwanda", "Gwanda Zimbabwe"], "coords": [-20.945, 29.025]}
+{"name": "Chivhu", "country": "Zimbabwe", "locale": "en", "search_variants": ["Chivhu", "Chivhu Zimbabwe"], "coords": [-19.0196, 30.8973]}
+{"name": "Kibuye", "country": "Rwanda", "locale": "en", "search_variants": ["Kibuye", "Kibuye Rwanda"], "coords": [-2.0594, 29.3481]}
+{"name": "Zudáñez", "country": "Bolivia", "locale": "es", "search_variants": ["Zudáñez", "Zudanez", "Zudáñez Bolivia"], "coords": [-19.1192, -64.7014]}
+{"name": "Villa Vaca Guzmán", "country": "Bolivia", "locale": "es", "search_variants": ["Villa Vaca Guzmán", "Villa Vaca Guzman", "Villa Vaca Guzmán Bolivia"], "coords": [-19.8944, -63.75]}
+{"name": "Chulumani", "country": "Bolivia", "locale": "es", "search_variants": ["Chulumani", "Chulumani Bolivia"], "coords": [-16.4102, -67.5255]}
+{"name": "Santa Ana del Yacuma", "country": "Bolivia", "locale": "es", "search_variants": ["Santa Ana del Yacuma", "Santa Ana del Yacuma Bolivia"], "coords": [-13.7444, -65.4269]}
+{"name": "Colquencha", "country": "Bolivia", "locale": "es", "search_variants": ["Colquencha", "Colquencha Bolivia"], "coords": [-16.9336, -68.2489]}
+{"name": "Reyes", "country": "Bolivia", "locale": "es", "search_variants": ["Reyes", "Reyes Bolivia"], "coords": [-14.2958, -67.3353]}
+{"name": "Thuin", "country": "Belgium", "locale": "fr", "search_variants": ["Thuin", "Thuin Belgium"], "coords": [50.3397, 4.287]}
+{"name": "Hamont-Achel", "country": "Belgium", "locale": "fr", "search_variants": ["Hamont-Achel", "Hamont-Achel Belgium"], "coords": [51.25, 5.5333]}
+{"name": "Leuze-en-Hainaut", "country": "Belgium", "locale": "fr", "search_variants": ["Leuze-en-Hainaut", "Leuze-en-Hainaut Belgium"], "coords": [50.6, 3.6167]}
+{"name": "Jodoigne", "country": "Belgium", "locale": "fr", "search_variants": ["Jodoigne", "Jodoigne Belgium"], "coords": [50.7167, 4.8667]}
+{"name": "Couvin", "country": "Belgium", "locale": "fr", "search_variants": ["Couvin", "Couvin Belgium"], "coords": [50.0519, 4.4961]}
+{"name": "Enghien", "country": "Belgium", "locale": "fr", "search_variants": ["Enghien", "Enghien Belgium"], "coords": [50.6956, 4.0411]}
+{"name": "Dinant", "country": "Belgium", "locale": "fr", "search_variants": ["Dinant", "Dinant Belgium"], "coords": [50.2564, 4.9136]}
+{"name": "Herk-de-Stad", "country": "Belgium", "locale": "fr", "search_variants": ["Herk-de-Stad", "Herk-de-Stad Belgium"], "coords": [50.9406, 5.1672]}
+{"name": "Rochefort", "country": "Belgium", "locale": "fr", "search_variants": ["Rochefort", "Rochefort Belgium"], "coords": [50.159, 5.2218]}
+{"name": "Veurne", "country": "Belgium", "locale": "fr", "search_variants": ["Veurne", "Veurne Belgium"], "coords": [51.0722, 2.6622]}
+{"name": "Bernissart", "country": "Belgium", "locale": "fr", "search_variants": ["Bernissart", "Bernissart Belgium"], "coords": [50.4833, 3.65]}
+{"name": "Durbuy", "country": "Belgium", "locale": "fr", "search_variants": ["Durbuy", "Durbuy Belgium"], "coords": [50.3522, 5.4564]}
+{"name": "Nieuwpoort", "country": "Belgium", "locale": "fr", "search_variants": ["Nieuwpoort", "Nieuwpoort Belgium"], "coords": [51.1294, 2.7514]}
+{"name": "Virton", "country": "Belgium", "locale": "fr", "search_variants": ["Virton", "Virton Belgium"], "coords": [49.5675, 5.5325]}
+{"name": "De Panne", "country": "Belgium", "locale": "fr", "search_variants": ["De Panne", "De Panne Belgium"], "coords": [51.1019, 2.5917]}
+{"name": "Damme (Belgium)", "country": "Belgium", "locale": "fr", "search_variants": ["Damme", "Damme Belgium"], "coords": [51.25, 3.2833]}
+{"name": "Estaimpuis", "country": "Belgium", "locale": "fr", "search_variants": ["Estaimpuis", "Estaimpuis Belgium"], "coords": [50.7063, 3.2639]}
+{"name": "Fosses-la-Ville", "country": "Belgium", "locale": "fr", "search_variants": ["Fosses-la-Ville", "Fosses-la-Ville Belgium"], "coords": [50.4, 4.7]}
+{"name": "Spa", "country": "Belgium", "locale": "fr", "search_variants": ["Spa", "Spa Belgium"], "coords": [50.4923, 5.8622]}
+{"name": "Bosaso", "country": "Somalia", "locale": "so", "search_variants": ["Bosaso", "Bosaso Somalia"], "coords": [11.2833, 49.1833]}
+{"name": "Turnov", "country": "Czech Republic", "locale": "cs", "search_variants": ["Turnov", "Turnov Czech Republic"], "coords": [50.5873, 15.1569]}
+{"name": "Bílina", "country": "Czech Republic", "locale": "cs", "search_variants": ["Bílina", "Bilina", "Bílina Czech Republic"], "coords": [50.5486, 13.7754]}
+{"name": "Rokycany", "country": "Czech Republic", "locale": "cs", "search_variants": ["Rokycany", "Rokycany Czech Republic"], "coords": [49.7428, 13.5946]}
+{"name": "Tachov", "country": "Czech Republic", "locale": "cs", "search_variants": ["Tachov", "Tachov Czech Republic"], "coords": [49.7954, 12.6337]}
+{"name": "Mariánské Lázně", "country": "Czech Republic", "locale": "cs", "search_variants": ["Mariánské Lázně", "Marianske Lazne", "Mariánské Lázně Czech Republic"], "coords": [49.9647, 12.7012]}
+{"name": "Ústí nad Orlicí", "country": "Czech Republic", "locale": "cs", "search_variants": ["Ústí nad Orlicí", "Usti nad Orlici", "Ústí nad Orlicí Czech Republic"], "coords": [49.9739, 16.3937]}
+{"name": "Hlučín", "country": "Czech Republic", "locale": "cs", "search_variants": ["Hlučín", "Hlucin", "Hlučín Czech Republic"], "coords": [49.8979, 18.192]}
+{"name": "Zábřeh", "country": "Czech Republic", "locale": "cs", "search_variants": ["Zábřeh", "Zabreh", "Zábřeh Czech Republic"], "coords": [49.8826, 16.8723]}
+{"name": "Šternberk", "country": "Czech Republic", "locale": "cs", "search_variants": ["Šternberk", "Sternberk", "Šternberk Czech Republic"], "coords": [49.7305, 17.2989]}
+{"name": "Český Krumlov", "country": "Czech Republic", "locale": "cs", "search_variants": ["Český Krumlov", "Cesky Krumlov", "Český Krumlov Czech Republic"], "coords": [48.811, 14.3152]}
+{"name": "Aš", "country": "Czech Republic", "locale": "cs", "search_variants": ["Aš", "As", "Aš Czech Republic"], "coords": [50.224, 12.1951]}
+{"name": "Roudnice nad Labem", "country": "Czech Republic", "locale": "cs", "search_variants": ["Roudnice nad Labem", "Roudnice nad Labem Czech Republic"], "coords": [50.4254, 14.2618]}
+{"name": "Vysoké Mýto", "country": "Czech Republic", "locale": "cs", "search_variants": ["Vysoké Mýto", "Vysoke Myto", "Vysoké Mýto Czech Republic"], "coords": [49.9532, 16.1618]}
+{"name": "Boskovice", "country": "Czech Republic", "locale": "cs", "search_variants": ["Boskovice", "Boskovice Czech Republic"], "coords": [49.4875, 16.66]}
+{"name": "Jaroměř", "country": "Czech Republic", "locale": "cs", "search_variants": ["Jaroměř", "Jaromer", "Jaroměř Czech Republic"], "coords": [50.3562, 15.9214]}
+{"name": "Vrchlabí", "country": "Czech Republic", "locale": "cs", "search_variants": ["Vrchlabí", "Vrchlabi", "Vrchlabí Czech Republic"], "coords": [50.627, 15.6095]}
+{"name": "Kuřim", "country": "Czech Republic", "locale": "cs", "search_variants": ["Kuřim", "Kurim", "Kuřim Czech Republic"], "coords": [49.2985, 16.5315]}
+{"name": "Holešov", "country": "Czech Republic", "locale": "cs", "search_variants": ["Holešov", "Holesov", "Holešov Czech Republic"], "coords": [49.3333, 17.5783]}
+{"name": "Velké Meziříčí", "country": "Czech Republic", "locale": "cs", "search_variants": ["Velké Meziříčí", "Velke Mezirici", "Velké Meziříčí Czech Republic"], "coords": [49.3553, 16.0123]}
+{"name": "Humpolec", "country": "Czech Republic", "locale": "cs", "search_variants": ["Humpolec", "Humpolec Czech Republic"], "coords": [49.5416, 15.3594]}
+{"name": "Vlašim", "country": "Czech Republic", "locale": "cs", "search_variants": ["Vlašim", "Vlasim", "Vlašim Czech Republic"], "coords": [49.7064, 14.8989]}
+{"name": "Rychnov nad Kněžnou", "country": "Czech Republic", "locale": "cs", "search_variants": ["Rychnov nad Kněžnou", "Rychnov nad Kneznou", "Rychnov nad Kněžnou Czech Republic"], "coords": [50.1629, 16.275]}
+{"name": "Nový Bor", "country": "Czech Republic", "locale": "cs", "search_variants": ["Nový Bor", "Novy Bor", "Nový Bor Czech Republic"], "coords": [50.7577, 14.5557]}
+{"name": "Uničov", "country": "Czech Republic", "locale": "cs", "search_variants": ["Uničov", "Unicov", "Uničov Czech Republic"], "coords": [49.7709, 17.1215]}
+{"name": "Domažlice", "country": "Czech Republic", "locale": "cs", "search_variants": ["Domažlice", "Domazlice", "Domažlice Czech Republic"], "coords": [49.4406, 12.9298]}
+{"name": "Prachatice", "country": "Czech Republic", "locale": "cs", "search_variants": ["Prachatice", "Prachatice Czech Republic"], "coords": [49.013, 13.9975]}
+{"name": "Rumburk", "country": "Czech Republic", "locale": "cs", "search_variants": ["Rumburk", "Rumburk Czech Republic"], "coords": [50.9516, 14.5571]}
+{"name": "Sušice", "country": "Czech Republic", "locale": "cs", "search_variants": ["Sušice", "Susice", "Sušice Czech Republic"], "coords": [49.2312, 13.5202]}
+{"name": "Kyjov", "country": "Czech Republic", "locale": "cs", "search_variants": ["Kyjov", "Kyjov Czech Republic"], "coords": [49.0102, 17.1225]}
+{"name": "Veselí nad Moravou", "country": "Czech Republic", "locale": "cs", "search_variants": ["Veselí nad Moravou", "Veseli nad Moravou", "Veselí nad Moravou Czech Republic"], "coords": [48.9536, 17.3765]}
+{"name": "Frenštát pod Radhoštěm", "country": "Czech Republic", "locale": "cs", "search_variants": ["Frenštát pod Radhoštěm", "Frenstat pod Radhostem", "Frenštát pod Radhoštěm Czech Republic"], "coords": [49.5483, 18.2108]}
+{"name": "Jeseník", "country": "Czech Republic", "locale": "cs", "search_variants": ["Jeseník", "Jesenik", "Jeseník Czech Republic"], "coords": [50.2294, 17.2047]}
+{"name": "Litomyšl", "country": "Czech Republic", "locale": "cs", "search_variants": ["Litomyšl", "Litomysl", "Litomyšl Czech Republic"], "coords": [49.8721, 16.3106]}
+{"name": "Čáslav", "country": "Czech Republic", "locale": "cs", "search_variants": ["Čáslav", "Caslav", "Čáslav Czech Republic"], "coords": [49.911, 15.3898]}
+{"name": "Přelouč", "country": "Czech Republic", "locale": "cs", "search_variants": ["Přelouč", "Prelouc", "Přelouč Czech Republic"], "coords": [50.0399, 15.5604]}
+{"name": "Lysá nad Labem", "country": "Czech Republic", "locale": "cs", "search_variants": ["Lysá nad Labem", "Lysa nad Labem", "Lysá nad Labem Czech Republic"], "coords": [50.2015, 14.8329]}
+{"name": "Nafplio", "country": "Greece", "locale": "el", "search_variants": ["Nafplio", "Nafplio Greece"], "coords": [37.5658, 22.8]}
+{"name": "Pothia", "country": "Greece", "locale": "el", "search_variants": ["Pothia", "Pothia Greece"], "coords": [36.9512, 26.9832]}
+{"name": "Nafpaktos", "country": "Greece", "locale": "el", "search_variants": ["Nafpaktos", "Nafpaktos Greece"], "coords": [38.3917, 21.8275]}
+{"name": "Sitia", "country": "Greece", "locale": "el", "search_variants": ["Sitia", "Sitia Greece"], "coords": [35.2077, 26.1069]}
+{"name": "Sakib", "country": "Jordan", "locale": "ar", "search_variants": ["Sakib", "Sakib Jordan"], "coords": [32.2843, 35.8092]}
+{"name": "Peso da Régua", "country": "Portugal", "locale": "pt", "search_variants": ["Peso da Régua", "Peso da Regua", "Peso da Régua Portugal"], "coords": [41.165, -7.7869]}
+{"name": "Sines", "country": "Portugal", "locale": "pt", "search_variants": ["Sines", "Sines Portugal"], "coords": [37.9561, -8.8697]}
+{"name": "Serpa", "country": "Portugal", "locale": "pt", "search_variants": ["Serpa", "Serpa Portugal"], "coords": [37.9458, -7.5975]}
+{"name": "Moura", "country": "Portugal", "locale": "pt", "search_variants": ["Moura", "Moura Portugal"], "coords": [38.14, -7.4486]}
+{"name": "Balakan", "country": "Azerbaijan", "locale": "az", "search_variants": ["Balakan", "Balakan Azerbaijan"], "coords": [41.7186, 46.4165]}
+{"name": "Masally", "country": "Azerbaijan", "locale": "az", "search_variants": ["Masally", "Masally Azerbaijan"], "coords": [39.0324, 48.6722]}
+{"name": "Ujar", "country": "Azerbaijan", "locale": "az", "search_variants": ["Ujar", "Ujar Azerbaijan"], "coords": [40.5183, 47.6542]}
+{"name": "Neftçala", "country": "Azerbaijan", "locale": "az", "search_variants": ["Neftçala", "Neftcala", "Neftçala Azerbaijan"], "coords": [39.3791, 49.2486]}
+{"name": "Tovuz", "country": "Azerbaijan", "locale": "az", "search_variants": ["Tovuz", "Tovuz Azerbaijan"], "coords": [40.9924, 45.6167]}
+{"name": "Qabala", "country": "Azerbaijan", "locale": "az", "search_variants": ["Qabala", "Qabala Azerbaijan"], "coords": [40.9814, 47.8458]}
+{"name": "Tartar", "country": "Azerbaijan", "locale": "az", "search_variants": ["Tartar", "Tartar Azerbaijan"], "coords": [40.3353, 46.9303]}
+{"name": "Julfa", "country": "Azerbaijan", "locale": "az", "search_variants": ["Julfa", "Julfa Azerbaijan"], "coords": [38.9558, 45.6308]}
+{"name": "Beylagan", "country": "Azerbaijan", "locale": "az", "search_variants": ["Beylagan", "Beylagan Azerbaijan"], "coords": [39.7692, 47.6156]}
+{"name": "Liman", "country": "Azerbaijan", "locale": "az", "search_variants": ["Liman", "Liman Azerbaijan"], "coords": [38.8733, 48.8139]}
+{"name": "Qakh", "country": "Azerbaijan", "locale": "az", "search_variants": ["Qakh", "Qakh Azerbaijan"], "coords": [41.4194, 46.9181]}
+{"name": "Xudat", "country": "Azerbaijan", "locale": "az", "search_variants": ["Xudat", "Xudat Azerbaijan"], "coords": [41.6339, 48.6772]}
+{"name": "Ordubad", "country": "Azerbaijan", "locale": "az", "search_variants": ["Ordubad", "Ordubad Azerbaijan"], "coords": [38.9047, 46.0231]}
+{"name": "Samukh", "country": "Azerbaijan", "locale": "az", "search_variants": ["Samukh", "Samukh Azerbaijan"], "coords": [40.7642, 46.4083]}
+{"name": "Qovlar", "country": "Azerbaijan", "locale": "az", "search_variants": ["Qovlar", "Qovlar Azerbaijan"], "coords": [40.9419, 45.7358]}
+{"name": "Göytəpə", "country": "Azerbaijan", "locale": "az", "search_variants": ["Göytəpə", "Goytəpə", "Göytəpə Azerbaijan"], "coords": [39.1167, 48.5953]}
+{"name": "Harish", "country": "Israel", "locale": "en", "search_variants": ["Harish", "Harish Israel"], "coords": [32.4586, 35.0419]}
+{"name": "Stäfa", "country": "Switzerland", "locale": "de", "search_variants": ["Stäfa", "Stafa", "Stäfa Switzerland"], "coords": [47.2401, 8.7328]}
+{"name": "Horw", "country": "Switzerland", "locale": "de", "search_variants": ["Horw", "Horw Switzerland"], "coords": [47.0164, 8.3111]}
+{"name": "Thônex", "country": "Switzerland", "locale": "de", "search_variants": ["Thônex", "Thonex", "Thônex Switzerland"], "coords": [46.2, 6.2167]}
+{"name": "Meilen", "country": "Switzerland", "locale": "de", "search_variants": ["Meilen", "Meilen Switzerland"], "coords": [47.2703, 8.6411]}
+{"name": "Brugg", "country": "Switzerland", "locale": "de", "search_variants": ["Brugg", "Brugg Switzerland"], "coords": [47.4864, 8.2083]}
+{"name": "Ebikon", "country": "Switzerland", "locale": "de", "search_variants": ["Ebikon", "Ebikon Switzerland"], "coords": [47.0839, 8.3431]}
+{"name": "Amriswil", "country": "Switzerland", "locale": "de", "search_variants": ["Amriswil", "Amriswil Switzerland"], "coords": [47.5497, 9.3]}
+{"name": "Versoix", "country": "Switzerland", "locale": "de", "search_variants": ["Versoix", "Versoix Switzerland"], "coords": [46.2833, 6.1667]}
+{"name": "Richterswil", "country": "Switzerland", "locale": "de", "search_variants": ["Richterswil", "Richterswil Switzerland"], "coords": [47.2081, 8.7058]}
+{"name": "Spreitenbach", "country": "Switzerland", "locale": "de", "search_variants": ["Spreitenbach", "Spreitenbach Switzerland"], "coords": [47.4181, 8.3661]}
+{"name": "Zollikon", "country": "Switzerland", "locale": "de", "search_variants": ["Zollikon", "Zollikon Switzerland"], "coords": [47.3422, 8.5783]}
+{"name": "Gland", "country": "Switzerland", "locale": "de", "search_variants": ["Gland", "Gland Switzerland"], "coords": [46.4167, 6.2667]}
+{"name": "Zofingen", "country": "Switzerland", "locale": "de", "search_variants": ["Zofingen", "Zofingen Switzerland"], "coords": [47.2884, 7.9475]}
+{"name": "Uzwil", "country": "Switzerland", "locale": "de", "search_variants": ["Uzwil", "Uzwil Switzerland"], "coords": [47.45, 9.1333]}
+{"name": "Delémont", "country": "Switzerland", "locale": "de", "search_variants": ["Delémont", "Delemont", "Delémont Switzerland"], "coords": [47.3653, 7.3472]}
+{"name": "Spiez", "country": "Switzerland", "locale": "de", "search_variants": ["Spiez", "Spiez Switzerland"], "coords": [46.6831, 7.6664]}
+{"name": "Münsingen (Switzerland)", "country": "Switzerland", "locale": "de", "search_variants": ["Münsingen", "Munsingen", "Münsingen Switzerland"], "coords": [46.873, 7.561]}
+{"name": "Buchs", "country": "Switzerland", "locale": "de", "search_variants": ["Buchs", "Buchs Switzerland"], "coords": [47.1656, 9.4711]}
+{"name": "Affoltern am Albis", "country": "Switzerland", "locale": "de", "search_variants": ["Affoltern am Albis", "Affoltern am Albis Switzerland"], "coords": [47.2817, 8.4502]}
+{"name": "Chêne-Bougeries", "country": "Switzerland", "locale": "de", "search_variants": ["Chêne-Bougeries", "Chene-Bougeries", "Chêne-Bougeries Switzerland"], "coords": [46.1833, 6.1833]}
+{"name": "Rüti", "country": "Switzerland", "locale": "de", "search_variants": ["Rüti", "Ruti", "Rüti Switzerland"], "coords": [47.2614, 8.8556]}
+{"name": "Villars-sur-Glâne", "country": "Switzerland", "locale": "de", "search_variants": ["Villars-sur-Glâne", "Villars-sur-Glane", "Villars-sur-Glâne Switzerland"], "coords": [46.7833, 7.1167]}
+{"name": "Aigle", "country": "Switzerland", "locale": "de", "search_variants": ["Aigle", "Aigle Switzerland"], "coords": [46.3173, 6.9646]}
+{"name": "Arth", "country": "Switzerland", "locale": "de", "search_variants": ["Arth", "Arth Switzerland"], "coords": [47.0644, 8.5242]}
+{"name": "Romanshorn", "country": "Switzerland", "locale": "de", "search_variants": ["Romanshorn", "Romanshorn Switzerland"], "coords": [47.5635, 9.3564]}
+{"name": "Pfäffikon", "country": "Switzerland", "locale": "de", "search_variants": ["Pfäffikon", "Pfaffikon", "Pfäffikon Switzerland"], "coords": [47.3667, 8.7822]}
+{"name": "Männedorf", "country": "Switzerland", "locale": "de", "search_variants": ["Männedorf", "Mannedorf", "Männedorf Switzerland"], "coords": [47.2553, 8.6917]}
+{"name": "Suhr", "country": "Switzerland", "locale": "de", "search_variants": ["Suhr", "Suhr Switzerland"], "coords": [47.3747, 8.0806]}
+{"name": "Bassersdorf", "country": "Switzerland", "locale": "de", "search_variants": ["Bassersdorf", "Bassersdorf Switzerland"], "coords": [47.4431, 8.6283]}
+{"name": "Weinfelden", "country": "Switzerland", "locale": "de", "search_variants": ["Weinfelden", "Weinfelden Switzerland"], "coords": [47.5698, 9.112]}
+{"name": "Hinwil", "country": "Switzerland", "locale": "de", "search_variants": ["Hinwil", "Hinwil Switzerland"], "coords": [47.3033, 8.8444]}
+{"name": "Möhlin", "country": "Switzerland", "locale": "de", "search_variants": ["Möhlin", "Mohlin", "Möhlin Switzerland"], "coords": [47.5583, 7.8458]}
+{"name": "Sarnen", "country": "Switzerland", "locale": "de", "search_variants": ["Sarnen", "Sarnen Switzerland"], "coords": [46.8969, 8.2469]}
+{"name": "Risch", "country": "Switzerland", "locale": "de", "search_variants": ["Risch", "Risch Switzerland"], "coords": [47.1411, 8.4314]}
+{"name": "Sursee", "country": "Switzerland", "locale": "de", "search_variants": ["Sursee", "Sursee Switzerland"], "coords": [47.1742, 8.1081]}
+{"name": "Davos", "country": "Switzerland", "locale": "de", "search_variants": ["Davos", "Davos Switzerland"], "coords": [46.8091, 9.8398]}
+{"name": "Lenzburg", "country": "Switzerland", "locale": "de", "search_variants": ["Lenzburg", "Lenzburg Switzerland"], "coords": [47.3875, 8.1803]}
+{"name": "Flawil", "country": "Switzerland", "locale": "de", "search_variants": ["Flawil", "Flawil Switzerland"], "coords": [47.4053, 9.1977]}
+{"name": "Altdorf", "country": "Switzerland", "locale": "de", "search_variants": ["Altdorf", "Altdorf Switzerland"], "coords": [46.8806, 8.6394]}
+{"name": "Le Locle", "country": "Switzerland", "locale": "de", "search_variants": ["Le Locle", "Le Locle Switzerland"], "coords": [47.0532, 6.7482]}
+{"name": "Zollikofen", "country": "Switzerland", "locale": "de", "search_variants": ["Zollikofen", "Zollikofen Switzerland"], "coords": [46.9997, 7.4569]}
+{"name": "Hall in Tirol", "country": "Austria", "locale": "de", "search_variants": ["Hall in Tirol", "Hall in Tirol Austria"], "coords": [47.2833, 11.5]}
+{"name": "Eisenstadt", "country": "Austria", "locale": "de", "search_variants": ["Eisenstadt", "Eisenstadt Austria"], "coords": [47.8456, 16.5233]}
+{"name": "Lienz", "country": "Austria", "locale": "de", "search_variants": ["Lienz", "Lienz Austria"], "coords": [46.8297, 12.7697]}
+{"name": "Waidhofen an der Ybbs", "country": "Austria", "locale": "de", "search_variants": ["Waidhofen an der Ybbs", "Waidhofen an der Ybbs Austria"], "coords": [47.9596, 14.7745]}
+{"name": "Daru", "country": "Papua New Guinea", "locale": "en", "search_variants": ["Daru", "Daru Papua New Guinea"], "coords": [-9.0833, 143.2]}
+{"name": "Yuscarán", "country": "Honduras", "locale": "es", "search_variants": ["Yuscarán", "Yuscaran", "Yuscarán Honduras"], "coords": [13.9444, -86.8526]}
+{"name": "La Esperanza", "country": "Honduras", "locale": "es", "search_variants": ["La Esperanza", "La Esperanza Honduras"], "coords": [14.3081, -88.1768]}
+{"name": "Kara", "country": "Togo", "locale": "fr", "search_variants": ["Kara", "Kara Togo"], "coords": [9.5489, 1.1977]}
+{"name": "Badou", "country": "Togo", "locale": "fr", "search_variants": ["Badou", "Badou Togo"], "coords": [7.5843, 0.6067]}
+{"name": "Blitta", "country": "Togo", "locale": "fr", "search_variants": ["Blitta", "Blitta Togo"], "coords": [8.3167, 0.9833]}
+{"name": "Moyamba", "country": "Sierra Leone", "locale": "en", "search_variants": ["Moyamba", "Moyamba Sierra Leone"], "coords": [8.1606, -12.4333]}
+{"name": "Zliten", "country": "Libya", "locale": "ar", "search_variants": ["Zliten", "Zliten Libya"], "coords": [32.4639, 14.5725]}
+{"name": "Ras Lanuf", "country": "Libya", "locale": "ar", "search_variants": ["Ras Lanuf", "Ras Lanuf Libya"], "coords": [30.5872, 18.4157]}
+{"name": "Brega", "country": "Libya", "locale": "ar", "search_variants": ["Brega", "Brega Libya"], "coords": [30.4061, 19.5739]}
+{"name": "Talas", "country": "Kyrgyzstan", "locale": "ru", "search_variants": ["Talas", "Talas Kyrgyzstan"], "coords": [42.5167, 72.2333]}
+{"name": "Kochkor-Ata", "country": "Kyrgyzstan", "locale": "ru", "search_variants": ["Kochkor-Ata", "Kochkor-Ata Kyrgyzstan"], "coords": [41.0358, 72.4814]}
+{"name": "Kerben", "country": "Kyrgyzstan", "locale": "ru", "search_variants": ["Kerben", "Kerben Kyrgyzstan"], "coords": [41.5, 71.75]}
+{"name": "Sülüktü", "country": "Kyrgyzstan", "locale": "ru", "search_variants": ["Sülüktü", "Suluktu", "Sülüktü Kyrgyzstan"], "coords": [39.9365, 69.5678]}
+{"name": "Alamüdün", "country": "Kyrgyzstan", "locale": "ru", "search_variants": ["Alamüdün", "Alamudun", "Alamüdün Kyrgyzstan"], "coords": [42.89, 74.63]}
+{"name": "Çolpon-Ata", "country": "Kyrgyzstan", "locale": "ru", "search_variants": ["Çolpon-Ata", "Colpon-Ata", "Çolpon-Ata Kyrgyzstan"], "coords": [42.6494, 77.0822]}
+{"name": "Aydarken", "country": "Kyrgyzstan", "locale": "ru", "search_variants": ["Aydarken", "Aydarken Kyrgyzstan"], "coords": [39.9333, 71.3333]}
+{"name": "Sjenica", "country": "Serbia", "locale": "sr", "search_variants": ["Sjenica", "Sjenica Serbia"], "coords": [43.2667, 20.0]}
+{"name": "Kosovo Polje", "country": "Serbia", "locale": "sr", "search_variants": ["Kosovo Polje", "Kosovo Polje Serbia"], "coords": [42.6383, 21.0975]}
+{"name": "Şabat", "country": "Turkmenistan", "locale": "ru", "search_variants": ["Şabat", "Sabat", "Şabat Turkmenistan"], "coords": [41.8327, 60.1293]}
+{"name": "Altyn asyr", "country": "Turkmenistan", "locale": "ru", "search_variants": ["Altyn asyr", "Altyn asyr Turkmenistan"], "coords": [37.2816, 60.7043]}
+{"name": "Babadaýhan", "country": "Turkmenistan", "locale": "ru", "search_variants": ["Babadaýhan", "Babadayhan", "Babadaýhan Turkmenistan"], "coords": [37.6899, 60.3942]}
+{"name": "Tagtabazar", "country": "Turkmenistan", "locale": "ru", "search_variants": ["Tagtabazar", "Tagtabazar Turkmenistan"], "coords": [35.9553, 62.9174]}
+{"name": "Esenguly", "country": "Turkmenistan", "locale": "ru", "search_variants": ["Esenguly", "Esenguly Turkmenistan"], "coords": [37.468, 53.9795]}
+{"name": "Etrek", "country": "Turkmenistan", "locale": "ru", "search_variants": ["Etrek", "Etrek Turkmenistan"], "coords": [37.6616, 54.7639]}
+{"name": "Sakarçäge", "country": "Turkmenistan", "locale": "ru", "search_variants": ["Sakarçäge", "Sakarcage", "Sakarçäge Turkmenistan"], "coords": [37.6614, 61.655]}
+{"name": "Grenaa", "country": "Denmark", "locale": "da", "search_variants": ["Grenaa", "Grenaa Denmark"], "coords": [56.4133, 10.8758]}
+{"name": "Rønne", "country": "Denmark", "locale": "da", "search_variants": ["Rønne", "Rønne Denmark"], "coords": [55.1, 14.7]}
+{"name": "Frederiksværk", "country": "Denmark", "locale": "da", "search_variants": ["Frederiksværk", "Frederiksværk Denmark"], "coords": [55.9699, 12.0199]}
+{"name": "Vordingborg", "country": "Denmark", "locale": "da", "search_variants": ["Vordingborg", "Vordingborg Denmark"], "coords": [55.0083, 11.9103]}
+{"name": "Narvik", "country": "Norway", "locale": "no", "search_variants": ["Narvik", "Narvik Norway"], "coords": [68.4383, 17.4278]}
+{"name": "Førde", "country": "Norway", "locale": "no", "search_variants": ["Førde", "Førde Norway"], "coords": [61.4519, 5.8569]}
+{"name": "Sixaola", "country": "Costa Rica", "locale": "es", "search_variants": ["Sixaola", "Sixaola Costa Rica"], "coords": [9.5579, -82.6698]}
+{"name": "Santa Ana (Costa Rica)", "country": "Costa Rica", "locale": "es", "search_variants": ["Santa Ana", "Santa Ana Costa Rica"], "coords": [9.932, -84.176]}
+{"name": "Santiago (Costa Rica)", "country": "Costa Rica", "locale": "es", "search_variants": ["Santiago", "Santiago Costa Rica"], "coords": [9.8291, -84.3044]}
+{"name": "La Paz Centro", "country": "Nicaragua", "locale": "es", "search_variants": ["La Paz Centro", "La Paz Centro Nicaragua"], "coords": [12.3394, -86.6763]}
+{"name": "El Rama", "country": "Nicaragua", "locale": "es", "search_variants": ["El Rama", "El Rama Nicaragua"], "coords": [12.159, -84.2197]}
+{"name": "San Carlos (Nicaragua)", "country": "Nicaragua", "locale": "es", "search_variants": ["San Carlos", "San Carlos Nicaragua"], "coords": [11.123, -84.7783]}
+{"name": "Rosita", "country": "Nicaragua", "locale": "es", "search_variants": ["Rosita", "Rosita Nicaragua"], "coords": [13.9236, -84.3996]}
+{"name": "Siuna", "country": "Nicaragua", "locale": "es", "search_variants": ["Siuna", "Siuna Nicaragua"], "coords": [13.7341, -84.7789]}
+{"name": "Al-Mazyunah", "country": "Oman", "locale": "ar", "search_variants": ["Al-Mazyunah", "Al-Mazyunah Oman"], "coords": [17.8486, 52.62]}
+{"name": "Khoni", "country": "Georgia", "locale": "ka", "search_variants": ["Khoni", "Khoni Georgia"], "coords": [42.3264, 42.4228]}
+{"name": "Chiatura", "country": "Georgia", "locale": "ka", "search_variants": ["Chiatura", "Chiatura Georgia"], "coords": [42.2894, 43.2836]}
+{"name": "Kaspi", "country": "Georgia", "locale": "ka", "search_variants": ["Kaspi", "Kaspi Georgia"], "coords": [41.9244, 44.4189]}
+{"name": "Borjomi", "country": "Georgia", "locale": "ka", "search_variants": ["Borjomi", "Borjomi Georgia"], "coords": [41.8417, 43.3828]}
+{"name": "Kvareli", "country": "Georgia", "locale": "ka", "search_variants": ["Kvareli", "Kvareli Georgia"], "coords": [41.9514, 45.8183]}
+{"name": "Sagarejo", "country": "Georgia", "locale": "ka", "search_variants": ["Sagarejo", "Sagarejo Georgia"], "coords": [41.7369, 45.3258]}
+{"name": "Dedoplistsqaro", "country": "Georgia", "locale": "ka", "search_variants": ["Dedoplistsqaro", "Dedoplistsqaro Georgia"], "coords": [41.4639, 46.1111]}
+{"name": "Sveti Ivan Zelina", "country": "Croatia", "locale": "hr", "search_variants": ["Sveti Ivan Zelina", "Sveti Ivan Zelina Croatia"], "coords": [45.95, 16.2333]}
+{"name": "Jastrebarsko", "country": "Croatia", "locale": "hr", "search_variants": ["Jastrebarsko", "Jastrebarsko Croatia"], "coords": [45.6667, 15.65]}
+{"name": "Našice", "country": "Croatia", "locale": "hr", "search_variants": ["Našice", "Nasice", "Našice Croatia"], "coords": [45.4833, 18.1]}
+{"name": "Omiš", "country": "Croatia", "locale": "hr", "search_variants": ["Omiš", "Omis", "Omiš Croatia"], "coords": [43.483, 16.75]}
+{"name": "Makarska", "country": "Croatia", "locale": "hr", "search_variants": ["Makarska", "Makarska Croatia"], "coords": [43.2931, 17.02]}
+{"name": "Ivanić-Grad", "country": "Croatia", "locale": "hr", "search_variants": ["Ivanić-Grad", "Ivanic-Grad", "Ivanić-Grad Croatia"], "coords": [45.7081, 16.3947]}
+{"name": "Vrbovec", "country": "Croatia", "locale": "hr", "search_variants": ["Vrbovec", "Vrbovec Croatia"], "coords": [45.8833, 16.4333]}
+{"name": "Rovinj", "country": "Croatia", "locale": "hr", "search_variants": ["Rovinj", "Rovinj Croatia"], "coords": [45.0833, 13.6333]}
+{"name": "Ivanec", "country": "Croatia", "locale": "hr", "search_variants": ["Ivanec", "Ivanec Croatia"], "coords": [46.2167, 16.1167]}
+{"name": "Umag", "country": "Croatia", "locale": "hr", "search_variants": ["Umag", "Umag Croatia"], "coords": [45.4336, 13.5172]}
+{"name": "Trogir", "country": "Croatia", "locale": "hr", "search_variants": ["Trogir", "Trogir Croatia"], "coords": [43.5167, 16.25]}
+{"name": "Ogulin", "country": "Croatia", "locale": "hr", "search_variants": ["Ogulin", "Ogulin Croatia"], "coords": [45.2669, 15.2248]}
+{"name": "Novi Marof", "country": "Croatia", "locale": "hr", "search_variants": ["Novi Marof", "Novi Marof Croatia"], "coords": [46.1667, 16.3333]}
+{"name": "Nova Gradiška", "country": "Croatia", "locale": "hr", "search_variants": ["Nova Gradiška", "Nova Gradiska", "Nova Gradiška Croatia"], "coords": [45.25, 17.3833]}
+{"name": "Knin", "country": "Croatia", "locale": "hr", "search_variants": ["Knin", "Knin Croatia"], "coords": [44.0333, 16.1833]}
+{"name": "Krapina", "country": "Croatia", "locale": "hr", "search_variants": ["Krapina", "Krapina Croatia"], "coords": [46.1589, 15.8744]}
+{"name": "Slatina (Croatia)", "country": "Croatia", "locale": "hr", "search_variants": ["Slatina", "Slatina Croatia"], "coords": [45.7, 17.7]}
+{"name": "Gospić", "country": "Croatia", "locale": "hr", "search_variants": ["Gospić", "Gospic", "Gospić Croatia"], "coords": [44.5469, 15.3744]}
+{"name": "Novska", "country": "Croatia", "locale": "hr", "search_variants": ["Novska", "Novska Croatia"], "coords": [45.3333, 16.9833]}
+{"name": "Opatija", "country": "Croatia", "locale": "hr", "search_variants": ["Opatija", "Opatija Croatia"], "coords": [45.3347, 14.3069]}
+{"name": "Labin", "country": "Croatia", "locale": "hr", "search_variants": ["Labin", "Labin Croatia"], "coords": [45.0833, 14.1167]}
+{"name": "Popovača", "country": "Croatia", "locale": "hr", "search_variants": ["Popovača", "Popovaca", "Popovača Croatia"], "coords": [45.5697, 16.625]}
+{"name": "Duga Resa", "country": "Croatia", "locale": "hr", "search_variants": ["Duga Resa", "Duga Resa Croatia"], "coords": [45.4472, 15.4958]}
+{"name": "Kastav", "country": "Croatia", "locale": "hr", "search_variants": ["Kastav", "Kastav Croatia"], "coords": [45.3726, 14.349]}
+{"name": "Daruvar", "country": "Croatia", "locale": "hr", "search_variants": ["Daruvar", "Daruvar Croatia"], "coords": [45.6, 17.2167]}
+{"name": "Foča", "country": "Bosnia and Herzegovina", "locale": "bs", "search_variants": ["Foča", "Foca", "Foča Bosnia and Herzegovina"], "coords": [43.5, 18.7833]}
+{"name": "Gradiška", "country": "Bosnia and Herzegovina", "locale": "bs", "search_variants": ["Gradiška", "Gradiska", "Gradiška Bosnia and Herzegovina"], "coords": [45.1333, 17.25]}
+{"name": "Kozarska Dubica", "country": "Bosnia and Herzegovina", "locale": "bs", "search_variants": ["Kozarska Dubica", "Kozarska Dubica Bosnia and Herzegovina"], "coords": [45.1833, 16.8]}
+{"name": "Novi Grad", "country": "Bosnia and Herzegovina", "locale": "bs", "search_variants": ["Novi Grad", "Novi Grad Bosnia and Herzegovina"], "coords": [45.0464, 16.3778]}
+{"name": "Beilul", "country": "Eritrea", "locale": "en", "search_variants": ["Beilul", "Beilul Eritrea"], "coords": [13.2639, 42.3347]}
+{"name": "Adi Keyh", "country": "Eritrea", "locale": "en", "search_variants": ["Adi Keyh", "Adi Keyh Eritrea"], "coords": [14.8333, 39.3667]}
+{"name": "Ghinda", "country": "Eritrea", "locale": "en", "search_variants": ["Ghinda", "Ghinda Eritrea"], "coords": [15.45, 39.0833]}
+{"name": "Edd", "country": "Eritrea", "locale": "en", "search_variants": ["Edd", "Edd Eritrea"], "coords": [13.9333, 41.7]}
+{"name": "Dekemhare", "country": "Eritrea", "locale": "en", "search_variants": ["Dekemhare", "Dekemhare Eritrea"], "coords": [15.07, 39.0475]}
+{"name": "General Líber Seregni", "country": "Uruguay", "locale": "es", "search_variants": ["General Líber Seregni", "General Liber Seregni", "General Líber Seregni Uruguay"], "coords": [-34.8172, -56.018]}
+{"name": "Chuy", "country": "Uruguay", "locale": "es", "search_variants": ["Chuy", "Chuy Uruguay"], "coords": [-33.6982, -53.4584]}
+{"name": "Parque del Plata", "country": "Uruguay", "locale": "es", "search_variants": ["Parque del Plata", "Parque del Plata Uruguay"], "coords": [-34.7667, -55.7167]}
+{"name": "Nueva Palmira", "country": "Uruguay", "locale": "es", "search_variants": ["Nueva Palmira", "Nueva Palmira Uruguay"], "coords": [-33.87, -58.408]}
+{"name": "Zuunmod", "country": "Mongolia", "locale": "mn", "search_variants": ["Zuunmod", "Zuunmod Mongolia"], "coords": [47.7069, 106.9528]}
+{"name": "Baruun-Urt", "country": "Mongolia", "locale": "mn", "search_variants": ["Baruun-Urt", "Baruun-Urt Mongolia"], "coords": [46.6829, 113.2786]}
+{"name": "Choir", "country": "Mongolia", "locale": "mn", "search_variants": ["Choir", "Choir Mongolia"], "coords": [46.3592, 108.3651]}
+{"name": "Vanadzor", "country": "Armenia", "locale": "hy", "search_variants": ["Vanadzor", "Vanadzor Armenia"], "coords": [40.8128, 44.4883]}
+{"name": "Druskininkai", "country": "Lithuania", "locale": "lt", "search_variants": ["Druskininkai", "Druskininkai Lithuania"], "coords": [54.0206, 23.9725]}
+{"name": "Elektrėnai", "country": "Lithuania", "locale": "lt", "search_variants": ["Elektrėnai", "Elektrenai", "Elektrėnai Lithuania"], "coords": [54.7886, 24.6612]}
+{"name": "Rokiškis", "country": "Lithuania", "locale": "lt", "search_variants": ["Rokiškis", "Rokiskis", "Rokiškis Lithuania"], "coords": [55.9667, 25.5833]}
+{"name": "Kuršėnai", "country": "Lithuania", "locale": "lt", "search_variants": ["Kuršėnai", "Kursenai", "Kuršėnai Lithuania"], "coords": [56.0, 22.9333]}
+{"name": "Jurbarkas", "country": "Lithuania", "locale": "lt", "search_variants": ["Jurbarkas", "Jurbarkas Lithuania"], "coords": [55.0833, 22.7667]}
+{"name": "Vilkaviškis", "country": "Lithuania", "locale": "lt", "search_variants": ["Vilkaviškis", "Vilkaviskis", "Vilkaviškis Lithuania"], "coords": [54.6667, 23.0333]}
+{"name": "Garliava", "country": "Lithuania", "locale": "lt", "search_variants": ["Garliava", "Garliava Lithuania"], "coords": [54.8167, 23.8667]}
+{"name": "Peshkopi", "country": "Albania", "locale": "sq", "search_variants": ["Peshkopi", "Peshkopi Albania"], "coords": [41.6831, 20.4289]}
+{"name": "Shijak", "country": "Albania", "locale": "sq", "search_variants": ["Shijak", "Shijak Albania"], "coords": [41.3456, 19.5672]}
+{"name": "Kuçovë", "country": "Albania", "locale": "sq", "search_variants": ["Kuçovë", "Kucove", "Kuçovë Albania"], "coords": [40.8039, 19.9144]}
+{"name": "Krujë", "country": "Albania", "locale": "sq", "search_variants": ["Krujë", "Kruje", "Krujë Albania"], "coords": [41.5108, 19.7925]}
+{"name": "Vorë", "country": "Albania", "locale": "sq", "search_variants": ["Vorë", "Vore", "Vorë Albania"], "coords": [41.3908, 19.655]}
+{"name": "Port Antonio", "country": "Jamaica", "locale": "en", "search_variants": ["Port Antonio", "Port Antonio Jamaica"], "coords": [18.1762, -76.4483]}
+{"name": "Saint Ann's Bay", "country": "Jamaica", "locale": "en", "search_variants": ["Saint Ann's Bay", "Saint Ann's Bay Jamaica"], "coords": [18.435, -77.2017]}
+{"name": "Morant Bay", "country": "Jamaica", "locale": "en", "search_variants": ["Morant Bay", "Morant Bay Jamaica"], "coords": [17.8814, -76.4092]}
+{"name": "Outapi", "country": "Namibia", "locale": "en", "search_variants": ["Outapi", "Outapi Namibia"], "coords": [-17.5, 14.9833]}
+{"name": "Opuwo", "country": "Namibia", "locale": "en", "search_variants": ["Opuwo", "Opuwo Namibia"], "coords": [-18.05, 13.8333]}
+{"name": "Khorixas", "country": "Namibia", "locale": "en", "search_variants": ["Khorixas", "Khorixas Namibia"], "coords": [-20.3667, 14.9667]}
+{"name": "Omaruru", "country": "Namibia", "locale": "en", "search_variants": ["Omaruru", "Omaruru Namibia"], "coords": [-21.4183, 15.9539]}
+{"name": "Otavi", "country": "Namibia", "locale": "en", "search_variants": ["Otavi", "Otavi Namibia"], "coords": [-19.6381, 17.3403]}
+{"name": "Ialoveni", "country": "Moldova", "locale": "ro", "search_variants": ["Ialoveni", "Ialoveni Moldova"], "coords": [46.9431, 28.7778]}
+{"name": "Strășeni", "country": "Moldova", "locale": "ro", "search_variants": ["Strășeni", "Straseni", "Strășeni Moldova"], "coords": [47.1414, 28.6103]}
+{"name": "Căușeni", "country": "Moldova", "locale": "ro", "search_variants": ["Căușeni", "Causeni", "Căușeni Moldova"], "coords": [46.6442, 29.4139]}
+{"name": "Drochia", "country": "Moldova", "locale": "ro", "search_variants": ["Drochia", "Drochia Moldova"], "coords": [48.0308, 27.8126]}
+{"name": "Edineț", "country": "Moldova", "locale": "ro", "search_variants": ["Edineț", "Edinet", "Edineț Moldova"], "coords": [48.1681, 27.305]}
+{"name": "Sîngera", "country": "Moldova", "locale": "ro", "search_variants": ["Sîngera", "Singera", "Sîngera Moldova"], "coords": [46.9131, 28.9775]}
+{"name": "Taraclia", "country": "Moldova", "locale": "ro", "search_variants": ["Taraclia", "Taraclia Moldova"], "coords": [45.9, 28.6689]}
+{"name": "Fălești", "country": "Moldova", "locale": "ro", "search_variants": ["Fălești", "Falesti", "Fălești Moldova"], "coords": [47.5736, 27.7092]}
+{"name": "Hîncești", "country": "Moldova", "locale": "ro", "search_variants": ["Hîncești", "Hincesti", "Hîncești Moldova"], "coords": [46.8258, 28.5936]}
+{"name": "Stăuceni", "country": "Moldova", "locale": "ro", "search_variants": ["Stăuceni", "Stauceni", "Stăuceni Moldova"], "coords": [47.0875, 28.8703]}
+{"name": "Florești", "country": "Moldova", "locale": "ro", "search_variants": ["Florești", "Floresti", "Florești Moldova"], "coords": [47.8933, 28.3014]}
+{"name": "Vulcănești", "country": "Moldova", "locale": "ro", "search_variants": ["Vulcănești", "Vulcanesti", "Vulcănești Moldova"], "coords": [45.6842, 28.4028]}
+{"name": "Dnestrovsc", "country": "Moldova", "locale": "ro", "search_variants": ["Dnestrovsc", "Dnestrovsc Moldova"], "coords": [46.6222, 29.9133]}
+{"name": "Kamnik", "country": "Slovenia", "locale": "sl", "search_variants": ["Kamnik", "Kamnik Slovenia"], "coords": [46.225, 14.6097]}
+{"name": "Trbovlje", "country": "Slovenia", "locale": "sl", "search_variants": ["Trbovlje", "Trbovlje Slovenia"], "coords": [46.15, 15.05]}
+{"name": "Jesenice", "country": "Slovenia", "locale": "sl", "search_variants": ["Jesenice", "Jesenice Slovenia"], "coords": [46.4366, 14.0602]}
+{"name": "Domžale", "country": "Slovenia", "locale": "sl", "search_variants": ["Domžale", "Domzale", "Domžale Slovenia"], "coords": [46.1333, 14.6]}
+{"name": "Izola", "country": "Slovenia", "locale": "sl", "search_variants": ["Izola", "Izola Slovenia"], "coords": [45.5395, 13.6604]}
+{"name": "Murska Sobota", "country": "Slovenia", "locale": "sl", "search_variants": ["Murska Sobota", "Murska Sobota Slovenia"], "coords": [46.6586, 16.1619]}
+{"name": "Butha-Buthe", "country": "Lesotho", "locale": "en", "search_variants": ["Butha-Buthe", "Butha-Buthe Lesotho"], "coords": [-28.7667, 28.2494]}
+{"name": "Bissorã", "country": "Guinea-Bissau", "locale": "pt", "search_variants": ["Bissorã", "Bissora", "Bissorã Guinea-Bissau"], "coords": [12.2167, -15.45]}
+{"name": "Mbini", "country": "Equatorial Guinea", "locale": "es", "search_variants": ["Mbini", "Mbini Equatorial Guinea"], "coords": [1.5833, 9.6167]}
+{"name": "Akonibe", "country": "Equatorial Guinea", "locale": "es", "search_variants": ["Akonibe", "Akonibe Equatorial Guinea"], "coords": [1.3, 10.9333]}
+{"name": "Cēsis", "country": "Latvia", "locale": "lv", "search_variants": ["Cēsis", "Cesis", "Cēsis Latvia"], "coords": [57.3131, 25.2747]}
+{"name": "Sigulda", "country": "Latvia", "locale": "lv", "search_variants": ["Sigulda", "Sigulda Latvia"], "coords": [57.1539, 24.8544]}
+{"name": "Debar", "country": "North Macedonia", "locale": "mk", "search_variants": ["Debar", "Debar North Macedonia"], "coords": [41.525, 20.5272]}
+{"name": "Kriva Palanka", "country": "North Macedonia", "locale": "mk", "search_variants": ["Kriva Palanka", "Kriva Palanka North Macedonia"], "coords": [42.2017, 22.3317]}
+{"name": "Baucau", "country": "Timor-Leste", "locale": "pt", "search_variants": ["Baucau", "Baucau Timor-Leste"], "coords": [-8.4667, 126.45]}
+{"name": "Lospalos", "country": "Timor-Leste", "locale": "pt", "search_variants": ["Lospalos", "Lospalos Timor-Leste"], "coords": [-8.5167, 127.0333]}
+{"name": "Kuressaare", "country": "Estonia", "locale": "et", "search_variants": ["Kuressaare", "Kuressaare Estonia"], "coords": [58.2533, 22.4861]}
+{"name": "Sillamäe", "country": "Estonia", "locale": "et", "search_variants": ["Sillamäe", "Sillamae", "Sillamäe Estonia"], "coords": [59.3931, 27.7742]}
+{"name": "Valga", "country": "Estonia", "locale": "et", "search_variants": ["Valga", "Valga Estonia"], "coords": [57.7769, 26.0311]}
+{"name": "Võru", "country": "Estonia", "locale": "et", "search_variants": ["Võru", "Voru", "Võru Estonia"], "coords": [57.8486, 26.9928]}
+{"name": "Keila", "country": "Estonia", "locale": "et", "search_variants": ["Keila", "Keila Estonia"], "coords": [59.3086, 24.4225]}
+{"name": "Jõhvi", "country": "Estonia", "locale": "et", "search_variants": ["Jõhvi", "Johvi", "Jõhvi Estonia"], "coords": [59.3575, 27.4122]}
+{"name": "Anna Regina", "country": "Guyana", "locale": "en", "search_variants": ["Anna Regina", "Anna Regina Guyana"], "coords": [7.25, -58.5167]}
+{"name": "Corriverton", "country": "Guyana", "locale": "en", "search_variants": ["Corriverton", "Corriverton Guyana"], "coords": [5.8936, -57.1367]}
+{"name": "Cetinje", "country": "Montenegro", "locale": "sr", "search_variants": ["Cetinje", "Cetinje Montenegro"], "coords": [42.3894, 18.9247]}
+{"name": "Plav", "country": "Montenegro", "locale": "sr", "search_variants": ["Plav", "Plav Montenegro"], "coords": [42.5956, 19.945]}
+{"name": "Bar (Montenegro)", "country": "Montenegro", "locale": "sr", "search_variants": ["Bar", "Bar Montenegro"], "coords": [42.1, 19.1]}
+{"name": "Budva", "country": "Montenegro", "locale": "sr", "search_variants": ["Budva", "Budva Montenegro"], "coords": [42.2847, 18.8453]}
+{"name": "Ulcinj", "country": "Montenegro", "locale": "sr", "search_variants": ["Ulcinj", "Ulcinj Montenegro"], "coords": [41.9236, 19.2056]}
+{"name": "Berane", "country": "Montenegro", "locale": "sr", "search_variants": ["Berane", "Berane Montenegro"], "coords": [42.8473, 19.8694]}
+{"name": "Nieuw Nickerie", "country": "Suriname", "locale": "nl", "search_variants": ["Nieuw Nickerie", "Nieuw Nickerie Suriname"], "coords": [5.9261, -56.9731]}
+{"name": "Assomada", "country": "Cabo Verde", "locale": "pt", "search_variants": ["Assomada", "Assomada Cabo Verde"], "coords": [15.0949, -23.6654]}
+{"name": "Birżebbuġa", "country": "Malta", "locale": "en", "search_variants": ["Birżebbuġa", "Birzebbuga", "Birżebbuġa Malta"], "coords": [35.8267, 14.5278]}
+{"name": "Basseterre", "country": "Saint Kitts and Nevis", "locale": "en", "search_variants": ["Basseterre", "Basseterre Saint Kitts and Nevis"], "coords": [17.2983, -62.7342]}

@@ -728,7 +728,8 @@ def classify_run_outcome(pair_logs: list[dict], run_error: str | None = None) ->
 
 def _tier_allows(city: "CityConfig", topic_name: str, core_topics: list[str]) -> bool:
     """topic_tier='core' cities only run core_topics; empty core_topics disables tiering."""
-    return city.topic_tier != "core" or not core_topics or topic_name in core_topics
+    return (city.topic_tier != "core" or not core_topics or topic_name in core_topics
+            or topic_name in city.extra_topics)
 
 
 @dataclass
@@ -744,6 +745,10 @@ class CityConfig:
     # cities.yaml). A city of millions got the same five pages per topic as a
     # town of fifty thousand: London 62 communities, Lagos 31 (2026-10-23).
     search_districts: list = field(default_factory=list)
+    # Topics an open wave added to a core-tier city (see waves.py).
+    extra_topics: frozenset = frozenset()
+    # Set for cities that come from a wave file; the rest are in CITY_COORDS.
+    coords: tuple[float, float] | None = None
 
 
 @dataclass

@@ -222,14 +222,48 @@ def _existing_coords() -> list[tuple[float, float]]:
         r'^    "[^"]+": \(([-\d.]+), ([-\d.]+)\),$', APP_PY.read_text(encoding="utf-8"), re.M)]
 
 
+def pick_new(found: dict[str, dict], country: dict, listed_here: set[str],
+             slugs: set[str], coords: list[tuple[float, float]]) -> tuple[list, int]:
+    """The cities of `found` not listed yet, largest first, and how many were
+    dropped as too close to a listed one. Extends the three "taken" collections
+    as it goes, so the next country or wave sees what this one added.
+
+    The listed name may be the local one (Nürnberg for Nuremberg) or a longer
+    form (Ludwigshafen am Rhein). Duplicates are judged within the country:
+    Venezuela's Valencia is not Spain's. A cross-country name clash reaches the
+    slug check and is imported as "Valencia (Venezuela)".
+    """
+    from scraper.identity import public_slug
+    new: list[tuple[str, dict]] = []
+    near = 0
+    for name, info in sorted(found.items(), key=lambda x: -x[1]["pop"]):
+        if name in listed_here or info.get("local") in listed_here or any(
+                h.startswith(name + " ") for h in listed_here):
+            continue
+        if info["coord"] and any(_km(info["coord"], c) < _SAME_PLACE_KM for c in coords):
+            near += 1
+            continue
+        display = name
+        if public_slug(display) in slugs:
+            display = f"{name} ({country['name']})"
+            if public_slug(display) in slugs:
+                continue
+        new.append((display, {**info, "search_name": name}))
+        listed_here.add(name)
+        slugs.add(public_slug(display))
+        if info["coord"]:
+            coords.append(info["coord"])
+    return new, near
+
+
+def variants(info: dict, country: dict) -> list[str]:
+    name = info["search_name"]
+    plain = _deaccent(name)
+    return [name, *([plain] if plain != name else []), f"{name} {country['name']}"]
+
+
 def render(name: str, info: dict, country: dict, locale: str) -> str:
-    search_name = info.get("search_name", name)
-    variants = [search_name]
-    plain = _deaccent(search_name)
-    if plain != search_name:
-        variants.append(plain)
-    variants.append(f"{search_name} {country['name']}")
-    rendered = ", ".join(json.dumps(v, ensure_ascii=False) for v in variants)
+    rendered = ", ".join(json.dumps(v, ensure_ascii=False) for v in variants(info, country))
     return (f"  - name: {json.dumps(name, ensure_ascii=False)}\n"
             f"    country: {json.dumps(country['name'], ensure_ascii=False)}\n"
             f"    locale: {locale}\n"
@@ -279,31 +313,8 @@ def main() -> int:
         listed_here = set(re.findall(
             rf'- name: "?([^"\n]+)"?\n\s+country: "?{re.escape(country["name"])}"?\n', text))
         found = fetch_cities(country, args.min_pop)
-        new: list[tuple[str, dict]] = []
-        for name, info in sorted(found.items(), key=lambda x: -x[1]["pop"]):
-            # The listed name may be the local one (Nürnberg for Nuremberg) or
-            # a longer form (Ludwigshafen am Rhein).
-            # Duplicates are judged within the country: Venezuela's Valencia is
-            # not Spain's. A cross-country name clash reaches the slug check
-            # below and is imported as "Valencia (Venezuela)".
-            if name in listed_here or info.get("local") in listed_here or any(
-                    h.startswith(name + " ") for h in listed_here):
-                continue
-            if info["coord"] and any(_km(info["coord"], c) < _SAME_PLACE_KM for c in coords):
-                skipped_near += 1
-                continue
-            display = name
-            if public_slug(display) in slugs:
-                display = f"{name} ({country['name']})"
-                if public_slug(display) in slugs:
-                    continue
-            info = {**info, "search_name": name}
-            new.append((display, info))
-            have.add(display)
-            listed_here.add(name)
-            slugs.add(public_slug(display))
-            if info["coord"]:
-                coords.append(info["coord"])
+        new, near = pick_new(found, country, listed_here, slugs, coords)
+        skipped_near += near
         total += len(new)
         print(f"  {country['name']:<28} {len(found):>4} found, {len(new):>4} new  ({locale})")
         if new:

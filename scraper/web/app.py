@@ -439,7 +439,9 @@ templates.env.filters["valid_url"] = _valid_url
 templates.env.filters["link_meta"] = _link_meta
 
 
-@lru_cache(maxsize=8192)
+# Above the city count: a city page slugs every listed city in the same order,
+# and an LRU smaller than the cycle never hits.
+@lru_cache(maxsize=65536)
 def _slugify(text: str) -> str:
     return public_slug(text)
 
@@ -592,10 +594,19 @@ def _reload_runtime_config() -> None:
     if not app_state.db_path:
         return
     cities, topics, pipeline_cfg = load_config(app_state.db_path)
-    app_state.cities = cities
+    set_runtime_cities(cities)
     app_state.topics = topics
     app_state.pipeline_cfg = pipeline_cfg
     _load_prompt_overrides()
+
+
+def set_runtime_cities(cities: list) -> None:
+    """Serve this city list. A wave's cities bring their own map pins; the
+    rest are literals in CITY_COORDS."""
+    for city in cities:
+        if city.coords:
+            CITY_COORDS.setdefault(city.name, city.coords)
+    app_state.cities = cities
 
 
 def _load_prompt_overrides() -> None:

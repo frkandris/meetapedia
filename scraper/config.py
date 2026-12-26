@@ -149,4 +149,11 @@ def load_config(db_path: Path) -> tuple[list[CityConfig], list[TopicConfig], Pip
     with open(CONFIG_DIR / "settings.yaml", encoding="utf-8") as f:
         settings = yaml.safe_load(f)
 
-    return load_config_from_docs(db_path, cities_raw, topics_raw, settings)
+    cities, topics, cfg = load_config_from_docs(db_path, cities_raw, topics_raw, settings)
+    pipeline_settings = settings.get("pipeline") or {}
+    if not pipeline_settings.get("test_mode", False):
+        # Here, not at the top: waves imports the pipeline, as this module does.
+        from .waves import apply_waves, open_waves
+        cities = apply_waves(cities, topics, open_waves(db_path),
+                             pipeline_settings.get("country_priority") or [])
+    return cities, topics, cfg

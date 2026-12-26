@@ -1,5 +1,6 @@
 from fastapi.testclient import TestClient
 
+from scraper.pipeline import CityConfig
 from scraper.web import app as web_app
 from scraper.web.app import _BasicAuth, _safe_redirect_target
 from scraper.web.schema import records_to_jsonld
@@ -57,12 +58,15 @@ def test_reload_runtime_config_updates_app_state(monkeypatch, tmp_path):
 
     try:
         app_state.db_path = tmp_path / "scraper.db"
-        expected = (["city"], ["topic"], object())
+        city = CityConfig(name="Wavetown", locale="en", search_variants=[], coords=(1.0, 2.0))
+        expected = ([city], ["topic"], object())
+        monkeypatch.setattr(web_app, "CITY_COORDS", {})
         monkeypatch.setattr(web_app, "load_config", lambda db_path: expected)
 
         web_app._reload_runtime_config()
 
-        assert app_state.cities == ["city"]
+        assert app_state.cities == [city]
+        assert web_app.CITY_COORDS == {"Wavetown": (1.0, 2.0)}  # a wave's city has a pin
         assert app_state.topics == ["topic"]
         assert app_state.pipeline_cfg is expected[2]
     finally:

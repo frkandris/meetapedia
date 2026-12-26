@@ -2,6 +2,10 @@
 
 Date-grouped operation log, newest first. See [SCHEMA.md](SCHEMA.md).
 
+## 2026-12-26
+- **Creation**: [[expansion-waves-queue]] — wave 2 finished on 12-23 and the collector idled again; the next waves are prepared in `config/waves.yaml` and the worker opens them itself.
+- **Update**: [[world-expansion]] — wave 2's result: 11,516 communities in 2,177 cities for $12.13.
+
 ## 2026-12-21
 - **Update**: [[i18n-and-site-detection]] — About page: the author line now says "one of {author}'s open-source nonprofit projects" (was "hobby project") and `PROJECT_AUTHOR_URL` points to https://ptothandras.com/ instead of LinkedIn.
 

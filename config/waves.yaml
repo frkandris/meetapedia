@@ -1,0 +1,67 @@
+# Expansion waves, in the order the worker opens them (scraper/waves.py).
+#
+# When every pair of the open catalogue has been searched, the worker opens the
+# next wave here by itself: no import, commit or deploy. Reordering or adding
+# waves that are not open yet is safe; never rename an open one — the name is
+# what the `open_waves` table remembers.
+#
+# `cities`: a file in config/waves/, built by scripts/build_waves.py.
+# `topic`:  one more topic for the core-tier cities outside
+#           `pipeline.country_priority`, where topics.yaml has terms in the
+#           city's language. Ordered by communities per city, measured
+#           2026-12-26 on the 634 cities that run every topic (martial_arts
+#           3.45 … hiking 0.91). Left out: `other` (no subject to search for),
+#           `hagyomanyorzes` (Hungarian market) and the five under 0.8.
+waves:
+  - name: cities-10000
+    cities: cities-10000.jsonl
+  - name: cities-5000
+    cities: cities-5000.jsonl
+  - name: cities-1000
+    cities: cities-1000.jsonl
+  - name: topic-martial_arts
+    topic: martial_arts
+  - name: topic-book_club
+    topic: book_club
+  - name: topic-baby
+    topic: baby
+  - name: topic-chess
+    topic: chess
+  - name: topic-nok
+    topic: nok
+  - name: topic-tech
+    topic: tech
+  - name: topic-vallalkozas
+    topic: vallalkozas
+  - name: topic-art
+    topic: art
+  - name: topic-yoga
+    topic: yoga
+  - name: topic-music
+    topic: music
+  - name: topic-meditation
+    topic: meditation
+  - name: topic-film_club
+    topic: film_club
+  - name: topic-fogyatekossag
+    topic: fogyatekossag
+  - name: topic-theater
+    topic: theater
+  - name: topic-running
+    topic: running
+  - name: topic-board_games
+    topic: board_games
+  - name: topic-gaming
+    topic: gaming
+  - name: topic-gardening
+    topic: gardening
+  - name: topic-language_exchange
+    topic: language_exchange
+  - name: topic-swimming
+    topic: swimming
+  - name: topic-cycling
+    topic: cycling
+  - name: topic-trivia
+    topic: trivia
+  - name: topic-hiking
+    topic: hiking
