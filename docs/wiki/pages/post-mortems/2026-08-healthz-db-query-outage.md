@@ -90,3 +90,5 @@ outage. Any monitoring worth the name has to make at least one request from
 outside the trust boundary it is monitoring.
 
 Operational detail in [[production-monitoring]].
+
+See also [[2026-12-sqlite-connections-never-closed]]: the next time both sites went dark behind a green healthcheck.
