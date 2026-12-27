@@ -25,11 +25,31 @@ log = structlog.get_logger()
 _wal_enabled: set[str] = set()
 
 
+class _ClosingConnection(sqlite3.Connection):
+    """A connection that `with` really closes.
+
+    The stock context manager only commits. Refcounting never frees the object
+    either: its statement cache refers back to it, so it waited for a full
+    garbage collection, which a process holding gigabytes runs rarely. Every
+    query leaked its descriptors and page cache until then, and on 2026-12-27
+    the container hit its 1024-file limit six times.
+    """
+
+    def __exit__(self, *exc) -> bool:
+        try:
+            return super().__exit__(*exc)
+        finally:
+            self.close()
+
+
 def _connect(db_path: Path) -> sqlite3.Connection:
     # One lock wait, set once. `timeout=30` used to be followed by
     # `busy_timeout = 5000`, which silently overrode it: any write held for
     # more than 5 s surfaced as "database is locked" in the worker.
-    conn = sqlite3.connect(db_path, timeout=30)
+    conn = sqlite3.connect(db_path, timeout=30, factory=_ClosingConnection)
+    # Closing the last connection would otherwise checkpoint and delete the WAL,
+    # after every query on a quiet site. The automatic checkpoint still runs.
+    conn.setconfig(sqlite3.SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE, True)
     conn.execute("PRAGMA foreign_keys = ON")
     key = str(db_path)
     if key not in _wal_enabled:

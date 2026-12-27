@@ -2,6 +2,9 @@
 
 Date-grouped operation log, newest first. See [SCHEMA.md](SCHEMA.md).
 
+## 2026-12-27
+- **Creation**: [[2026-12-sqlite-connections-never-closed]] — both sites timed out: every SQLite connection leaked until a full garbage collection; `with` closes now, and a watchdog names whatever blocks the loop.
+
 ## 2026-12-26
 - **Update**: [[expansion-waves-queue]] — search terms for the 27 languages every topic wave skipped (queue 163,600 → 231,400 pairs, ~$146), and a queue line with a 30-day warning in the daily report.
 - **Update**: [[done-pair-url-hash-not-city-topic]] — the filter behind every extraction pass 30.8 s → 8.7 s: no person blobs on venue runs, blocked check only where it can change the verdict.
