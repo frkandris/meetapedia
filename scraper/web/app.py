@@ -5,6 +5,7 @@ import hmac
 import importlib.metadata
 import json
 import os
+import threading
 import time
 from functools import lru_cache
 import re
@@ -14283,6 +14284,42 @@ async def public_venues_en():
     return RedirectResponse("/helyszinek", status_code=301)
 
 
+#: Cities with at least one publishable person, per database: (built_at, names).
+#: Building it matches every person against every group (~3 s in production),
+#: only to fill the city picker, so visitors get the stored list and one of them
+#: triggers the refresh in the background.
+_PEOPLE_CITIES_CACHE: dict[str, tuple[float, frozenset[str]]] = {}
+_PEOPLE_CITIES_TTL = 3600.0
+_people_cities_lock = threading.Lock()
+
+
+def _build_people_cities(db_path: Path) -> frozenset[str]:
+    names = frozenset(p["city"] for p in get_publishable_persons(db_path) if p.get("city"))
+    _PEOPLE_CITIES_CACHE[str(db_path)] = (time.monotonic(), names)
+    return names
+
+
+def people_cities(db_path: Path) -> frozenset[str]:
+    """Cities the people index offers. Waits only when nothing is stored yet."""
+    key = str(db_path)
+    if key not in _PEOPLE_CITIES_CACHE:
+        with _people_cities_lock:  # one builder; the others take its result
+            if key not in _PEOPLE_CITIES_CACHE:
+                return _build_people_cities(db_path)
+    built_at, names = _PEOPLE_CITIES_CACHE[key]
+    if (time.monotonic() - built_at > _PEOPLE_CITIES_TTL
+            and _people_cities_lock.acquire(blocking=False)):
+        def _refresh() -> None:
+            try:
+                _build_people_cities(db_path)
+            except Exception as exc:  # noqa: BLE001 — the stored list still serves
+                log.warning("people_cities_refresh_failed", error=str(exc))
+            finally:
+                _people_cities_lock.release()
+        threading.Thread(target=_refresh, name="people-cities", daemon=True).start()
+    return names
+
+
 def _render_people(request: Request, city: str = ""):
     """People index. Empty by default — the person list appears only after a city
     is picked (avoids dumping every city/person). No role filter/label: the only
@@ -14292,34 +14329,28 @@ def _render_people(request: Request, city: str = ""):
             "city_groups": [], "total_persons": 0, "all_cities": [],
             "selected_city": city, **lang_context(request),
         })
-    # Same treatment as /helyszinek: this page renders little, but it still
-    # reads every person in the database, and a table scan on the event loop
-    # stalls every other request for as long as it runs.
-    init_db(app_state.db_path)
-    site_names = {c.name for c in _site_cities(request)}
-    all_persons = get_publishable_persons(app_state.db_path)
-    # Deduplicate: one card per person (name+city slug), merged across communities
-    seen: dict[tuple, dict] = {}
-    for p in all_persons:
-        if p.get("city", "") not in site_names:
-            continue
-        key = (_slugify(p.get("name", "")), _slugify(p.get("city", "")))
-        seen.setdefault(key, p)
-    unique = list(seen.values())
     from .i18n import _detect_site
     # Hungarian collation only on the HU site; elsewhere plain case-insensitive
     # (avoids _hu_sort_key misplacing international names like Örebro).
     sort_key = _hu_sort_key if _detect_site(request) == "kozossegek" else (lambda s: s.casefold())
-    all_cities = sorted({p.get("city", "") for p in unique if p.get("city")}, key=sort_key)
+    site_names = {c.name for c in _site_cities(request)}
+    offered = site_names & people_cities(app_state.db_path)
 
     city_groups: list = []
     total = 0
     if city:
-        persons = sorted((p for p in unique if p.get("city", "").lower() == city.lower()),
-                         key=lambda x: x.get("name", ""))
+        # Read live and by city (an index lookup), so a picked city is never as
+        # old as the picker. One card per person, merged across communities.
+        seen: dict[str, dict] = {}
+        for name in sorted(n for n in site_names if n.lower() == city.lower()):
+            for p in get_publishable_persons(app_state.db_path, name):
+                seen.setdefault(_slugify(p.get("name", "")), p)
+        persons = sorted(seen.values(), key=lambda x: x.get("name", ""))
         if persons:
             city_groups = [{"name": persons[0].get("city") or city, "persons": persons}]
             total = len(persons)
+            offered.add(city_groups[0]["name"])
+    all_cities = sorted(offered, key=sort_key)
     return templates.TemplateResponse(request, "public_people.html", {
         "city_groups": city_groups,
         "total_persons": total,

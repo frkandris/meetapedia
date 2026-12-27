@@ -18,7 +18,7 @@ from .loop_watch import limit_page_threads, raise_open_file_limit, watch_loop
 from .pipeline import (build_guide_writer, next_worker_action, run_pipeline,
                        worker_after_run, worker_outcome, worker_should_stop)
 from .router import build_router
-from .web.app import app as web_app, set_runtime_cities, templates
+from .web.app import app as web_app, people_cities, set_runtime_cities, templates
 from .web.log_stream import broadcaster
 from .web.state import app_state
 
@@ -343,6 +343,9 @@ async def main() -> None:
     app_state.pipeline_cfg = pipeline_cfg
     app_state.cache_manager = cache
     app_state.db_path = db_path
+    # So the first visitor of /people after a deploy does not wait for it.
+    app_state._people_cities_task = asyncio.create_task(
+        asyncio.to_thread(people_cities, db_path))
     app_state.version = _build_version()
     templates.env.globals["app_version"] = app_state.version
 

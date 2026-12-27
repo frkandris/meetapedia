@@ -3,6 +3,7 @@
 Date-grouped operation log, newest first. See [SCHEMA.md](SCHEMA.md).
 
 ## 2026-12-27
+- **Update**: [[2026-12-sqlite-connections-never-closed]] — /people keeps its city list for an hour instead of matching every person against every group per visit.
 - **Creation**: [[2026-12-sqlite-connections-never-closed]] — both sites timed out: every SQLite connection leaked until a full garbage collection; `with` closes now, and a watchdog names whatever blocks the loop.
 
 ## 2026-12-26

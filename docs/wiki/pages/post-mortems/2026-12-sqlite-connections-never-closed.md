@@ -52,6 +52,14 @@ that the worker, `/healthz` and all other visitors share.
 - `idx_comm_visible_city_topic` answers the per-city counts nearly every page
   asks for (0.2-0.3 s each on 120,000 communities without it).
 
+## Follow-up: /people (same day)
+
+The people index took 9.9 s. It matched all 43,000 people against all 120,000
+groups on every visit, just to fill the city picker, and ran `init_db` first,
+which can wait for the writer lock. The picker's cities are kept for an hour and
+refreshed behind the visitor (`people_cities`, warmed at boot); a picked city is
+read live by index, about 7 ms.
+
 ## Lessons
 
 - An `async def` handler that awaits nothing is a synchronous one that also
