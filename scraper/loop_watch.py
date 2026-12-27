@@ -15,6 +15,7 @@ import time
 import traceback
 
 import structlog
+from anyio import to_thread
 
 log = structlog.get_logger()
 
@@ -24,6 +25,14 @@ _BEAT_S = 0.5
 #: At most one report per this many seconds: the log is a 30 MB ring.
 _REPORT_EVERY_S = 20.0
 _OPEN_FILES = 65_536
+#: Page handlers running at once. Rendering is Python, so more threads finish no
+#: sooner; they only make the event loop queue longer for the interpreter lock.
+PAGE_THREADS = 8
+
+
+def limit_page_threads(total: int = PAGE_THREADS) -> None:
+    """Bound the pool FastAPI runs `def` handlers on. Call on the running loop."""
+    to_thread.current_default_thread_limiter().total_tokens = total
 
 
 def raise_open_file_limit(target: int = _OPEN_FILES) -> int:
@@ -65,7 +74,7 @@ async def watch_loop(stall_s: float = STALL_S,
             if late > stall_s and now - last_report > report_every_s:
                 last_report = now
                 log.warning("event_loop_blocked", for_s=round(late, 1),
-                            stack=_stack(loop_thread))
+                            where=_stack(loop_thread))
 
     threading.Thread(target=_watch, name="loop-watch", daemon=True).start()
     try:

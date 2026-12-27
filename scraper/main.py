@@ -14,7 +14,7 @@ from .cache import CacheManager
 from .config import CONFIG_DIR, load_config
 from .db import (backfill_records_count, ensure_venue_index, get_last_run,
                  init_db)
-from .loop_watch import raise_open_file_limit, watch_loop
+from .loop_watch import limit_page_threads, raise_open_file_limit, watch_loop
 from .pipeline import (build_guide_writer, next_worker_action, run_pipeline,
                        worker_after_run, worker_outcome, worker_should_stop)
 from .router import build_router
@@ -768,6 +768,7 @@ async def main() -> None:
         loop="asyncio",
     )
     server = uvicorn.Server(config)
+    limit_page_threads()
     app_state._loop_watch_task = asyncio.create_task(watch_loop())
     await server.serve()
 

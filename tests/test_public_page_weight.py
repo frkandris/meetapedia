@@ -78,14 +78,19 @@ def test_the_index_stays_small_as_venues_grow(venue_client):
 
 
 def test_the_listing_routes_read_the_database_off_the_event_loop():
-    """A table scan on the loop is an outage for every concurrent request."""
+    """A table scan on the loop is an outage for every concurrent request.
+
+    A plain `def` handler is off the loop as a whole; only an `async def` one
+    has to hand the scan to a thread itself.
+    """
     src = Path("scraper/web/app.py").read_text(encoding="utf-8")
     tree = ast.parse(src)
     scans = {"get_all_venues", "get_all_persons", "get_publishable_persons"}
     for node in ast.walk(tree):
-        if not isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
+        if not isinstance(node, ast.AsyncFunctionDef):
             continue
-        if node.name not in ("public_venues", "_render_people"):
+        if node.name not in ("public_venues", "_render_people", "public_people",
+                             "public_people_en"):
             continue
         for call in ast.walk(node):
             if not isinstance(call, ast.Call):

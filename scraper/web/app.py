@@ -291,6 +291,12 @@ class _BasicAuth:
 
 _fastapi = FastAPI(title="Meetapedia")
 
+# Public page handlers are plain `def` on purpose: FastAPI then runs them on a
+# worker thread. An `async def` handler that queries SQLite and renders a
+# megabyte of HTML holds the one event loop the worker, /healthz and every other
+# visitor share (2026-12-27: 2-10 s stalls, several a minute). Keep `async def`
+# for handlers that await something. `limit_page_threads` bounds them.
+
 
 _BOT_UA_MARKERS = ("bot", "spider", "crawl", "curl", "wget", "python-", "headless",
                    "facebookexternalhit", "preview", "monitor", "lighthouse")
@@ -10900,15 +10906,17 @@ def _detect_country(request: Request) -> str | None:
 # ═══════════════════════════════════════════════════════════════════════════════
 
 @_fastapi.get("/", response_class=HTMLResponse)
-async def public_home(request: Request, city: str = ""):
+def public_home(request: Request, city: str = ""):
     from .i18n import _detect_site
-    global _home_stats_cache
     site = _detect_site(request)
     site_cities = _site_cities(request)
     site_city_names = {c.name for c in site_cities}
     topics = app_state.topics or []
     topic_url_slugs = {t.name: _topic_url_slug(t.name, "hu") for t in topics}
-    if site not in _home_stats_cache:
+    # Read once: a finishing run clears the cache on the event loop while this
+    # renders on a worker thread.
+    stats = _home_stats_cache.get(site)
+    if stats is None:
         if site == "kozossegek":
             topic_counts = _hu_topic_counts()
         else:
@@ -10953,7 +10961,7 @@ async def public_home(request: Request, city: str = ""):
             ))
             for k in country_city_groups:
                 country_city_groups[k] = country_city_groups[k][:3]
-        _home_stats_cache[site] = {
+        _home_stats_cache[site] = stats = {
             "recent_communities": recent,
             "topic_counts": topic_counts,
             "total_records": sum(topic_counts.values()),
@@ -10962,8 +10970,8 @@ async def public_home(request: Request, city: str = ""):
             "city_list": city_list,
             "country_city_groups": country_city_groups,
         }
-    topic_counts = _home_stats_cache[site]["topic_counts"]
-    city_list = _home_stats_cache[site]["city_list"]
+    topic_counts = stats["topic_counts"]
+    city_list = stats["city_list"]
     # ONE list feeds both the search box (MpAutocomplete) and the "cities near
     # you" panel. They used to ship as two JSON blobs holding the same cities
     # under different key names — 214 KB of a 242 KB page, most of it duplicate.
@@ -10988,12 +10996,12 @@ async def public_home(request: Request, city: str = ""):
         "selected_city": city,
         "topic_counts": topic_counts,
         "topic_url_slugs": topic_url_slugs,
-        "recent_communities": _home_stats_cache[site].get("recent_communities", []),
-        "total_records": _home_stats_cache[site]["total_records"],
-        "total_venues": _home_stats_cache[site]["total_venues"],
-        "total_persons": _home_stats_cache[site]["total_persons"],
+        "recent_communities": stats.get("recent_communities", []),
+        "total_records": stats["total_records"],
+        "total_venues": stats["total_venues"],
+        "total_persons": stats["total_persons"],
         "hu_city_list": city_list[:12],
-        "country_city_groups": _home_stats_cache[site]["country_city_groups"],
+        "country_city_groups": stats["country_city_groups"],
         "cities_json": cities_json,
         # WebSite + SearchAction + Organization. The search action is the one
         # part that can surface in a result — it is what a sitelinks search box
@@ -11002,7 +11010,7 @@ async def public_home(request: Request, city: str = ""):
         "schema_json": site_jsonld(
             _home_lang["site_name"], _home_lang["site_url"], "/kereses",
             _home_lang["t"]("home_og_desc",
-                            total=_home_stats_cache[site]["total_records"],
+                            total=stats["total_records"],
                             cities=len(site_cities))),
         **_home_lang,
     })
@@ -11088,7 +11096,7 @@ def _nearby_cities(request: Request, city_name: str, limit: int = 6) -> list[dic
 _EXPLORE_TOPIC_CITIES = 12
 
 
-async def _render_explore(
+def _render_explore(
     request: Request,
     city: str = "",
     topic: list[str] | None = None,
@@ -11316,7 +11324,7 @@ async def _render_explore(
 
 
 @_fastapi.get("/felfedezes", response_class=HTMLResponse)
-async def public_explore(
+def public_explore(
     request: Request,
     city: str = "",
     topic: list[str] = Query(default=[]),
@@ -11331,15 +11339,15 @@ async def public_explore(
             return RedirectResponse(f"/{city_sl}/{topic_slug}{qs}", status_code=301)
         if city_sl and not topic:
             return RedirectResponse(f"/{city_sl}", status_code=301)
-    return await _render_explore(request, city=city, topic=topic, tag=tag, subscribed=subscribed)
+    return _render_explore(request, city=city, topic=topic, tag=tag, subscribed=subscribed)
 
 
 @_fastapi.get("/felfedezes/{topic_slug}", response_class=HTMLResponse)
-async def public_explore_topic_slug(request: Request, topic_slug: str):
+def public_explore_topic_slug(request: Request, topic_slug: str):
     topic_name = _topic_from_url_slug(topic_slug, "hu")
     if not topic_name:
         return RedirectResponse("/felfedezes", status_code=302)
-    return await _render_explore(request, topic=[topic_name])
+    return _render_explore(request, topic=[topic_name])
 
 
 @_fastapi.get("/explore", response_class=HTMLResponse)
@@ -11349,7 +11357,7 @@ async def public_explore_en(request: Request):
 
 
 @_fastapi.get("/community/{community_id}", response_class=HTMLResponse)
-async def public_community_legacy(request: Request, community_id: str):
+def public_community_legacy(request: Request, community_id: str):
     record = _find_community(community_id)
     if not record:
         return RedirectResponse("/", status_code=302)
@@ -11359,7 +11367,7 @@ async def public_community_legacy(request: Request, community_id: str):
 
 
 @_fastapi.get("/source/{url_hash}", response_class=HTMLResponse)
-async def public_source_page(request: Request, url_hash: str):
+def public_source_page(request: Request, url_hash: str):
     """Public provenance page: search queries, scraped text, prompt, extracted records."""
     if not app_state.cache_manager:
         return RedirectResponse("/", status_code=302)
@@ -11727,7 +11735,7 @@ async def public_suggest_edit(
 
 
 @_fastapi.get("/unsubscribe", response_class=HTMLResponse)
-async def public_unsubscribe(request: Request, token: str = ""):
+def public_unsubscribe(request: Request, token: str = ""):
     removed = False
     if token and app_state.db_path:
         from ..db import delete_subscription
@@ -11759,7 +11767,7 @@ async def set_lang(lang: str = "en", next: str = "/"):
     return resp
 
 
-async def _render_map(request: Request):
+def _render_map(request: Request):
     from ..db import get_city_totals
     city_totals = dict(get_city_totals(_db())) if app_state.db_path else {}
     cities_data = []
@@ -11787,11 +11795,11 @@ async def _render_map(request: Request):
 
 
 @_fastapi.get("/terkep", response_class=HTMLResponse)
-async def public_map(request: Request):
+def public_map(request: Request):
     from .i18n import _detect_site
     if _detect_site(request) == "meetapedia":
         return RedirectResponse("/map", status_code=301)
-    return await _render_map(request)
+    return _render_map(request)
 
 
 def _country_from_slug(slug: str) -> str | None:
@@ -11860,7 +11868,7 @@ def _render_cities_page(request: Request, requested: str, country: str):
 
 @_fastapi.get("/cities", response_class=HTMLResponse)
 @_fastapi.get("/varosok", response_class=HTMLResponse)
-async def public_cities(request: Request, requested: str = "", country: str = ""):
+def public_cities(request: Request, requested: str = "", country: str = ""):
     country = country.strip()
     if country:
         # legacy query-param form → permanent redirect to the path-based URL
@@ -11874,7 +11882,7 @@ async def public_cities(request: Request, requested: str = "", country: str = ""
 
 @_fastapi.get("/cities/{country_slug}", response_class=HTMLResponse)
 @_fastapi.get("/varosok/{country_slug}", response_class=HTMLResponse)
-async def public_cities_country(request: Request, country_slug: str):
+def public_cities_country(request: Request, country_slug: str):
     country = _country_from_slug(country_slug)
     if not country or not any(c.country == country for c in _site_cities(request)):
         return RedirectResponse(lang_context(request)["cities_url"], status_code=302)
@@ -11899,7 +11907,7 @@ async def admin_root_redirect():
 
 
 @_fastapi.get("/rolunk", response_class=HTMLResponse)
-async def public_about(request: Request):
+def public_about(request: Request):
     # Counts only. The page used to carry every topic tile and every city of
     # the site A–Z (1,312 on kozossegek.com), which no visitor reads on an
     # About page; the explore and cities pages are where those lists belong.
@@ -11920,15 +11928,15 @@ async def public_about_en(request: Request):
 
 
 @_fastapi.get("/map", response_class=HTMLResponse)
-async def public_map_en(request: Request):
+def public_map_en(request: Request):
     from .i18n import _detect_site
     if _detect_site(request) == "kozossegek":
         return RedirectResponse("/terkep", status_code=301)
-    return await _render_map(request)
+    return _render_map(request)
 
 
 @_fastapi.get("/api/cities.json")
-async def public_cities_json(request: Request):
+def public_cities_json(request: Request):
     """City names for the pickers that used to be server-rendered on every page.
 
     One cacheable download shared by every page on the site, instead of 176 KB
@@ -11947,7 +11955,7 @@ async def public_cities_json(request: Request):
 
 @_fastapi.get("/submit-community", response_class=HTMLResponse)
 @_fastapi.get("/kozosseg-bekuldes", response_class=HTMLResponse)
-async def submit_community_get(request: Request, city: str = "", topic: str = ""):
+def submit_community_get(request: Request, city: str = "", topic: str = ""):
     init_db(_db())
     submitted = request.query_params.get("submitted") == "1"
     # Site-scoped, like every other city list on the public site. It was
@@ -12137,7 +12145,7 @@ _SITEMAP_MAX_URLS = 45_000
 
 @_fastapi.get("/utmutatok", response_class=HTMLResponse)
 @_fastapi.get("/guides", response_class=HTMLResponse)
-async def public_guides(request: Request, page: int = Query(1, ge=1)):
+def public_guides(request: Request, page: int = Query(1, ge=1)):
     """Bounded, paginated index of the daily data-derived guides."""
     from .i18n import _detect_site
     site = _detect_site(request)
@@ -12156,7 +12164,7 @@ async def public_guides(request: Request, page: int = Query(1, ge=1)):
 
 @_fastapi.get("/utmutatok/{slug}", response_class=HTMLResponse)
 @_fastapi.get("/guides/{slug}", response_class=HTMLResponse)
-async def public_guide(request: Request, slug: str):
+def public_guide(request: Request, slug: str):
     from .i18n import _detect_site
     site = _detect_site(request)
     prefix = "/utmutatok" if site == "kozossegek" else "/guides"
@@ -14219,7 +14227,7 @@ _fastapi.include_router(_gateway_router)
 
 
 @_fastapi.get("/helyszinek", response_class=HTMLResponse)
-async def public_venues(request: Request, city: str = "", topic: str = ""):
+def public_venues(request: Request, city: str = "", topic: str = ""):
     if not app_state.db_path:
         return RedirectResponse("/", status_code=302)
     # Off the loop, both of them. Unfiltered, this route read every venue in the
@@ -14228,9 +14236,9 @@ async def public_venues(request: Request, city: str = "", topic: str = ""):
     # a single request to it — a visitor's or Googlebot's — stalled the whole
     # site for the duration. The site losing minutes several times a day has
     # been chased all week as a deploy problem.
-    await asyncio.to_thread(init_db, app_state.db_path)
+    init_db(app_state.db_path)
     site_names = {c.name for c in _site_cities(request)}
-    all_venues = [v for v in await asyncio.to_thread(get_all_venues, app_state.db_path)
+    all_venues = [v for v in get_all_venues(app_state.db_path)
                   if v.get("city", "") in site_names]
 
     # Filter
@@ -14275,7 +14283,7 @@ async def public_venues_en():
     return RedirectResponse("/helyszinek", status_code=301)
 
 
-async def _render_people(request: Request, city: str = ""):
+def _render_people(request: Request, city: str = ""):
     """People index. Empty by default — the person list appears only after a city
     is picked (avoids dumping every city/person). No role filter/label: the only
     role we extract is 'leader'. URL is localized per site (/people vs /emberek)."""
@@ -14287,9 +14295,9 @@ async def _render_people(request: Request, city: str = ""):
     # Same treatment as /helyszinek: this page renders little, but it still
     # reads every person in the database, and a table scan on the event loop
     # stalls every other request for as long as it runs.
-    await asyncio.to_thread(init_db, app_state.db_path)
+    init_db(app_state.db_path)
     site_names = {c.name for c in _site_cities(request)}
-    all_persons = await asyncio.to_thread(get_publishable_persons, app_state.db_path)
+    all_persons = get_publishable_persons(app_state.db_path)
     # Deduplicate: one card per person (name+city slug), merged across communities
     seen: dict[tuple, dict] = {}
     for p in all_persons:
@@ -14322,23 +14330,22 @@ async def _render_people(request: Request, city: str = ""):
 
 
 @_fastapi.get("/emberek", response_class=HTMLResponse)
-async def public_people(request: Request, city: str = ""):
+def public_people(request: Request, city: str = ""):
     from .i18n import _detect_site
     if _detect_site(request) == "meetapedia":
         return RedirectResponse("/people" + (f"?city={_url_quote(city, safe='')}" if city else ""),
                                 status_code=301)
-    return await _render_people(request, city)
+    return _render_people(request, city)
 
 
 @_fastapi.get("/kereses", response_class=HTMLResponse)
-async def public_search(request: Request):
+def public_search(request: Request):
     q = request.query_params.get("q", "").strip()
     results: dict = {"communities": [], "venues": [], "persons": []}
     if app_state.db_path and len(q) >= 2:
         init_db(app_state.db_path)
         # Off the loop: a LIKE over every community blob, and public.
-        results = await asyncio.to_thread(
-            search_all, app_state.db_path, q, 20,
+        results = search_all(app_state.db_path, q, 20,
             {c.name for c in _site_cities(request)})
     seen_ids: set = set()
     communities = []
@@ -14363,16 +14370,16 @@ async def public_search(request: Request):
 
 
 @_fastapi.get("/people", response_class=HTMLResponse)
-async def public_people_en(request: Request, city: str = ""):
+def public_people_en(request: Request, city: str = ""):
     from .i18n import _detect_site
     if _detect_site(request) == "kozossegek":
         return RedirectResponse("/emberek" + (f"?city={_url_quote(city, safe='')}" if city else ""),
                                 status_code=301)
-    return await _render_people(request, city)
+    return _render_people(request, city)
 
 
 @_fastapi.get("/{city_slug}/helyszin/{venue_slug}", response_class=HTMLResponse)
-async def public_venue_detail(request: Request, city_slug: str, venue_slug: str):
+def public_venue_detail(request: Request, city_slug: str, venue_slug: str):
     if not app_state.db_path:
         return RedirectResponse("/helyszinek", status_code=302)
     # An unknown city is a redirect, not a scan: the old fallback loaded and
@@ -14387,7 +14394,7 @@ async def public_venue_detail(request: Request, city_slug: str, venue_slug: str)
         return RedirectResponse("/helyszinek", status_code=302)
     if (redirect := _hu_redirect(request, city_name)):
         return redirect
-    venues = await asyncio.to_thread(get_venues, app_state.db_path, city_name)
+    venues = get_venues(app_state.db_path, city_name)
     venue = next((v for v in venues if _slugify(v.get("name", "")) == venue_slug), None)
     if not venue:
         return RedirectResponse("/helyszinek", status_code=302)
@@ -14399,8 +14406,7 @@ async def public_venue_detail(request: Request, city_slug: str, venue_slug: str)
     venue["record_key"] = _vrk_detail(venue.get("name", ""), city_name)
     city_locale = _city_locale(city_name)
     topic_url_slugs = {t.name: _topic_url_slug(t.name, city_locale) for t in (app_state.topics or [])}
-    _city_records = await asyncio.to_thread(
-        get_communities_for_city, app_state.db_path, city_name) if app_state.db_path else []
+    _city_records = get_communities_for_city(app_state.db_path, city_name) if app_state.db_path else []
     _venue_canonical = (f"{_canonical_base(request, city_name)}"
                         f"/{city_slug}/helyszin/{venue_slug}")
     return templates.TemplateResponse(request, "public_venue_detail.html", {
@@ -14430,7 +14436,7 @@ async def public_venue_detail(request: Request, city_slug: str, venue_slug: str)
 
 
 @_fastapi.get("/{city_slug}/ember/{name_slug}", response_class=HTMLResponse)
-async def public_person_detail(request: Request, city_slug: str, name_slug: str):
+def public_person_detail(request: Request, city_slug: str, name_slug: str):
     if not app_state.db_path:
         return RedirectResponse("/emberek", status_code=302)
     city_name = _city_from_slug(city_slug)
@@ -14440,7 +14446,7 @@ async def public_person_detail(request: Request, city_slug: str, name_slug: str)
         return RedirectResponse("/emberek", status_code=302)
     if (redirect := _hu_redirect(request, city_name)):
         return redirect
-    all_persons = await asyncio.to_thread(get_publishable_persons, app_state.db_path, city_name)
+    all_persons = get_publishable_persons(app_state.db_path, city_name)
     merged = [p for p in all_persons if _slugify(p.get("name", "")) == name_slug]
     if not merged:
         # 404, not a redirect to the index: these URLs were in the sitemap
@@ -14481,8 +14487,7 @@ async def public_person_detail(request: Request, city_slug: str, name_slug: str)
     social_links = list(dict.fromkeys(
         lnk for p in merged for lnk in (p.get("social_links") or [])
     ))
-    _city_records = await asyncio.to_thread(
-        get_communities_for_city, app_state.db_path, city_name) if app_state.db_path else []
+    _city_records = get_communities_for_city(app_state.db_path, city_name) if app_state.db_path else []
     _person_canonical = (f"{_canonical_base(request, city_name)}"
                          f"/{city_slug}/ember/{name_slug}")
     return templates.TemplateResponse(request, "public_person_detail.html", {
@@ -14518,7 +14523,7 @@ async def public_person_detail(request: Request, city_slug: str, name_slug: str)
 
 
 @_fastapi.get("/{city_slug}/{segment}", response_class=HTMLResponse)
-async def public_city_segment(
+def public_city_segment(
     request: Request, city_slug: str, segment: str, subscribed: str = ""
 ):
     city_name = _city_from_slug(city_slug)
@@ -14535,13 +14540,13 @@ async def public_city_segment(
     if actual_topic not in topic_names:
         actual_topic = segment if segment in topic_names else segment.replace("-", "_")
     if actual_topic in topic_names:
-        return await _render_explore(
+        return _render_explore(
             request, city=city_name, topic=[actual_topic], subscribed=subscribed
         )
     # One read of the city, off the loop, used twice: to find this community
     # and for its neighbours. The lookup used to read the whole city again,
     # synchronously on the event loop, on every one of ~42k community pages.
-    _city_records = await asyncio.to_thread(get_communities_for_city, _db(), city_name)
+    _city_records = get_communities_for_city(_db(), city_name)
     record = next((_ensure_community_id(r) for r in _city_records
                    if _slugify(r.get("name", "")) == segment), None)
     if record and is_placeholder_leader(record.get("leader")):
@@ -14566,7 +14571,7 @@ async def public_city_segment(
             return (get_community_history(app_state.db_path, cid),
                     get_venue_for_community(app_state.db_path, cid, city_name),
                     get_persons_for_community(app_state.db_path, record["name"], city_name))
-        history, community_venue, community_persons = await asyncio.to_thread(_community_extras)
+        history, community_venue, community_persons = _community_extras()
         related = related_communities(
             _city_records,
             exclude_key=_community_record_key(record["name"], city_name, rec_topic),
@@ -14640,10 +14645,10 @@ async def public_city_segment(
 
 
 @_fastapi.get("/{city_slug}", response_class=HTMLResponse)
-async def public_city(request: Request, city_slug: str, subscribed: str = ""):
+def public_city(request: Request, city_slug: str, subscribed: str = ""):
     city_name = _city_from_slug(city_slug)
     if not city_name:
         return RedirectResponse("/", status_code=302)
     if city_name not in {c.name for c in _site_cities(request)}:
         return RedirectResponse("/", status_code=302)
-    return await _render_explore(request, city=city_name, subscribed=subscribed)
+    return _render_explore(request, city=city_name, subscribed=subscribed)

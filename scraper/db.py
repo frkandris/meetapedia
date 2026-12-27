@@ -325,6 +325,12 @@ def init_db(db_path: Path, force: bool = False) -> None:
             conn.execute("ALTER TABLE communities ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0")
         except sqlite3.OperationalError:
             pass
+        # Answers the per-city and per-topic counts almost every public page asks
+        # for without reading 120,000 rows of JSON.
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_comm_visible_city_topic"
+            " ON communities(city, topic) WHERE hidden=0"
+        )
         # Materialized, data-derived editorial pages.  A row is a publication
         # event, not a live query: its bounded record snapshot keeps the page
         # reproducible even while the crawler continues changing the corpus.

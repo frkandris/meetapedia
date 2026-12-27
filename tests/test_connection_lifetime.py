@@ -79,7 +79,7 @@ def test_blocked_loop_is_reported_with_the_blocking_function():
         asyncio.run(scenario())
     stalls = [e for e in logs if e["event"] == "event_loop_blocked"]
     assert len(stalls) == 1
-    assert "the_culprit" in stalls[0]["stack"]
+    assert "the_culprit" in stalls[0]["where"]
 
 
 def test_open_file_limit_is_raised_but_never_lowered(monkeypatch):
@@ -89,3 +89,41 @@ def test_open_file_limit_is_raised_but_never_lowered(monkeypatch):
     assert loop_watch.raise_open_file_limit() == 65536
     state["v"] = (100_000, 524288)
     assert loop_watch.raise_open_file_limit() == 100_000
+
+
+def test_public_pages_never_render_on_the_event_loop():
+    """An `async def` page that awaits nothing runs its queries on the loop."""
+    import ast
+    import inspect
+
+    from scraper.web import app as web_app
+    tree = ast.parse(inspect.getsource(web_app))
+    offenders = [
+        f.name for f in tree.body
+        if isinstance(f, ast.AsyncFunctionDef)
+        and any("_fastapi.get" in ast.unparse(d) for d in f.decorator_list)
+        and "TemplateResponse" in ast.unparse(f)
+    ]
+    assert offenders == []
+
+
+def test_city_counts_are_answered_by_the_covering_index(tmp_path):
+    db = tmp_path / "a.db"
+    init_db(db)
+    with _connect(db) as conn:
+        for sql in ("SELECT city, COUNT(*) as cnt FROM communities WHERE hidden=0"
+                    " GROUP BY city ORDER BY cnt DESC",
+                    "SELECT city, topic, COUNT(*) FROM communities WHERE hidden=0"
+                    " GROUP BY city, topic"):
+            plan = " ".join(r[3] for r in conn.execute("EXPLAIN QUERY PLAN " + sql))
+            assert "idx_comm_visible_city_topic" in plan, plan
+
+
+def test_page_threads_are_bounded():
+    from anyio import to_thread
+
+    async def scenario():
+        loop_watch.limit_page_threads(3)
+        return to_thread.current_default_thread_limiter().total_tokens
+
+    assert asyncio.run(scenario()) == 3

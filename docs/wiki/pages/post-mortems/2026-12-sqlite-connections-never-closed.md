@@ -41,12 +41,21 @@ limit of 1024, together with the client sockets queueing behind a blocked loop.
 
 ## The second half: a blocked loop
 
-Before the fix `/healthz` stalled nine times in one minute, for 2 to 8.5 s. The
-web app and the worker share one event loop, so any synchronous work on it stops
-every page. Read `event_loop_blocked` in the container log to see what does it.
+Closing connections took the database descriptors from 25-140 to 11-16, but
+`/healthz` still stalled, up to 10 s. The watchdog named the cause within two
+minutes: public pages. Their handlers were `async def` without awaiting
+anything, so every query and every megabyte of rendered HTML ran on the one loop
+that the worker, `/healthz` and all other visitors share.
+
+- Public page handlers are plain `def` now. FastAPI runs those on a thread, at
+  most `PAGE_THREADS` (8) at a time.
+- `idx_comm_visible_city_topic` answers the per-city counts nearly every page
+  asks for (0.2-0.3 s each on 120,000 communities without it).
 
 ## Lessons
 
+- An `async def` handler that awaits nothing is a synchronous one that also
+  stops everybody else.
 - `with` on a `sqlite3` connection is a transaction, not a lifetime.
 - The healthcheck's 25 s timeout let a site no visitor could use pass as healthy.
 

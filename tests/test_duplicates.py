@@ -328,7 +328,7 @@ def test_city_filtered_scan_uses_the_city_index(tmp_path):
     """The filtered query must SEARCH, not SCAN.
 
     Asserting on the plan rather than on a timing keeps this honest if someone
-    drops `idx_comm_city_topic` — a scan would still return the right rows and
+    drops the city indexes — a scan would still return the right rows and
     every other test would stay green.
     """
     db = _db(tmp_path)
@@ -338,4 +338,5 @@ def test_city_filtered_scan_uses_the_city_index(tmp_path):
             "WHERE hidden=0 AND city=? ORDER BY city, topic, id", ("Budapest",)
         ).fetchall()
     detail = " ".join(str(row[-1]) for row in plan)
-    assert "SEARCH" in detail and "idx_comm_city_topic" in detail, detail
+    # Either index leading with city: the full one or the visible-rows one.
+    assert "SEARCH" in detail and "(city=?)" in detail, detail
